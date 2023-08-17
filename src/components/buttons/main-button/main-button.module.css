@@ -1,0 +1,33 @@
+.root {
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    background-color: #4F3FDE;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: #FFFFFF;
+    padding: 15px 50px;
+    border-radius: 5px;
+}
+
+.rootDisabled {
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    background-color: #BDBDBD;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: #FFFFFF;
+    padding: 15px 50px;
+    border-radius: 5px;
+}
+
+.root:hover {
+    transition: 0.3s;
+    opacity: 0.5;
+    cursor: pointer;
+}

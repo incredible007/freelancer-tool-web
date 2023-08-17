@@ -1,0 +1,111 @@
+:root {
+}
+
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html, body {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+body {
+}
+
+a {
+}
+
+label {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+input {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+input::placeholder {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    color: #BDBDBD;
+}
+
+button {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+table {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+textarea {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+table {
+    border-collapse: collapse;
+    /*border-collapse: separate;*/
+    border-spacing: 0;
+    width: 100%;
+    animation-name: tableAnimation;
+    animation-duration: 0.3s;
+    padding: 0;
+}
+
+@keyframes tableAnimation {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+tr {
+    border-bottom: 1px solid #F2F2F2;
+    box-sizing: border-box;
+    padding: 0;
+    font-size: 12px;
+    color: #000000
+}
+
+td {
+    padding: 0;
+    margin: 0;
+}
+
+tr:hover {
+    background-color: #F4F4F4;
+    transition: 0.3s;
+}
+
+input, textarea {
+    padding: 0;
+    outline: none;
+}
+
+select, option {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+}
+
+/*React calendar*/
+
+.react-calendar {
+    box-shadow: 0px 40px 64px 0px rgba(91, 104, 113, 0.24), 0px 0px 1px 0px rgba(26, 32, 36, 0.32);
+    border-radius: 5px;
+    border: 1px solid #4F3FDE;
+}
+
+.react-calendar__tile--active {
+    border-radius: 5px;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+    border-radius: 5px;
+}

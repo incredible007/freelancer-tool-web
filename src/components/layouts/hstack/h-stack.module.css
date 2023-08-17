@@ -1,0 +1,12 @@
+.wrapper {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: row;
+}
+
+.root {
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: row;
+    width: 100%;
+}

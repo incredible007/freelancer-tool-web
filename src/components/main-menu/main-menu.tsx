@@ -1,0 +1,86 @@
+import React from 'react';
+import classes from './main-menu.module.css'
+import {useRouter} from "next/router";
+import Link from "next/link";
+import HStack from "@/components/layouts/hstack/h-stack";
+import {NavRoutes} from "@/navigation/nav-routes";
+import VStack from "@/components/layouts/vstack/v-stack";
+
+const MainMenu = () => {
+
+    const { pathname } = useRouter()
+
+    return (
+        <>
+
+            <div className={classes.root}>
+
+                <img
+                    src='/icons/main_logo.png'
+                    style={{padding: '60px 0px'}}
+                />
+
+                <Link
+                    href={NavRoutes.LEADS}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.LEADS) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Лиды
+                    </HStack>
+                </Link>
+
+                <Link
+                    href={NavRoutes.OFFERS}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.OFFERS) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Предложения
+                    </HStack>
+                </Link>
+
+                <HStack
+                    width={'100%'}
+                    padding={'60px 20px'}
+                    horizontalAlign={'space-between'}
+                >
+                    <HStack verticalAlign={'center'}>
+                        <div
+                            className={classes.circle}
+                        >
+                            <img src='/icons/user_setttings_icon.svg'/>
+                        </div>
+
+                        <VStack padding={'0 20px'}>
+                            <label>
+                                Пользователь
+                            </label>
+                            <label>
+                                Admin
+                            </label>
+                        </VStack>
+                    </HStack>
+
+                    <img
+                        src='/icons/logout_icon.svg'
+                        className={classes.logout}
+                        // onClick={() => toggleConfirmLogout(true)}
+                    />
+                </HStack>
+
+                <label
+                    className={classes.caption}
+                >
+                    Admin - version 0.0.9
+                </label>
+
+            </div>
+
+        </>
+    );
+};
+
+export default MainMenu;
