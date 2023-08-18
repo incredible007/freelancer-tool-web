@@ -129,11 +129,11 @@ model Leads {
   name       String?   @db.VarChar
   secondName String?   @map("second_name") @db.VarChar
 
-  clients      Clients[]
-  contacts     Contacts[]
-  leadComments LeadComments[]
-  notes        Notes[]
-  offers       Offers[]
+  clients  Clients[]
+  contacts Contacts[]
+  comments LeadComments[]
+  notes    Notes[]
+  offers   Offers[]
 
   @@map("leads")
 }

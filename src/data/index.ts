@@ -1,0 +1,1 @@
+export const BASE_URL = process.env.NODE_ENV === 'development' ? 'http://localhost:33000/api' : 'https://ftool.stardevsoft.ru/api'

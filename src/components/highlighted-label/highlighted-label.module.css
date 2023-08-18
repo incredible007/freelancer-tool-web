@@ -1,0 +1,11 @@
+.label {
+    padding: 4px;
+    border-radius: 6px;
+    background: #FFFAEE;
+    color: #000;
+
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}

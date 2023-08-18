@@ -4,6 +4,7 @@ export interface BaseInterface {
     isFetching: boolean
     isBatching: boolean
     isLastBatch: boolean
+    batchSize: number
 
     messages: SystemNotificationDto[]
     detachMessage: (message: SystemNotificationDto) => void

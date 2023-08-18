@@ -1,0 +1,13 @@
+.root {
+    height: 70px;
+    border-bottom: 1px solid #F4F4F4;
+}
+
+.headerTitle {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 12px;
+    color: #000000;
+}

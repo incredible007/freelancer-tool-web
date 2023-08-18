@@ -1,0 +1,52 @@
+.root {
+    position: fixed;
+    top: 0;
+    padding-top: 20px;
+    width: 100%;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    flex-direction: column;
+}
+
+.wrapperSuccess {
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 18px;
+
+    background: #FFFFFF;
+
+    border-left: 5px solid #84FA7C;
+
+    box-shadow: 0px 2px 4px rgba(185, 179, 179, 0.2), 0px 8px 24px rgba(185, 179, 179, 0.2), 0px -1px 2px rgba(185, 179, 179, 0.05);
+    border-radius: 5px;
+    padding: 14px 25px;
+}
+
+.wrapperFail {
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 18px;
+
+    background: #FFFFFF;
+
+    border-left: 5px solid #EB5757;
+
+    box-shadow: 0px 2px 4px rgba(185, 179, 179, 0.2), 0px 8px 24px rgba(185, 179, 179, 0.2), 0px -1px 2px rgba(185, 179, 179, 0.05);
+    border-radius: 5px;
+    padding: 14px 25px;
+}
+
+.wrapperInner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

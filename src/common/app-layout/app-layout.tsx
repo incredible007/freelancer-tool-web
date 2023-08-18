@@ -3,6 +3,7 @@ import {useBaseStore} from "@/store/use-base.store";
 import {shallow} from "zustand/shallow";
 import VStack from "@/components/layouts/vstack/v-stack";
 import MainMenu from "@/components/main-menu/main-menu";
+import 'overlayscrollbars/overlayscrollbars.css';
 
 interface AppLayoutProps {
     children: ReactNode

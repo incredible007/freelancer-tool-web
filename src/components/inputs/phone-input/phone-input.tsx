@@ -14,7 +14,7 @@ const PhoneInput: FC<PhoneInputProps> = ({
                         value,
                         onUpdateValue = () => {},
                         placeholder = '+7 (900) 000-00-00',
-                        hint
+                        hint = 'Введите телефон'
                     }) => {
 
     const [focused, setFocus] = useState(false)

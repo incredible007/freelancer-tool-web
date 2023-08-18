@@ -1,0 +1,18 @@
+.root {
+    box-sizing: border-box;
+    outline: none;
+    background-color: white;
+    border-radius: 10px;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #4F3FDE;
+}
+
+.root:hover {
+    transition: 0.3s;
+    opacity: 0.5;
+    cursor: pointer;
+}
