@@ -8,6 +8,7 @@ import {ContactTypes} from "@/data/enums/contact-types";
 import VStack from "@/components/layouts/vstack/v-stack";
 import HighlightedLabel from "@/components/highlighted-label/highlighted-label";
 import HStack from "@/components/layouts/hstack/h-stack";
+import classes from './leads-page.module.css'
 
 interface LeadRowProps {
     lead: LeadModel
@@ -32,8 +33,11 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                 />
             </td>
 
-            <td>
-                { lead.name }
+            <td
+                className={classes.previewButtonTitle}
+                onClick={() => onShowPreview(lead)}
+            >
+                { lead.name ?? 'Нет имени' }
             </td>
 
             <td>
@@ -62,7 +66,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                                 { 'Предложений нет' }
                             </label>
                             :
-                            lead.offers?.map(i => <HighlightedLabel text={i.name}/>)
+                            lead.offers?.map(i => <HighlightedLabel text={i.name} key={i.id}/>)
                     }
                 </HStack>
             </td>

@@ -10,6 +10,14 @@ export default async function handler(
 
     const leads = await prisma.leads.findMany({
         ...fetch,
+        where: {
+            isArchive: {
+                not: true
+            }
+        },
+        orderBy: {
+            createdAt: 'desc'
+        },
         include: {
             offers: true,
             contacts: true

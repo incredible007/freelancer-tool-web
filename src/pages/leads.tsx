@@ -11,6 +11,8 @@ import LeadsTable from "@/pages-components/leads-page/leads-table";
 import CreateLead from "@/pages-components/leads-page/create-lead";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import IconInput from "@/components/inputs/icon-input/icon-input";
+import LeadPreview from "@/pages-components/leads-page/lead-preview";
+import ConfirmDeleteModal from "@/pages-components/leads-page/confirm-delete-modal";
 
 const Leads = () => {
 
@@ -21,7 +23,9 @@ const Leads = () => {
         fetchLeads,
         messages,
         detachMessage,
-        onCreate
+        onCreate,
+        onDelete,
+        selectedLeads
     } = useLeadsStore(state => state, shallow)
 
     const [searchSearchValue, setSearchValue] = useState('')
@@ -37,6 +41,10 @@ const Leads = () => {
     return (
         <>
             <CreateLead/>
+
+            <LeadPreview/>
+
+            <ConfirmDeleteModal/>
 
             <AnimatePresence>
                 {
@@ -77,6 +85,13 @@ const Leads = () => {
                         />
 
                         <HStack gap={20}>
+                            {
+                                selectedLeads.length > 0 &&
+                                <IconButton
+                                    type={IconButtonType.DESTROY}
+                                    onClick={onDelete}
+                                />
+                            }
                             <IconButton
                                 type={IconButtonType.CREATE}
                                 onClick={onCreate}

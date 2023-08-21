@@ -7,14 +7,18 @@ import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {LeadsRepository} from "@/data/repositories/leads-repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {LeadCommentModel} from "@/data/models/lead-comment.model";
+import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
 
 interface LeadsStoreState extends BaseInterface {
     leads: LeadModel[]
     selectedLeads: LeadModel[]
+    leadComments: LeadCommentModel[]
 
     isCreateModelActive: boolean
 
-    previewLead?: LeadModel
+    previewLeadModel?: LeadModel
     isPreviewModalActive: boolean
 
     isConfirmDeleteActive: boolean
@@ -28,8 +32,11 @@ interface LeadsStoreState extends BaseInterface {
     updateLeadSelection: (lead: LeadModel) => void
 
     fetchLeads: () => void
-    destroyLead: (id: number) => void
+    fetchLeadComments: () => void
+    destroyLeads: () => void
     createLead: (dto: CreateLeadDto) => void
+    createComment: (dto: CreateLeadCommentDto) => void
+    updateLead: (dto: UpdateLeadDto) => void
     searchLeads: (value: string) => void
 }
 
@@ -38,6 +45,7 @@ export const useLeadsStore = create(
         (set, get, store) => ({
             leads: [],
             selectedLeads: [],
+            leadComments: [],
 
             isCreateModelActive: false,
 
@@ -63,11 +71,12 @@ export const useLeadsStore = create(
             }),
             onShowPreview: (value) => set({
                 isPreviewModalActive: true,
-                previewLead: value
+                previewLeadModel: value
             }),
             dismissPreview: () => set({
                 isPreviewModalActive: false,
-                previewLead: undefined
+                previewLeadModel: undefined,
+                leadComments: []
             }),
             onDelete: () => set({
                 isConfirmDeleteActive: true
@@ -100,13 +109,31 @@ export const useLeadsStore = create(
                 }
                 set({ isFetching: false })
             },
-            destroyLead: async (id: number) => {
+            destroyLeads: async () => {
+                try {
+                    await LeadsRepository.destroyLeads(get().selectedLeads.map(i => i.id))
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        leads: get().leads.filter(i => get().selectedLeads.find(f => f.id === i.id) === undefined),
+                        isConfirmDeleteActive: false,
+                        selectedLeads: [],
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
             },
             createLead: async (dto: CreateLeadDto) => {
                 try {
                     const res = await LeadsRepository.createLead(dto)
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
-                        leads: [res, ...get().leads]
+                        leads: [res, ...get().leads],
+                        isCreateModelActive: false,
+                        messages: [...get().messages, success]
                     })
                 } catch (e) {
                     const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
@@ -116,6 +143,53 @@ export const useLeadsStore = create(
                 }
             },
             searchLeads: async (value: string) => {
+            },
+            createComment: async (dto) => {
+                try {
+                    const res = await LeadsRepository.createComment(dto)
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        leadComments: [res, ...get().leadComments],
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            fetchLeadComments: async () => {
+                const id = get().previewLeadModel?.id
+                if (!id) return
+                try {
+                    const res = await LeadsRepository.fetchComments(id)
+                    set({
+                        leadComments: res,
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            updateLead: async (dto) => {
+                try {
+                    const res = await LeadsRepository.updateLead(dto)
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    set({
+                        leads: get().leads.map(i => i.id === res.id ? res : i),
+                        isPreviewModalActive: false,
+                        previewLeadModel: undefined,
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
             }
         }),
         {

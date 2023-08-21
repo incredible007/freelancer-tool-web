@@ -1,5 +1,3 @@
-import {ContactTypes} from "@/data/enums/contact-types";
-
 export interface CreateLeadDto {
     name?: string
     phone?: string

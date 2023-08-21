@@ -3,6 +3,9 @@ import axios, {AxiosRequestConfig} from "axios";
 import {BASE_URL} from "@/data";
 import {LeadModel} from "@/data/models/lead.model";
 import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {LeadCommentModel} from "@/data/models/lead-comment.model";
+import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
 
 export class LeadsRepository {
 
@@ -25,12 +28,71 @@ export class LeadsRepository {
             headers: {
             },
             data: {
-                dto
+                ...dto
             },
             method: 'post',
             url: `${BASE_URL}/leads/create`,
         }
         const response = await axios.request<LeadModel>(config)
+        return response.data
+    }
+
+    static async updateLead(dto: UpdateLeadDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/leads/update`,
+        }
+        const response = await axios.request<LeadModel>(config)
+        return response.data
+    }
+
+    static async createComment(dto: CreateLeadCommentDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/leads/create-comment`,
+        }
+        const response = await axios.request<LeadModel>(config)
+        return response.data
+    }
+
+    static async fetchComments(leadId: number, fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch
+            },
+            params: {
+                leadId
+            },
+            method: 'post',
+            url: `${BASE_URL}/leads/fetch-comments`,
+        }
+        const response = await axios.request<LeadCommentModel[]>(config)
+        return response.data
+    }
+
+    static async destroyLeads(leadsId: number[]) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                leadsId: leadsId
+            },
+            method: 'delete',
+            url: `${BASE_URL}/leads/delete-leads`,
+        }
+        const response = await axios.request(config)
         return response.data
     }
 
