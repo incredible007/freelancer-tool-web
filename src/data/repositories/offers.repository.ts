@@ -1,0 +1,99 @@
+import {FetchDto} from "@/data/dto/fetch.dto";
+import axios, {AxiosRequestConfig} from "axios";
+import {BASE_URL} from "@/data";
+import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
+import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {OfferModel} from "@/data/models/offer.model";
+import {OfferCommentModel} from "@/data/models/offer-comment.model";
+
+export class OffersRepository {
+
+    static async fetchOffers(fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/fetch`,
+        }
+        const response = await axios.request<OfferModel[]>(config)
+        return response.data
+    }
+
+    static async createOffer(dto: CreateLeadDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/create`,
+        }
+        const response = await axios.request<OfferModel>(config)
+        return response.data
+    }
+
+    static async updateOffer(dto: UpdateLeadDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/update`,
+        }
+        const response = await axios.request<OfferModel>(config)
+        return response.data
+    }
+
+    static async createComment(dto: CreateLeadCommentDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/create-comment`,
+        }
+        const response = await axios.request<OfferModel>(config)
+        return response.data
+    }
+
+    static async fetchComments(offerId: number, fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch
+            },
+            params: {
+                offerId
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/fetch-comments`,
+        }
+        const response = await axios.request<OfferCommentModel[]>(config)
+        return response.data
+    }
+
+    static async destroyOffers(leadsId: number[]) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                leadsId: leadsId
+            },
+            method: 'delete',
+            url: `${BASE_URL}/offers/delete-offers`,
+        }
+        const response = await axios.request(config)
+        return response.data
+    }
+
+}
