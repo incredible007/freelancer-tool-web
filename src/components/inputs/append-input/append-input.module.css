@@ -1,0 +1,35 @@
+.wrapper {
+    padding: 3px 7px;
+    border: 2px solid #E9E9EA;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.input {
+    outline: none;
+    border: none;
+    width: 100%;
+    height: 100%;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 19px;
+    color: black;
+    resize: none;
+    overflow: hidden;
+}
+
+.input::placeholder {
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 19px;
+    color: #E9E9EA;
+}
+
+.appendIcon {
+}
+
+.appendIcon:hover {
+    opacity: 0.5;
+    cursor: pointer;
+}

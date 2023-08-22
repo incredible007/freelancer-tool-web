@@ -10,6 +10,11 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import SmallButton from "@/components/buttons/small-button/small-button";
 import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import classes from '../offers-page.module.css'
+import UpdateOfferServiceTask from "@/pages-components/offers-page/create-offer/update-offer-service-task";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
+import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer/create-offer-service-task";
+import ServiceTask from "@/pages-components/offers-page/create-offer/service-task";
 
 
 const CreateOffer = () => {
@@ -19,20 +24,28 @@ const CreateOffer = () => {
         dismissCreate
     } = useOffersStore(state => state, shallow)
 
-    const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([{}])
+    const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([])
 
-    const [taskName, setTaskName] = useState('')
-    const [taskDescription, setTaskDescription] = useState('')
-    const [taskTimeSec, setTaskTimeSec] = useState<number>()
-    const [taskAmount, setTaskAmount] = useState<number>()
-    const [subTaskName, setSubTaskName] = useState('')
+    const [updateTaskModel, setUpdateTaskModel] = useState<CreateOfferServiceTaskDto>()
+    const [updateTaskIndex, setUpdateTaskIndex] = useState<number>()
+    const [isUpdateTaskActive, setUpdateTaskActive] = useState(false)
 
-    const updateTask = (task: CreateOfferServiceTaskDto, indexDto: number) => {
+    const [isCreateTaskActive, setCreateTaskActive] = useState(false)
+
+    const createTask = (task: CreateOfferServiceTaskDto) => {
         setTasks([
-            ...tasks.map((i, index) => {
-                return index == indexDto ? task : i
-            })
+            ...tasks, task
         ])
+        setCreateTaskActive(false)
+    }
+
+    const updateTask = (task: CreateOfferServiceTaskDto) => {
+        setTasks([
+            ...tasks.map((i, index) => index === updateTaskIndex ? task : i)
+        ])
+        setUpdateTaskModel(undefined)
+        setUpdateTaskIndex(undefined)
+        setUpdateTaskActive(false)
     }
 
     return (
@@ -96,38 +109,59 @@ const CreateOffer = () => {
                             width={700}
                             minHeight={600}
                             maxHeight={'90vh'}
-                            gap={20}
+                            gap={40}
                             padding={60}
                             flexWrap={'nowrap'}
                         >
-                            <VStack gap={10}>
-                                <MultilineInput
-                                    hint={'Новый комментарий'}
-                                    // value={comment}
-                                    // onUpdateValue={setComment}
-                                    height={170}
-                                />
-                                <VStack horizontalAlign={'flex-end'} width={'100%'}>
-                                    <SmallButton
-                                        title={'Отправить'}
-                                        // onClick={createCommentFunc}
-                                    />
-                                </VStack>
-                            </VStack>
+                            <HStack
+                                width={'100%'}
+                                horizontalAlign={'space-between'}
+                                verticalAlign={'center'}
+                            >
+                                <label className={classes.createTitle}>
+                                    Услуги
+                                </label>
 
-                            {/*{*/}
-                            {/*    leadComments.map(i => (*/}
-                            {/*        <Comment*/}
-                            {/*            text={i.text}*/}
-                            {/*            createdAt={i.createdAt}*/}
-                            {/*            key={i.id}*/}
-                            {/*        />*/}
-                            {/*    ))*/}
-                            {/*}*/}
+                                <IconButton
+                                    type={IconButtonType.CREATE}
+                                    onClick={() => setCreateTaskActive(true)}
+                                />
+                            </HStack>
+
+                            {
+                                tasks.map((t, index) => (
+                                    <ServiceTask
+                                        task={t}
+                                        onEdit={() => {
+                                            setUpdateTaskModel(t)
+                                            setUpdateTaskIndex(index)
+                                            setUpdateTaskActive(true)
+                                        }}
+                                        onDestroy={() => {
+                                            setTasks([
+                                                ...tasks.filter(i => i !== t)
+                                            ])
+                                        }}
+                                    />
+                                ))
+                            }
                         </VStack>
                     </OverlayScrollbarsComponent>
                 </HStack>
             </FullscreenModal>
+
+            <UpdateOfferServiceTask
+                isActive={isUpdateTaskActive}
+                onDismiss={() => setUpdateTaskActive(false)}
+                onUpdate={updateTask}
+                task={updateTaskModel}
+            />
+
+            <CreateOfferServiceTask
+                isActive={isCreateTaskActive}
+                onDismiss={() => setCreateTaskActive(false)}
+                onCreate={createTask}
+            />
         </>
     );
 };

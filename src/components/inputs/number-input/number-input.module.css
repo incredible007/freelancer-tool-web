@@ -1,0 +1,44 @@
+.wrapper {
+    padding: 13px 20px;
+    border: 2px solid #E9E9EA;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.hint {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 15px;
+    color: #828282;
+}
+
+.input {
+    outline: none;
+    border: none;
+    width: 100%;
+    height: 100%;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: black;
+    resize: none;
+    overflow: hidden;
+}
+
+.input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
+}
+
+.input::placeholder {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    color: #E9E9EA;
+}

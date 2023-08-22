@@ -11,7 +11,7 @@ import LeadsTable from "@/pages-components/leads-page/leads-table";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import OffersTable from "@/pages-components/offers-page/offers-table";
-import CreateOffer from "@/pages-components/offers-page/create-offer";
+import CreateOffer from "@/pages-components/offers-page/create-offer/create-offer";
 
 const Offers = () => {
 

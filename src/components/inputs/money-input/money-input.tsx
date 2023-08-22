@@ -4,10 +4,10 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import {NumericFormat} from "react-number-format";
 
 interface MoneyInputProps {
-    value?: string
+    value?: number
     placeholder?: string
     hint?: string
-    onUpdateValue?: (val: string) => void
+    onUpdateValue?: (val: number) => void
 }
 
 const MoneyInput: FC<MoneyInputProps> = ({
@@ -43,7 +43,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
                     aria-placeholder={placeholder}
                     placeholder={placeholder}
                     // style={{fontSize, fontWeight}}
-                    onValueChange={(values, sourceInfo) => onUpdateValue(values.formattedValue)}
+                    onValueChange={(values, sourceInfo) => onUpdateValue(Number(values.formattedValue))}
                 />
             </VStack>
         </div>
