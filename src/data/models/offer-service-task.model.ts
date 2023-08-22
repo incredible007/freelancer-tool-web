@@ -1,6 +1,6 @@
 import {OfferServiceSubtaskModel} from "@/data/models/offer-service-subtask.model";
 
-export interface OfferServiceTaskDto {
+export interface OfferServiceTaskModel {
     id: number
     name?: string
     description?: string

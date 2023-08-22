@@ -12,6 +12,7 @@ import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import OffersTable from "@/pages-components/offers-page/offers-table";
 import CreateOffer from "@/pages-components/offers-page/create-offer/create-offer";
+import UpdateOffer from "@/pages-components/offers-page/update-offer/update-offer";
 
 const Offers = () => {
 
@@ -42,6 +43,8 @@ const Offers = () => {
 
             <CreateOffer/>
 
+            <UpdateOffer/>
+
             <AnimatePresence>
                 {
                     messages.map(i => (
@@ -67,7 +70,7 @@ const Offers = () => {
                     <label
                         className={classes.title}
                     >
-                        Лиды
+                        Предложения
                     </label>
 
                     <HStack

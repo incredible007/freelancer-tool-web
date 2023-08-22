@@ -149,7 +149,7 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
                                                                 type={IconButtonType.DESTROY}
                                                                 onClick={() => destroySubtask(index)}
                                                             />
-                                                            <label>
+                                                            <label style={{textAlign: 'start'}}>
                                                                 { i.name }
                                                             </label>
                                                         </HStack>

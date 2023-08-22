@@ -6,8 +6,27 @@ import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
+import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 
 export class OffersRepository {
+
+    static async createServiceTask(dto: CreateOfferServiceTaskDto, offerId?: number) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                offerId
+            },
+            data: {
+                dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/create-service-task`,
+        }
+        const response = await axios.request<OfferServiceTaskModel>(config)
+        return response.data
+    }
 
     static async fetchOffers(fetch?: FetchDto) {
         const config: AxiosRequestConfig = {

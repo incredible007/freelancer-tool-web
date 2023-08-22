@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
@@ -13,24 +13,50 @@ import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dt
 import classes from '../offers-page.module.css'
 import UpdateOfferServiceTask from "@/pages-components/offers-page/create-offer/update-offer-service-task";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer/create-offer-service-task";
-import ServiceTask from "@/pages-components/offers-page/create-offer/service-task";
+import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer-service-task";
+import ServiceTask from "@/pages-components/offers-page/service-task";
+import ClientSelect from "@/common/client-select/client-select";
+import LeadSelect from "@/common/lead-select/lead-select";
+import {ClientModel} from "@/data/models/client.model";
+import {LeadModel} from "@/data/models/lead.model";
+import MoneyInput from "@/components/inputs/money-input/money-input";
+import NumberInput from "@/components/inputs/number-input/number-input";
+import {CreateOfferDto} from "@/data/dto/create-offer.dto";
+import MainButton from "@/components/buttons/main-button/main-button";
 
 
 const CreateOffer = () => {
 
     const {
         isCreateModelActive,
-        dismissCreate
+        dismissCreate,
+        createOffer
     } = useOffersStore(state => state, shallow)
 
-    const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([])
+    const [name, setName] = useState('')
+    const [amount, setAmount] = useState<number>()
+    const [timeAmount, setTimeAmount] = useState<number>()
+    const [client, setClient] = useState<ClientModel>()
+    const [lead, setLead] = useState<LeadModel>()
+    const [clarification, setClarification] = useState('')
 
+    const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([])
     const [updateTaskModel, setUpdateTaskModel] = useState<CreateOfferServiceTaskDto>()
     const [updateTaskIndex, setUpdateTaskIndex] = useState<number>()
     const [isUpdateTaskActive, setUpdateTaskActive] = useState(false)
-
     const [isCreateTaskActive, setCreateTaskActive] = useState(false)
+
+    useEffect(() => {
+        const sec = tasks
+            .map(i => i.timeAmountSec ?? 0)
+            .reduce((sum, current) => sum + current, 0)
+        const rate = 2100 / 3600
+        const priceTotal = Math.round(sec * rate * 100) / 100
+        setAmount(priceTotal)
+        const hours = sec / 3600
+        const timeTotal = Math.round(hours * 100) / 100
+        setTimeAmount(timeTotal)
+    }, [tasks])
 
     const createTask = (task: CreateOfferServiceTaskDto) => {
         setTasks([
@@ -46,6 +72,18 @@ const CreateOffer = () => {
         setUpdateTaskModel(undefined)
         setUpdateTaskIndex(undefined)
         setUpdateTaskActive(false)
+    }
+
+    const createOfferFunc = () => {
+        const dto: CreateOfferDto = {
+            clientId: client?.id,
+            leadId: lead?.id,
+            clarification: clarification,
+            name: name,
+            totalPrice: amount,
+            offerServiceTasks: tasks
+        }
+        createOffer(dto)
     }
 
     return (
@@ -71,32 +109,48 @@ const CreateOffer = () => {
                         >
 
                             <VStack gap={20}>
-                                <PhoneInput
-                                    // value={phone}
-                                    // onUpdateValue={setPhone}
-                                />
+
                                 <TextInput
-                                    hint={'Название лида'}
-                                    // value={name}
-                                    // onUpdateValue={setName}
+                                    hint={'Название предложения'}
+                                    value={name}
+                                    onUpdateValue={setName}
                                 />
-                                <TextInput
-                                    hint={'Фамилия клиента'}
-                                    // value={secondName}
-                                    // onUpdateValue={setSecondName}
+
+                                <MoneyInput
+                                    hint={'Сумма предложения'}
+                                    value={amount}
+                                    // onUpdateValue={setAmount}
                                 />
-                                <TextInput
-                                    hint={'Почта'}
-                                    // value={email}
-                                    // onUpdateValue={setEmail}
+
+                                <NumberInput
+                                    hint={'Временные затраты'}
+                                    value={timeAmount}
+                                    // onUpdateValue={setAmount}
                                 />
-                                <TextInput
-                                    hint={'Телеграм'}
-                                    // value={telegram}
-                                    // onUpdateValue={setTelegram}
+
+                                <ClientSelect
+                                    selected={client}
+                                    onUpdate={setClient}
                                 />
+
+                                <LeadSelect
+                                    selected={lead}
+                                    onUpdate={setLead}
+                                />
+
+                                <MultilineInput
+                                    hint={'Уточнение для клиента'}
+                                    value={clarification}
+                                    onUpdateValue={setClarification}
+                                    height={200}
+                                />
+
                             </VStack>
 
+                            <MainButton
+                                title={'Создать предложение'}
+                                onClick={createOfferFunc}
+                            />
 
                         </VStack>
                     </OverlayScrollbarsComponent>

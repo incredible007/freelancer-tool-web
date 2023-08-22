@@ -1,7 +1,7 @@
 import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
-import {OfferServiceTaskDto} from "@/data/models/offer-service-task.dto";
+import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 
 export interface OfferModel {
     id: number
@@ -18,5 +18,5 @@ export interface OfferModel {
     client?: ClientModel
     lead?: LeadModel
     offerComments?: OfferCommentModel[]
-    offerServiceTasks?: OfferServiceTaskDto[]
+    offerServiceTasks?: OfferServiceTaskModel[]
 }

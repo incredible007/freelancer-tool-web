@@ -3,7 +3,7 @@ import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dt
 import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import classes from '../offers-page.module.css'
+import classes from './offers-page.module.css'
 import { FormatMoney } from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
 

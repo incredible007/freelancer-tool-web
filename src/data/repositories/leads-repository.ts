@@ -6,8 +6,23 @@ import {CreateLeadDto} from "@/data/dto/create-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
 import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
+import {ClientModel} from "@/data/models/client.model";
 
 export class LeadsRepository {
+
+    static async searchLeads(searchValue: string) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                searchValue
+            },
+            method: 'get',
+            url: `${BASE_URL}/leads/search`,
+        }
+        const response = await axios.request<ClientModel[]>(config)
+        return response.data
+    }
 
     static async fetchLeads(fetch?: FetchDto) {
         const config: AxiosRequestConfig = {

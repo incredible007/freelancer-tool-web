@@ -8,7 +8,7 @@ import MultilineInput from "@/components/inputs/multiline-input/multiline-input"
 import NumberInput from "@/components/inputs/number-input/number-input";
 import MoneyInput from "@/components/inputs/money-input/money-input";
 import {CreateOfferServiceSubtaskDto} from "@/data/dto/create-offer-service-subtask.dto";
-import classes from '../offers-page.module.css'
+import classes from './offers-page.module.css'
 import AppendInput from "@/components/inputs/append-input/append-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
@@ -140,7 +140,7 @@ const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onC
                                                                 type={IconButtonType.DESTROY}
                                                                 onClick={() => destroySubtask(index)}
                                                             />
-                                                            <label>
+                                                            <label style={{textAlign: 'start'}}>
                                                                 { i.name }
                                                             </label>
                                                         </HStack>
