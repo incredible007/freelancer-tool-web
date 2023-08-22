@@ -9,7 +9,7 @@ import TextInput from "@/components/inputs/text-input/text-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import SmallButton from "@/components/buttons/small-button/small-button";
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import classes from '../offers-page.module.css'
 import UpdateOfferServiceTask from "@/pages-components/offers-page/create-offer/update-offer-service-task";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
@@ -21,8 +21,10 @@ import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead.model";
 import MoneyInput from "@/components/inputs/money-input/money-input";
 import NumberInput from "@/components/inputs/number-input/number-input";
-import {CreateOfferDto} from "@/data/dto/create-offer.dto";
+import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 import MainButton from "@/components/buttons/main-button/main-button";
+import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
+import {TaskTemplateModel} from "@/data/models/task-template.model";
 
 
 const CreateOffer = () => {
@@ -63,6 +65,24 @@ const CreateOffer = () => {
             ...tasks, task
         ])
         setCreateTaskActive(false)
+    }
+
+    const appendTemplateTask = (template: TaskTemplateModel) => {
+        const sec = template.timePlanSec ?? 0
+        const rate = 2100 / 3600
+        const taskAmount = Math.round(sec * rate * 100) / 100
+        const task: CreateOfferServiceTaskDto = {
+            name: template.name,
+            description: template.description,
+            timeAmountSec: template.timePlanSec ?? 0,
+            price: taskAmount,
+            offerServiceSubtasks: template.subtaskTemplates?.map(i => ({
+                name: i.name
+            }))
+        }
+        setTasks([
+            ...tasks, task
+        ])
     }
 
     const updateTask = (task: CreateOfferServiceTaskDto) => {
@@ -169,13 +189,23 @@ const CreateOffer = () => {
                         >
                             <HStack
                                 width={'100%'}
-                                horizontalAlign={'space-between'}
+                                horizontalAlign={'flex-start'}
                                 verticalAlign={'center'}
                             >
                                 <label className={classes.createTitle}>
                                     Услуги
                                 </label>
+                            </HStack>
 
+                            <HStack
+                                width={'100%'}
+                                flexWrap={'nowrap'}
+                                verticalAlign={'center'}
+                                gap={10}
+                            >
+                                <TaskTemplateAppendSelect
+                                    onAppend={appendTemplateTask}
+                                />
                                 <IconButton
                                     type={IconButtonType.CREATE}
                                     onClick={() => setCreateTaskActive(true)}

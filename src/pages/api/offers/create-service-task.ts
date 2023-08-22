@@ -1,6 +1,6 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 
 export default async function handler(
     req: NextApiRequest,

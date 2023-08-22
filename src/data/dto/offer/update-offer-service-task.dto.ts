@@ -1,4 +1,4 @@
-import {UpdateOfferServiceSubtaskDto} from "@/data/dto/update-offer-service-subtask.dto";
+import {UpdateOfferServiceSubtaskDto} from "@/data/dto/offer/update-offer-service-subtask.dto";
 
 export interface UpdateOfferServiceTaskDto {
     id: number

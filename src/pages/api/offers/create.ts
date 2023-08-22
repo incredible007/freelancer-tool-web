@@ -1,8 +1,8 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {ContactTypes} from "@/data/enums/contact-types";
-import {CreateOfferDto} from "@/data/dto/create-offer.dto";
+import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 
 export default async function handler(
     req: NextApiRequest,
@@ -47,7 +47,11 @@ export default async function handler(
         },
         include: {
             client: true,
-            offerServiceTasks: true,
+            offerServiceTasks: {
+                include: {
+                    offerServiceSubtasks: true
+                }
+            },
             lead: true
         }
     })

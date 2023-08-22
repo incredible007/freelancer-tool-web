@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
@@ -32,7 +32,7 @@ const ServiceTask: FC<ServiceTaskProps> = ({ task, onDestroy, onEdit  }) => {
         <>
 
             <VStack width={'100%'} gap={20}>
-                <HStack horizontalAlign={'space-between'}>
+                <HStack horizontalAlign={'space-between'} flexWrap={'nowrap'}>
 
                     <VStack horizontalAlign={'flex-start'} gap={6}>
                         <label
@@ -61,7 +61,7 @@ const ServiceTask: FC<ServiceTaskProps> = ({ task, onDestroy, onEdit  }) => {
                         </HStack>
                     </VStack>
 
-                    <HStack gap={17}>
+                    <HStack gap={17} flexWrap={'nowrap'}>
                         <IconButton
                             type={IconButtonType.EDIT}
                             onClick={onEdit}
@@ -78,13 +78,18 @@ const ServiceTask: FC<ServiceTaskProps> = ({ task, onDestroy, onEdit  }) => {
                 >
                     <VStack gap={15} horizontalAlign={'flex-start'}>
                         {
-                            task.offerServiceSubtasks?.map(i => (
-                                <label
-                                    className={classes.subtaskTitle}
-                                >
-                                    { i.name }
+                            (task.offerServiceSubtasks?.length ?? 0) > 0 ?
+                                task.offerServiceSubtasks?.map((i, index)=> (
+                                    <label
+                                        className={classes.subtaskTitle}
+                                    >
+                                        { `${index + 1}. ${i.name}` }
+                                    </label>
+                                ))
+                                :
+                                <label>
+                                    Без подзадач
                                 </label>
-                            ))
                         }
                     </VStack>
                 </div>

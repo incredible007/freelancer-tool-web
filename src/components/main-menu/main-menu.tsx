@@ -42,6 +42,17 @@ const MainMenu = () => {
                     </HStack>
                 </Link>
 
+                <Link
+                    href={NavRoutes.TASK_TEMPLATES}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.TASK_TEMPLATES) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Шаблоны задач
+                    </HStack>
+                </Link>
+
                 <HStack
                     width={'100%'}
                     padding={'60px 20px'}

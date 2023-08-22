@@ -3,8 +3,8 @@ import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead.model";
-import {UpdateOfferDto} from "@/data/dto/update-offer.dto";
-import {UpdateOfferServiceTaskDto} from "@/data/dto/update-offer-service-task.dto";
+import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
+import {UpdateOfferServiceTaskDto} from "@/data/dto/offer/update-offer-service-task.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
@@ -21,8 +21,10 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import ServiceTask from "@/pages-components/offers-page/service-task";
 import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer-service-task";
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
+import {TaskTemplateModel} from "@/data/models/task-template.model";
+import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 
 const UpdateOffer = () => {
 
@@ -75,15 +77,6 @@ const UpdateOffer = () => {
                 ])
             })
         setCreateTaskActive(false)
-    }
-
-    const updateTask = (task: UpdateOfferServiceTaskDto) => {
-        setTasks([
-            ...tasks.map((i, index) => index === updateTaskIndex ? task : i)
-        ])
-        setUpdateTaskModel(undefined)
-        setUpdateTaskIndex(undefined)
-        setUpdateTaskActive(false)
     }
 
     const createOfferFunc = () => {
@@ -184,13 +177,23 @@ const UpdateOffer = () => {
                         >
                             <HStack
                                 width={'100%'}
-                                horizontalAlign={'space-between'}
+                                horizontalAlign={'flex-start'}
                                 verticalAlign={'center'}
                             >
                                 <label className={classes.createTitle}>
                                     Услуги
                                 </label>
+                            </HStack>
 
+                            <HStack
+                                width={'100%'}
+                                flexWrap={'nowrap'}
+                                verticalAlign={'center'}
+                                gap={10}
+                            >
+                                <TaskTemplateAppendSelect
+                                    onAppend={() => {}}
+                                />
                                 <IconButton
                                     type={IconButtonType.CREATE}
                                     onClick={() => setCreateTaskActive(true)}

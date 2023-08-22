@@ -2,14 +2,14 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {LeadModel} from "@/data/models/lead.model";
 import {BaseInterface} from "@/store/index";
-import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
-import {LeadsRepository} from "@/data/repositories/leads-repository";
+import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
-import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {LeadCommentModel} from "@/data/models/lead-comment.model";
-import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
+import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 
 interface LeadsStoreState extends BaseInterface {
     leads: LeadModel[]

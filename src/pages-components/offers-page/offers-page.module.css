@@ -46,6 +46,7 @@
     font-style: normal;
     font-weight: 600;
     line-height: normal;
+    text-align: start;
 }
 
 .description {
@@ -54,6 +55,7 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    text-align: start;
 }
 
 .caption {
@@ -62,6 +64,7 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    text-align: start;
 }
 
 .amountTitle {
@@ -70,6 +73,7 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    text-align: start;
 }
 
 .timeTitle {

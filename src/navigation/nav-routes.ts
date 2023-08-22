@@ -3,5 +3,6 @@ export enum NavRoutes {
     LEADS = 'leads',
     OFFERS = 'offers',
     CLIENTS = 'clients',
-    ORDERS = 'offers'
+    ORDERS = 'offers',
+    TASK_TEMPLATES = 'task-templates'
 }

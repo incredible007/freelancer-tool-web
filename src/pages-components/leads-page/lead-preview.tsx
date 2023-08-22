@@ -11,9 +11,9 @@ import TextInput from "@/components/inputs/text-input/text-input";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import Comment from "@/components/comment/comment";
 import SmallButton from "@/components/buttons/small-button/small-button";
-import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {ContactTypes} from "@/data/enums/contact-types";
-import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
+import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 
 const LeadPreview = () => {
 

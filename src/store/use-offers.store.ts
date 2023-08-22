@@ -1,12 +1,12 @@
 import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {BaseInterface} from "@/store/index";
-import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
-import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
-import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
+import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
+import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";

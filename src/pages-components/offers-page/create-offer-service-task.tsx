@@ -1,5 +1,5 @@
 import React, {FC, useState} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
@@ -7,7 +7,7 @@ import TextInput from "@/components/inputs/text-input/text-input";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import NumberInput from "@/components/inputs/number-input/number-input";
 import MoneyInput from "@/components/inputs/money-input/money-input";
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/create-offer-service-subtask.dto";
+import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
 import classes from './offers-page.module.css'
 import AppendInput from "@/components/inputs/append-input/append-input";
 import HStack from "@/components/layouts/hstack/h-stack";

@@ -1,4 +1,4 @@
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/create-offer-service-subtask.dto";
+import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
 
 export interface CreateOfferServiceTaskDto {
     name?: string

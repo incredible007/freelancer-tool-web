@@ -8,7 +8,7 @@ import PhoneInput from "@/components/inputs/phone-input/phone-input";
 import TextInput from "@/components/inputs/text-input/text-input";
 import MainButton from "@/components/buttons/main-button/main-button";
 import classes from './leads-page.module.css'
-import {CreateLeadDto} from "@/data/dto/create-lead.dto";
+import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 
 const CreateLead = () => {
 

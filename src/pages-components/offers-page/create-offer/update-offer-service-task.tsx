@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import classes from '../offers-page.module.css'
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import TextInput from "@/components/inputs/text-input/text-input";
@@ -12,7 +12,7 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import AppendInput from "@/components/inputs/append-input/append-input";
 import MainButton from "@/components/buttons/main-button/main-button";
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/create-offer-service-subtask.dto";
+import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
 
 interface UpdateOfferServiceTaskProps {
     isActive: boolean

@@ -1,12 +1,12 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
 import {BASE_URL} from "@/data";
-import {CreateLeadDto} from "@/data/dto/create-lead.dto";
-import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
-import {CreateLeadCommentDto} from "@/data/dto/create-lead-comment.dto";
+import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
+import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
+import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
-import {CreateOfferServiceTaskDto} from "@/data/dto/create-offer-service-task.dto";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 
 export class OffersRepository {

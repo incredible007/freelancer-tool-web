@@ -1,8 +1,8 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
 import {ContactTypes} from "@/data/enums/contact-types";
-import {UpdateLeadDto} from "@/data/dto/update-lead.dto";
-import {UpdateOfferDto} from "@/data/dto/update-offer.dto";
+import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
+import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
 
 export default async function handler(
     req: NextApiRequest,
