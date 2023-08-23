@@ -13,6 +13,7 @@ import {shallow} from "zustand/shallow";
 import CreateTaskTemplate from "@/pages-components/task-templates-page/create-task-template";
 import TaskTemplatesTable from "@/pages-components/task-templates-page/task-templates-table";
 import ConfirmDeleteModal from "@/pages-components/task-templates-page/confirm-delete-modal";
+import MainLoader from "@/components/main-loader/main-loader";
 
 const TaskTemplates = () => {
 
@@ -102,9 +103,7 @@ const TaskTemplates = () => {
 
                     {
                         isFetching ?
-                            <label>
-                                Загрузка...
-                            </label>
+                            <MainLoader/>
                             :
                             <TaskTemplatesTable/>
                     }

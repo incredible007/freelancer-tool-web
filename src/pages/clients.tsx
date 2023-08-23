@@ -12,6 +12,7 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import ClientsTable from "@/pages-components/clients-page/clients-table";
 import CreateClient from "@/pages-components/clients-page/create-client";
 import ClientPreview from "@/pages-components/clients-page/client-preview";
+import MainLoader from "@/components/main-loader/main-loader";
 
 const Clients = () => {
 
@@ -66,7 +67,7 @@ const Clients = () => {
                     flexWrap={'nowrap'}
                 >
                     <label
-                        className={classes.title}
+                        className={classes.createTitle}
                     >
                         Клиенты
                     </label>
@@ -102,9 +103,7 @@ const Clients = () => {
 
                     {
                         isFetching ?
-                            <label>
-                                Загрузка...
-                            </label>
+                            <MainLoader/>
                             :
                             <ClientsTable/>
                     }

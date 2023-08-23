@@ -6,6 +6,7 @@ import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import classes from "./clients-page.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {ContactTypes} from "@/data/enums/contact-types";
+import LabelButton from "@/components/buttons/label-button/label-button";
 
 interface ClientRowProps {
     client: ClientModel
@@ -28,11 +29,11 @@ const ClientRow: FC<ClientRowProps> = ({ client }) => {
                 />
             </td>
 
-            <td
-                className={classes.previewButtonTitle}
-                onClick={() => onShowPreview(client)}
-            >
-                { client.name ?? 'Нет имени' }
+            <td>
+                <LabelButton
+                    onClick={() => onShowPreview(client)}
+                    text={client.name ?? 'Нет имени'}
+                />
             </td>
 
             <td>

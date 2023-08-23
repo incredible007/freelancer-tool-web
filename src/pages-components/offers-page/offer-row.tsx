@@ -5,6 +5,7 @@ import classes from "./offers-page.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
+import LabelButton from "@/components/buttons/label-button/label-button";
 
 interface OfferRowProps {
     offer: OfferModel
@@ -36,11 +37,11 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
                     />
                 </td>
 
-                <td
-                    className={classes.previewButtonTitle}
-                    onClick={() => onShowPreview(offer)}
-                >
-                    { offer.name ?? 'Нет имени' }
+                <td>
+                    <LabelButton
+                        onClick={() => onShowPreview(offer)}
+                        text={offer.name ?? 'Нет имени'}
+                    />
                 </td>
 
                 <td>

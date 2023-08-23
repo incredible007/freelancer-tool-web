@@ -7,6 +7,7 @@ import {useOrdersStore} from "@/store/use-orders.store";
 import {OrderModel} from "@/data/models/order.model";
 import {FormatMoney} from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
+import LabelButton from "@/components/buttons/label-button/label-button";
 
 interface OrderRowProps {
     order: OrderModel
@@ -50,11 +51,11 @@ const OrderRow: FC<OrderRowProps> = ({ order }) => {
                 />
             </td>
 
-            <td
-                className={classes.previewButtonTitle}
-                onClick={() => onShowPreview(order)}
-            >
-                { order.name ?? 'Нет имени' }
+            <td>
+                <LabelButton
+                    onClick={() => onShowPreview(order)}
+                    text={order.name ?? 'Нет имени'}
+                />
             </td>
 
             <td>

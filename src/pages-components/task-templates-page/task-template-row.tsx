@@ -4,6 +4,7 @@ import classes from "./task-templates-page.module.css";
 import {useTaskTemplatesStore} from "@/store/use-tasks-templates.store";
 import {shallow} from "zustand/shallow";
 import {TaskTemplateModel} from "@/data/models/task-template.model";
+import LabelButton from "@/components/buttons/label-button/label-button";
 
 interface TaskTemplateRowProps {
     template: TaskTemplateModel
@@ -27,11 +28,11 @@ const TaskTemplateRow: FC<TaskTemplateRowProps> = ({ template }) => {
                 />
             </td>
 
-            <td
-                className={classes.previewButtonTitle}
-                onClick={() => onShowPreview(template)}
-            >
-                { template.name ?? 'Нет названия' }
+            <td>
+                <LabelButton
+                    onClick={() => onShowPreview(template)}
+                    text={template.name ?? 'Нет имени'}
+                />
             </td>
 
             <td

@@ -13,6 +13,7 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import ClientsTable from "@/pages-components/clients-page/clients-table";
 import OrdersTable from "@/pages-components/orders-page/orders-table";
 import CreateOrder from "@/pages-components/orders-page/create-order";
+import MainLoader from "@/components/main-loader/main-loader";
 
 const Orders = () => {
 
@@ -66,7 +67,7 @@ const Orders = () => {
                     flexWrap={'nowrap'}
                 >
                     <label
-                        className={classes.title}
+                        className={classes.createTitle}
                     >
                         Заказы
                     </label>
@@ -102,9 +103,7 @@ const Orders = () => {
 
                     {
                         isFetching ?
-                            <label>
-                                Загрузка...
-                            </label>
+                            <MainLoader/>
                             :
                             <OrdersTable/>
                     }

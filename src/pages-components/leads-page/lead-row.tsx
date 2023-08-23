@@ -6,7 +6,7 @@ import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {ContactTypes} from "@/data/enums/contact-types";
 import VStack from "@/components/layouts/vstack/v-stack";
-import HighlightedLabel from "@/components/highlighted-label/highlighted-label";
+import LabelButton from "@/components/buttons/label-button/label-button";
 import HStack from "@/components/layouts/hstack/h-stack";
 import classes from './leads-page.module.css'
 
@@ -33,11 +33,11 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                 />
             </td>
 
-            <td
-                className={classes.previewButtonTitle}
-                onClick={() => onShowPreview(lead)}
-            >
-                { lead.name ?? 'Нет имени' }
+            <td>
+                <LabelButton
+                    onClick={() => onShowPreview(lead)}
+                    text={lead.name ?? 'Нет имени'}
+                />
             </td>
 
             <td>
@@ -66,7 +66,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                                 { 'Предложений нет' }
                             </label>
                             :
-                            lead.offers?.map(i => <HighlightedLabel text={i.name} key={i.id}/>)
+                            lead.offers?.map(i => <LabelButton text={i.name} key={i.id}/>)
                     }
                 </HStack>
             </td>

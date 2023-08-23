@@ -13,6 +13,7 @@ import {shallow} from "zustand/shallow";
 import OffersTable from "@/pages-components/offers-page/offers-table";
 import CreateOffer from "@/pages-components/offers-page/create-offer/create-offer";
 import UpdateOffer from "@/pages-components/offers-page/update-offer/update-offer";
+import MainLoader from "@/components/main-loader/main-loader";
 
 const Offers = () => {
 
@@ -68,7 +69,7 @@ const Offers = () => {
                     flexWrap={'nowrap'}
                 >
                     <label
-                        className={classes.title}
+                        className={classes.createTitle}
                     >
                         Предложения
                     </label>
@@ -104,9 +105,7 @@ const Offers = () => {
 
                     {
                         isFetching ?
-                            <label>
-                                Загрузка...
-                            </label>
+                            <MainLoader/>
                             :
                             <OffersTable/>
                     }

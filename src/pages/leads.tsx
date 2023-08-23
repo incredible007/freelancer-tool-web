@@ -13,6 +13,7 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import IconInput from "@/components/inputs/icon-input/icon-input";
 import LeadPreview from "@/pages-components/leads-page/lead-preview";
 import ConfirmDeleteModal from "@/pages-components/leads-page/confirm-delete-modal";
+import MainLoader from "@/components/main-loader/main-loader";
 
 const Leads = () => {
 
@@ -69,7 +70,7 @@ const Leads = () => {
                     flexWrap={'nowrap'}
                 >
                     <label
-                        className={classes.title}
+                        className={classes.createTitle}
                     >
                         Лиды
                     </label>
@@ -105,9 +106,7 @@ const Leads = () => {
 
                     {
                         isFetching ?
-                            <label>
-                                Загрузка...
-                            </label>
+                            <MainLoader/>
                             :
                             <LeadsTable/>
                     }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {NavRoutes} from "@/navigation/nav-routes";
 import VStack from "@/components/layouts/vstack/v-stack";
+import { motion } from 'framer-motion'
 
 const MainMenu = () => {
 
@@ -15,8 +16,10 @@ const MainMenu = () => {
 
             <div className={classes.root}>
 
-                <img
-                    src='/icons/main_logo.png'
+                <motion.img
+                    transition={{duration: 0.6, type: 'spring', damping: 8}}
+                    whileHover={{rotate: 360}}
+                    src='/icons/100_px_logo.svg'
                     style={{padding: '60px 0px'}}
                 />
 
