@@ -1,7 +1,11 @@
 import axios, {AxiosRequestConfig} from "axios";
 import {BASE_URL} from "@/data";
-import {LeadModel} from "@/data/models/lead.model";
 import {ClientModel} from "@/data/models/client.model";
+import {FetchDto} from "@/data/dto/fetch.dto";
+import {CreateClientDto} from "@/data/dto/clients/create-client.dto";
+import {UpdateClientDto} from "@/data/dto/clients/update-client.dto";
+import {CreateClientCommentDto} from "@/data/dto/clients/create-client-comment.dto";
+import {ClientCommentModel} from "@/data/models/client-comment.model";
 
 export class ClientsRepository {
 
@@ -18,4 +22,92 @@ export class ClientsRepository {
         const response = await axios.request<ClientModel[]>(config)
         return response.data
     }
+
+    static async fetchClients(fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch
+            },
+            method: 'post',
+            url: `${BASE_URL}/clients/fetch`,
+        }
+        const response = await axios.request<ClientModel[]>(config)
+        return response.data
+    }
+
+    static async createClient(dto: CreateClientDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/clients/create`,
+        }
+        const response = await axios.request<ClientModel>(config)
+        return response.data
+    }
+
+    static async updateClient(dto: UpdateClientDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/clients/update`,
+        }
+        const response = await axios.request<ClientModel>(config)
+        return response.data
+    }
+
+    static async createComment(dto: CreateClientCommentDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                ...dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/clients/create-comment`,
+        }
+        const response = await axios.request<ClientCommentModel>(config)
+        return response.data
+    }
+
+    static async fetchComments(clientId: number, fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch
+            },
+            params: {
+                clientId
+            },
+            method: 'post',
+            url: `${BASE_URL}/clients/fetch-comments`,
+        }
+        const response = await axios.request<ClientCommentModel[]>(config)
+        return response.data
+    }
+
+    static async destroyClients(clientIds: number[]) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                clientIds: clientIds
+            },
+            method: 'delete',
+            url: `${BASE_URL}/clients/delete-clients`,
+        }
+        const response = await axios.request(config)
+        return response.data
+    }
+
 }

@@ -8,8 +8,23 @@ import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
+import {ClientModel} from "@/data/models/client.model";
 
 export class OffersRepository {
+
+    static async searchOffers(searchValue: string) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                searchValue
+            },
+            method: 'get',
+            url: `${BASE_URL}/offers/search`,
+        }
+        const response = await axios.request<OfferModel[]>(config)
+        return response.data
+    }
 
     static async createServiceTask(dto: CreateOfferServiceTaskDto, offerId?: number) {
         const config: AxiosRequestConfig = {

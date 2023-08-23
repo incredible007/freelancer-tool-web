@@ -19,7 +19,13 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
-            offers: true,
+            offers: {
+                where: {
+                    NOT: {
+                        isArchive: true
+                    }
+                }
+            },
             contacts: true
         }
     })

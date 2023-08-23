@@ -193,7 +193,7 @@ export const useOffersStore = create(
             }
         }),
         {
-            name: 'useLeadsStore', // unique name
+            name: 'useOffersStore', // unique name
             storage: createJSONStorage(() => localStorage), // (optional) by default, 'localStorage' is used
             skipHydration: true
         }

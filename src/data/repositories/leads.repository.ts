@@ -38,6 +38,20 @@ export class LeadsRepository {
         return response.data
     }
 
+    static async convertToClient(leadModel: LeadModel) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                leadModel
+            },
+            method: 'post',
+            url: `${BASE_URL}/leads/convert-to-client`,
+        }
+        const response = await axios.request<ClientModel>(config)
+        return response.data
+    }
+
     static async createLead(dto: CreateLeadDto) {
         const config: AxiosRequestConfig = {
             headers: {

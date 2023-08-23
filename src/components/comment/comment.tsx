@@ -17,9 +17,9 @@ const Comment: FC<CommentProps> = ({ text, createdAt }) => {
             <VStack width={'100%'} horizontalAlign={'flex-end'}>
                 <HStack width={'100%'}  flexWrap={'nowrap'} gap={5} verticalAlign={'center'}>
                     <img src='/icons/comment_icon.svg'/>
-                    <label className={classes.text}>
+                    <p className={classes.text}>
                         { text }
-                    </label>
+                    </p>
                 </HStack>
                 <label className={classes.createdAtLabel}>
                     { prettyDateTime(createdAt) }

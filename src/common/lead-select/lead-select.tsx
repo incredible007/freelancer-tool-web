@@ -39,7 +39,6 @@ const LeadSelect: FC<LeadSelectProps> = ({
     const search = async () => {
         const clients = await LeadsRepository.searchLeads(debounceVal)
         setSearchLeads(clients)
-        setContextShow(true)
     }
 
     const onUpdateLead = (client: LeadModel) => {
@@ -74,7 +73,7 @@ const LeadSelect: FC<LeadSelectProps> = ({
                             <input
                                 onFocus={() => setFocus(true)}
                                 onBlur={() => setFocus(false)}
-                                onClick={search}
+                                onClick={() => setContextShow(true)}
                                 value={searchValue}
                                 onChange={e => setSearchValue(e.target.value ?? '')}
                                 className={classes.input}

@@ -39,7 +39,6 @@ const ClientSelect: FC<ClientSelectProps> = ({
     const search = async () => {
         const clients = await ClientsRepository.searchClients(debounceVal)
         setSearchClients(clients)
-        setContextShow(true)
     }
 
     const onUpdateClient = (client: ClientModel) => {
@@ -74,7 +73,7 @@ const ClientSelect: FC<ClientSelectProps> = ({
                             <input
                                 onFocus={() => setFocus(true)}
                                 onBlur={() => setFocus(false)}
-                                onClick={search}
+                                onClick={() => setContextShow(true)}
                                 value={searchValue}
                                 onChange={e => setSearchValue(e.target.value ?? '')}
                                 className={classes.input}

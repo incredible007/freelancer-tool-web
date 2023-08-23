@@ -156,7 +156,7 @@ export const useTaskTemplatesStore = create(
             }
         }),
         {
-            name: 'useLeadsStore', // unique name
+            name: 'useTaskTemplatesStore', // unique name
             storage: createJSONStorage(() => localStorage), // (optional) by default, 'localStorage' is used
             skipHydration: true
         }

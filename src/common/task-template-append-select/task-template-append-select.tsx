@@ -28,7 +28,6 @@ const TaskTemplateAppendSelect: FC<TaskTemplateAppendSelect> = ({ onAppend, hint
     const search = async () => {
         const clients = await TaskTemplatesRepository.searchTemplates(debounceVal)
         setSearchTemplates(clients)
-        setContextShow(true)
     }
 
     return (
@@ -52,7 +51,7 @@ const TaskTemplateAppendSelect: FC<TaskTemplateAppendSelect> = ({ onAppend, hint
                     <input
                         onFocus={() => setFocus(true)}
                         onBlur={() => setFocus(false)}
-                        onClick={search}
+                        onClick={() => setContextShow(true)}
                         value={searchValue}
                         onChange={e => setSearchValue(e.target.value ?? '')}
                         className={classes.input}

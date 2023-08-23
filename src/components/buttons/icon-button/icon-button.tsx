@@ -7,6 +7,7 @@ export enum IconButtonType {
     REFRESH,
     EDIT,
     CREATE,
+    CONVERT
 }
 
 interface IconButtonProps {
@@ -27,6 +28,8 @@ const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
                 return <img src='/icons/edit_icon.svg'/>
             case IconButtonType.CREATE:
                 return <img src='/icons/create_icon.svg'/>
+            case IconButtonType.CONVERT:
+                return <img src='/icons/convert_icon.svg'/>
         }
     }
 

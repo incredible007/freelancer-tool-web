@@ -14,6 +14,7 @@ import SmallButton from "@/components/buttons/small-button/small-button";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {ContactTypes} from "@/data/enums/contact-types";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 
 const LeadPreview = () => {
 
@@ -24,7 +25,8 @@ const LeadPreview = () => {
         leadComments,
         createComment,
         fetchLeadComments,
-        updateLead
+        updateLead,
+        convertToClient
     } = useLeadsStore(state => state, shallow)
 
     const [phone, setPhone] = useState<string>()
@@ -94,19 +96,31 @@ const LeadPreview = () => {
                             padding={60}
                             flexWrap={'nowrap'}
                         >
-                            <VStack
+                            <HStack
                                 flexWrap={'nowrap'}
-                                gap={5}
                                 width={'100%'}
-                                horizontalAlign={'flex-start'}
+                                horizontalAlign={'space-between'}
+                                verticalAlign={'center'}
                             >
-                                <label className={classes.secondTitle}>
-                                    { `ID ${previewLeadModel?.id}` }
-                                </label>
-                                <label className={classes.createTitle}>
-                                    { `${previewLeadModel?.name}` }
-                                </label>
-                            </VStack>
+                                <VStack
+                                    flexWrap={'nowrap'}
+                                    gap={5}
+                                    width={'100%'}
+                                    horizontalAlign={'flex-start'}
+                                >
+                                    <label className={classes.secondTitle}>
+                                        { `ID ${previewLeadModel?.id}` }
+                                    </label>
+                                    <label className={classes.createTitle}>
+                                        { `${previewLeadModel?.name}` }
+                                    </label>
+                                </VStack>
+
+                                <IconButton
+                                    type={IconButtonType.CONVERT}
+                                    onClick={convertToClient}
+                                />
+                            </HStack>
 
                             <VStack gap={20}>
                                 <PhoneInput

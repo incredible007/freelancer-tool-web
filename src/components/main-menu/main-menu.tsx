@@ -53,6 +53,28 @@ const MainMenu = () => {
                     </HStack>
                 </Link>
 
+                <Link
+                    href={NavRoutes.CLIENTS}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.CLIENTS) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Клиенты
+                    </HStack>
+                </Link>
+
+                <Link
+                    href={NavRoutes.ORDERS}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.ORDERS) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Заказы
+                    </HStack>
+                </Link>
+
                 <HStack
                     width={'100%'}
                     padding={'60px 20px'}

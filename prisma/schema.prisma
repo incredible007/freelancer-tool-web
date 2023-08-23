@@ -38,6 +38,7 @@ model Clients {
   clientType ClientTypes? @map("client_type")
   name       String?      @db.VarChar
   secondName String?      @map("second_name") @db.VarChar
+  isArchive  Boolean?     @default(false) @map("is_archive")
 
   clientComments                                       ClientComments[]
   lead                                                 Leads?           @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
