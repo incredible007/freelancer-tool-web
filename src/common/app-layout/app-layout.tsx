@@ -4,6 +4,7 @@ import {shallow} from "zustand/shallow";
 import VStack from "@/components/layouts/vstack/v-stack";
 import MainMenu from "@/components/main-menu/main-menu";
 import 'overlayscrollbars/overlayscrollbars.css';
+import LeadPreview from "@/common/lead-preview/lead-preview";
 
 interface AppLayoutProps {
     children: ReactNode
@@ -30,6 +31,8 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
                     </>
                     :
                     <>
+                        <LeadPreview/>
+
                         <MainMenu/>
 
                         <VStack>

@@ -10,6 +10,20 @@ import {ClientModel} from "@/data/models/client.model";
 
 export class LeadsRepository {
 
+    static async fetchLeadModel(leadId: number) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                leadId
+            },
+            method: 'get',
+            url: `${BASE_URL}/leads/fetch-model`,
+        }
+        const response = await axios.request<LeadModel>(config)
+        return response.data
+    }
+
     static async searchLeads(searchValue: string) {
         const config: AxiosRequestConfig = {
             headers: {
@@ -20,7 +34,7 @@ export class LeadsRepository {
             method: 'get',
             url: `${BASE_URL}/leads/search`,
         }
-        const response = await axios.request<ClientModel[]>(config)
+        const response = await axios.request<LeadModel[]>(config)
         return response.data
     }
 

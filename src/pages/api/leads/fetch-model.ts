@@ -1,0 +1,41 @@
+import {NextApiRequest, NextApiResponse} from "next";
+import {FetchDto} from "@/data/dto/fetch.dto";
+import {prisma} from "@/data/prisma";
+
+export default async function handler(
+    req: NextApiRequest,
+    res: NextApiResponse
+) {
+    console.log('==========================')
+    console.log(req.query.leadId)
+    console.log('==========================')
+
+    const leads = await prisma.leads.findFirst({
+        where: {
+            id: Number(req.query.leadId),
+            isArchive: {
+                not: true
+            }
+        },
+        orderBy: {
+            createdAt: 'desc'
+        },
+        include: {
+            offers: {
+                where: {
+                    NOT: {
+                        isArchive: true
+                    }
+                },
+                include: {
+                    offerServiceTasks: true
+                }
+            },
+            contacts: true
+        }
+    })
+
+    res
+        .status(200)
+        .json(leads)
+}

@@ -24,7 +24,6 @@ const AppendInput: FC<AppendInputProps> = ({
 
     const updateClicked = () => {
         if (text === '') return
-        console.log(11111)
         onAppend(text)
         setText('')
     }

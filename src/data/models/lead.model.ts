@@ -2,6 +2,7 @@ import {OfferModel} from "@/data/models/offer.model";
 import {NoteModel} from "@/data/models/note.model";
 import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {ContactModel} from "@/data/models/contact.model";
+import {InvoiceModel} from "@/data/models/invoice.model";
 
 export interface LeadModel {
     id: number
@@ -13,4 +14,5 @@ export interface LeadModel {
     offers?: OfferModel[]
     notes?: NoteModel[]
     contacts?: ContactModel[]
+    invoices?: InvoiceModel[]
 }

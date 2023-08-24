@@ -1,6 +1,6 @@
 .wrapper {
-    padding: 13px 20px;
-    border: 2px solid #E9E9EA;
+    padding: 5px 10px;
+    border: 1px solid #E9E9EA;
     border-radius: 5px;
     box-sizing: border-box;
     transition: 0.3s;
@@ -8,7 +8,7 @@
 
 .hint {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 15px;
     color: #828282;
 }
@@ -17,15 +17,15 @@
     outline: none;
     border: none;
     width: 100%;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 24px;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
     color: black;
 }
 
 .input::placeholder {
     font-weight: 500;
-    font-size: 20px;
-    line-height: 24px;
+    font-size: 11px;
+    line-height: 17px;
     color: #E9E9EA;
 }

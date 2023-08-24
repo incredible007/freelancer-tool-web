@@ -6,6 +6,7 @@ import {prettyDateTime} from "@/utils/date-formatter";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import LabelButton from "@/components/buttons/label-button/label-button";
+import { motion } from 'framer-motion'
 
 interface OfferRowProps {
     offer: OfferModel
@@ -28,7 +29,12 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
 
     return (
         <>
-            <tr>
+            <motion.tr
+                initial={{ height: 0, opacity: 0, x: '100%' }}
+                animate={{ height: 'auto' , opacity: 1, x: '0%' }}
+                transition={{duration: 2.0, type: 'spring'}}
+                exit={{ height: 0, opacity: 0, x: '100%'}}
+            >
 
                 <td height={70}>
                     <MainCheckbox
@@ -67,7 +73,7 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
                 </td>
 
 
-            </tr>
+            </motion.tr>
         </>
     );
 };

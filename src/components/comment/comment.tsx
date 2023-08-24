@@ -3,6 +3,7 @@ import classes from './comment.module.css'
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {prettyDateTime} from "@/utils/date-formatter";
+import { motion } from 'framer-motion'
 
 interface CommentProps {
     text?: string
@@ -11,8 +12,12 @@ interface CommentProps {
 
 const Comment: FC<CommentProps> = ({ text, createdAt }) => {
     return (
-        <div
+        <motion.div
             className={classes.wrapper}
+            initial={{ opacity: 0, y: '-100%' }}
+            animate={{ opacity: 1, y: '0%' }}
+            transition={{duration: 0.6, type: 'spring'}}
+            exit={{ opacity: 0, y: '-100%'}}
         >
             <VStack width={'100%'} horizontalAlign={'flex-end'}>
                 <HStack width={'100%'}  flexWrap={'nowrap'} gap={5} verticalAlign={'center'}>
@@ -25,7 +30,7 @@ const Comment: FC<CommentProps> = ({ text, createdAt }) => {
                     { prettyDateTime(createdAt) }
                 </label>
             </VStack>
-        </div>
+        </motion.div>
     );
 };
 

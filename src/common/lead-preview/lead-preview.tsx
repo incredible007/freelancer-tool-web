@@ -1,0 +1,158 @@
+import React, {useState} from 'react';
+import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {shallow} from "zustand/shallow";
+import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
+import VStack from "@/components/layouts/vstack/v-stack";
+import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
+import HStack from "@/components/layouts/hstack/h-stack";
+import {LeadTabs, leadTabsArr} from "@/common/lead-preview/lead-tabs";
+import LeadTab from "@/common/lead-preview/lead-tab";
+import Info from "@/common/lead-preview/tabs/info/info";
+import {AnimatePresence} from "framer-motion";
+import SystemNotificationModal from "@/components/system-notification-modal/system-notification-modal";
+import {prettyDateTime} from "@/utils/date-formatter";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
+import classes from './lead-preview.module.css'
+import MainLoader from "@/components/main-loader/main-loader";
+
+const LeadPreview = () => {
+
+    const {
+        isPreviewModalActive,
+        dismissPreview,
+        messages,
+        detachMessage,
+        lead,
+        isFetching,
+        fetchLeadModel
+    } = useLeadPreviewStore(state => state, shallow)
+
+    const [currTab, setTab] = useState<LeadTabs>(LeadTabs.INFO)
+
+    const updateTab = (tab: string) => {
+        setTab(tab as LeadTabs)
+    }
+
+    const renderContent = () => {
+        switch (currTab) {
+            case LeadTabs.FILES: return <></>
+            case LeadTabs.INVOICES: return <></>
+            case LeadTabs.OFFERS: return <></>
+            case LeadTabs.TASKS: return <></>
+            case LeadTabs.NOTES: return <></>
+            case LeadTabs.INFO: return <Info/>
+        }
+    }
+
+    const renderHeader = () => (
+        <>
+            <HStack gap={30}>
+                {
+                    leadTabsArr.map( i => (
+                        <LeadTab
+                            text={i.localize}
+                            count={10}
+                            isSelected={i.type === currTab}
+                            onClick={() => updateTab(i.type)}
+                        />
+                    ))
+                }
+            </HStack>
+
+            <HStack
+                width={'100%'}
+                flexWrap={'nowrap'}
+                horizontalAlign={'space-between'}
+                verticalAlign={'center'}
+            >
+                <VStack
+                    gap={5}
+                    horizontalAlign={'flex-start'}
+                >
+                    <label
+                        className={classes.caption}
+                    >
+                        { `ID ${lead?.id} Создан ${prettyDateTime(lead?.createdAt)}` }
+                    </label>
+                    <label
+                        className={classes.title}
+                    >
+                        { lead?.name ?? 'Без имени' }
+                    </label>
+                </VStack>
+
+                <HStack
+                    gap={10}
+                >
+                    <IconButton
+                        type={IconButtonType.REFRESH}
+                        onClick={fetchLeadModel}
+                    />
+                    <IconButton
+                        type={IconButtonType.DESTROY}
+                    />
+                    <IconButton
+                        type={IconButtonType.EMAIL}
+                    />
+                    <IconButton
+                        type={IconButtonType.SMS}
+                    />
+                    <IconButton
+                        type={IconButtonType.CONVERT}
+                    />
+                    <IconButton
+                        type={IconButtonType.ETC}
+                    />
+                </HStack>
+            </HStack>
+        </>
+    )
+
+    return (
+        <>
+
+            <AnimatePresence>
+                {
+                    messages.map(i => (
+                        <SystemNotificationModal
+                            key={i.id}
+                            notification={i}
+                            onDetach={detachMessage}
+                        />
+                    ))
+                }
+            </AnimatePresence>
+
+            <FullscreenModal
+                isActive={isPreviewModalActive}
+                onDismiss={dismissPreview}
+            >
+                <OverlayScrollbarsComponent
+                    options={ { scrollbars: { autoHide: 'scroll' } } }
+                    defer
+                >
+                    <VStack
+                        width={'70vw'}
+                        height={'95vh'}
+                        gap={40}
+                        padding={40}
+                        flexWrap={'nowrap'}
+                    >
+                        {
+                            isFetching ?
+                                <MainLoader/>
+                                :
+                                <>
+                                    { renderHeader() }
+
+                                    { renderContent() }
+                                </>
+                        }
+                    </VStack>
+                </OverlayScrollbarsComponent>
+            </FullscreenModal>
+        </>
+    );
+};
+
+export default LeadPreview;

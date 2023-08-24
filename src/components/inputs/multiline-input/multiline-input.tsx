@@ -1,5 +1,5 @@
 import React, {FC, HTMLInputTypeAttribute, useState} from 'react';
-import classes from "@/components/inputs/text-input/text-input.module.css";
+import classes from "./multiline-input.module.css";
 import VStack from "@/components/layouts/vstack/v-stack";
 
 interface MultilineInputProps {

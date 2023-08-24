@@ -1,0 +1,191 @@
+import React, {useEffect, useState} from 'react';
+import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {shallow} from "zustand/shallow";
+import HStack from "@/components/layouts/hstack/h-stack";
+import VStack from "@/components/layouts/vstack/v-stack";
+import PhoneInput from "@/components/inputs/phone-input/phone-input";
+import TextInput from "@/components/inputs/text-input/text-input";
+import {ContactTypes} from "@/data/enums/contact-types";
+import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
+import SmallButton from "@/components/buttons/small-button/small-button";
+import Comment from "@/components/comment/comment";
+import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
+import {AnimatePresence} from "framer-motion";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
+import OfferItem from "@/components/offer-item/offer-item";
+import InvoiceItem from "@/components/invoice-item/invoice-item";
+import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
+import EmptyActivity from "@/components/empty-activity/empty-activity";
+import EmptyOffer from "@/components/empty-offers/empty-offer";
+
+const Info = () => {
+
+    const {
+        lead,
+        leadComments,
+        fetchLeadComments,
+        createComment
+    } = useLeadPreviewStore(state => state, shallow)
+
+    const [phone, setPhone] = useState<string>()
+    const [name, setName] = useState<string>()
+    const [secondName, setSecondName] = useState<string>()
+    const [email, setEmail] = useState<string>()
+    const [telegram, setTelegram] = useState<string>()
+    const [comment, setComment] = useState<string>()
+
+    console.log(lead?.offers?.length)
+
+    useEffect(() => {
+        fetchLeadComments()
+
+        setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
+        setName(lead?.name)
+        setSecondName(lead?.secondName)
+        setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
+        // setTelegram()
+    }, [lead])
+
+    const createCommentFunc = () => {
+        const dto: CreateLeadCommentDto = {
+            leadId: lead?.id,
+            text: comment
+        }
+        createComment(dto)
+    }
+
+    return (
+        <>
+            <HStack
+                width={'100%'}
+                flexWrap={'nowrap'}
+                gap={40}
+            >
+                <VStack
+                    width={'50%'}
+                    gap={40}
+                >
+                    <VStack
+                        gap={20}
+                    >
+                        <PhoneInput
+                            value={phone}
+                            onUpdateValue={setPhone}
+                        />
+                        <TextInput
+                            hint={'Название лида'}
+                            value={name}
+                            onUpdateValue={setName}
+                        />
+                        <TextInput
+                            hint={'Фамилия клиента'}
+                            value={secondName}
+                            onUpdateValue={setSecondName}
+                        />
+                        <TextInput
+                            hint={'Почта'}
+                            value={email}
+                            onUpdateValue={setEmail}
+                        />
+                        <TextInput
+                            hint={'Телеграм'}
+                            value={telegram}
+                            onUpdateValue={setTelegram}
+                        />
+                    </VStack>
+
+
+                    <VStack
+                        gap={20}
+                        width={'100%'}
+                    >
+                        <HStack horizontalAlign={'space-between'} verticalAlign={'center'}>
+                            <label>
+                                Предложения
+                            </label>
+                            <IconButton
+                                type={IconButtonType.CREATE}
+                            />
+                        </HStack>
+
+                        {
+                            (lead?.offers && lead?.offers?.length !== 0) ?
+                                lead?.offers?.map(i => (
+                                    <OfferItem
+                                        offer={i}
+                                    />
+                                ))
+                                :
+                                <EmptyOffer/>
+                        }
+                    </VStack>
+
+                    <VStack
+                        gap={20}
+                        width={'100%'}
+                    >
+                        <HStack horizontalAlign={'space-between'} verticalAlign={'center'}>
+                            <label>
+                                Счета
+                            </label>
+                            <IconButton
+                                type={IconButtonType.CREATE}
+                            />
+                        </HStack>
+
+
+                        {
+                            (lead?.invoices && lead?.invoices?.length !== 0) ?
+                                lead?.invoices?.map(i => (
+                                    <InvoiceItem
+                                        invoice={i}
+                                    />
+                                ))
+                                :
+                                <EmptyInvoices/>
+                        }
+                    </VStack>
+
+
+                </VStack>
+
+                <VStack
+                    width={'50%'}
+                    gap={10}
+                >
+                    <VStack gap={10}>
+                        <MultilineInput
+                            hint={'Новый комментарий'}
+                            value={comment}
+                            onUpdateValue={setComment}
+                            height={170}
+                        />
+                        <VStack horizontalAlign={'flex-end'} width={'100%'}>
+                            <SmallButton
+                                title={'Отправить'}
+                                onClick={createCommentFunc}
+                            />
+                        </VStack>
+                    </VStack>
+
+                    <AnimatePresence>
+                        {
+                            leadComments.length > 0 ?
+                                leadComments.map(i => (
+                                    <Comment
+                                        text={i.text}
+                                        createdAt={i.createdAt}
+                                        key={i.id}
+                                    />
+                                ))
+                                :
+                                <EmptyActivity/>
+                        }
+                    </AnimatePresence>
+                </VStack>
+            </HStack>
+        </>
+    );
+};
+
+export default Info;

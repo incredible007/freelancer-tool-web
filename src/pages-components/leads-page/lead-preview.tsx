@@ -83,17 +83,19 @@ const LeadPreview = () => {
             >
                 <HStack
                     flexWrap={'nowrap'}
+                    padding={60}
+                    gap={30}
+                    minHeight={'90vh'}
                 >
                     <OverlayScrollbarsComponent
                         options={ { scrollbars: { autoHide: 'scroll' } } }
                         defer
                     >
                         <VStack
-                            width={700}
+                            width={500}
                             minHeight={600}
                             maxHeight={'90vh'}
                             gap={60}
-                            padding={60}
                             flexWrap={'nowrap'}
                         >
                             <HStack
@@ -158,11 +160,10 @@ const LeadPreview = () => {
                         defer
                     >
                         <VStack
-                            width={700}
+                            width={500}
                             minHeight={600}
                             maxHeight={'90vh'}
                             gap={20}
-                            padding={60}
                             flexWrap={'nowrap'}
                         >
                             <VStack gap={10}>

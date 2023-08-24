@@ -9,6 +9,7 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import LabelButton from "@/components/buttons/label-button/label-button";
 import HStack from "@/components/layouts/hstack/h-stack";
 import classes from './leads-page.module.css'
+import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 
 interface LeadRowProps {
     lead: LeadModel
@@ -23,6 +24,10 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
         updateLeadSelection
     } = useLeadsStore(state => state, shallow)
 
+    const {
+        showLeadPreview
+    } = useLeadPreviewStore(state => state, shallow)
+
     return (
         <tr>
 
@@ -35,7 +40,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
 
             <td>
                 <LabelButton
-                    onClick={() => onShowPreview(lead)}
+                    onClick={() => showLeadPreview(lead)}
                     text={lead.name ?? 'Нет имени'}
                 />
             </td>

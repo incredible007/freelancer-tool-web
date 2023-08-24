@@ -4,6 +4,7 @@ import LeadRow from "@/pages-components/leads-page/lead-row";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import OfferRow from "@/pages-components/offers-page/offer-row";
+import {AnimatePresence} from "framer-motion";
 
 const OffersTable = () => {
 
@@ -25,9 +26,11 @@ const OffersTable = () => {
             </thead>
 
             <tbody>
-            {
-                offers.map(i => <OfferRow key={i.id} offer={i}/>)
-            }
+            <AnimatePresence>
+                {
+                    offers.map(i => <OfferRow key={i.id} offer={i}/>)
+                }
+            </AnimatePresence>
             </tbody>
         </table>
     );

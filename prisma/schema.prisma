@@ -425,6 +425,11 @@ enum ContactTypes {
   EMAIL_TYPE
   LINK_TYPE
   ADDRESS_TYPE
+  TELEGRAM
+  VK
+  OK
+  INSTAGRAM
+  WEBSITE
 
   @@map("contact_types")
 }

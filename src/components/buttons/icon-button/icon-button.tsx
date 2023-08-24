@@ -7,7 +7,10 @@ export enum IconButtonType {
     REFRESH,
     EDIT,
     CREATE,
-    CONVERT
+    CONVERT,
+    EMAIL,
+    ETC,
+    SMS,
 }
 
 interface IconButtonProps {
@@ -29,7 +32,13 @@ const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
             case IconButtonType.CREATE:
                 return <img src='/icons/create_icon.svg'/>
             case IconButtonType.CONVERT:
-                return <img src='/icons/convert_icon.svg'/>
+                return <img src='/icons/convert_to_client_icon.svg'/>
+            case IconButtonType.EMAIL:
+                return <img src='/icons/email_icon.svg'/>
+            case IconButtonType.ETC:
+                return <img src='/icons/etc_icon.svg'/>
+            case IconButtonType.SMS:
+                return <img src='/icons/sms_icon.svg'/>
         }
     }
 
@@ -39,7 +48,7 @@ const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
                 className={classes.root}
                 onClick={onClick}
                 disabled={isDisable}
-                style={{ borderColor: type === IconButtonType.DESTROY ? '#EB5757' : '#4F3FDE'}}
+                style={{ borderColor: type === IconButtonType.DESTROY ? '#EB5757' : 'rgba(66, 99, 88, 0.20)'}}
             >
                 { renderIcon() }
             </button>

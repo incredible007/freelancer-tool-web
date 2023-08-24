@@ -2,13 +2,13 @@
     box-sizing: border-box;
     outline: none;
     border: none;
-    background-color: #4F3FDE;
+    background-color: #426358;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 12px;
     line-height: 18px;
     color: #FFFFFF;
-    padding: 6px 15px;
+    padding: 7px 10px;
     border-radius: 5px;
 }
 
@@ -18,7 +18,7 @@
     border: none;
     background-color: #BDBDBD;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 12px;
     line-height: 18px;
     color: #FFFFFF;

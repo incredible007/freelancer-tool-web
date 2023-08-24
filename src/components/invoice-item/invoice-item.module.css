@@ -1,0 +1,58 @@
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding: 10px;
+    align-items: flex-start;
+    gap: 10px;
+    justify-content: space-between;
+    border-radius: 10px;
+    background: rgba(242, 242, 242, 0.37);
+    transition: 0.3s;
+}
+
+.wrapper:hover {
+    opacity: 0.5;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.priceLabel {
+    color: #141413;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    pointer-events: none;
+    text-align: end;
+}
+
+.timeEstimationLabel {
+    color: #000;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    pointer-events: none;
+    text-align: end;
+}
+
+.caption {
+    color: #BDBDBD;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    pointer-events: none;
+    text-align: start;
+}
+
+.title {
+    color: #141413;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-align: start;
+    pointer-events: none;
+}
