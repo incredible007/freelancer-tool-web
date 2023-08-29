@@ -327,6 +327,7 @@ model SubTasks {
   createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
   name      String?   @db.VarChar
   taskId    Int?      @map("task_id")
+  isDone    Boolean?  @default(false) @map("is_done")
   task      Tasks?    @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("sub_tasks")
@@ -373,6 +374,8 @@ model Tasks {
   deadline      DateTime?      @db.Timestamp(6)
   timeLoggedSec Int?           @map("time_logged_sec")
   timePlanSec   Int?           @map("time_plan_sec")
+  isDone        Boolean?       @default(false) @map("is_done")
+  doneAt        DateTime?      @map("done_at") @db.Timestamp(6)
   leadActivity  LeadActivity[]
   leadsToTasks  LeadsToTasks[]
   mediaToTask   MediaToTask[]
@@ -428,13 +431,12 @@ model LeadActivity {
   upOfferId   Int?               @map("up_offer_id")
   upTaskId    Int?               @map("up_task_id")
   leadId      Int?               @map("lead_id")
-
-  upClient  Clients?  @relation(fields: [upClientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_client_id_fkey")
-  upComment Comments? @relation(fields: [upCommentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_comment_id_fkey")
-  upInvoice Invoices? @relation(fields: [upInvoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_invoice_id_fkey")
-  lead      Leads?    @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  upOffer   Offers?   @relation(fields: [upOfferId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_offer_id_fkey")
-  upTask    Tasks?    @relation(fields: [upTaskId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_task_id_fkey")
+  upClient    Clients?           @relation(fields: [upClientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_client_id_fkey")
+  upComment   Comments?          @relation(fields: [upCommentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_comment_id_fkey")
+  upInvoice   Invoices?          @relation(fields: [upInvoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_invoice_id_fkey")
+  lead        Leads?             @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  upOffer     Offers?            @relation(fields: [upOfferId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_offer_id_fkey")
+  upTask      Tasks?             @relation(fields: [upTaskId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "lead_activity_task_id_fkey")
 
   @@map("lead_activity")
 }

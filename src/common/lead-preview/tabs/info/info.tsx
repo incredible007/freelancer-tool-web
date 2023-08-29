@@ -18,6 +18,9 @@ import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
+import {TaskModel} from "@/data/models/task.model";
+import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
+import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 
 const Info = () => {
 
@@ -25,7 +28,10 @@ const Info = () => {
         lead,
         leadComments,
         fetchLeadComments,
-        createComment
+        createComment,
+        createSubtask,
+        updateSubtask,
+        leadTasks
     } = useLeadPreviewStore(state => state, shallow)
 
     const [phone, setPhone] = useState<string>()
@@ -35,8 +41,6 @@ const Info = () => {
     const [telegram, setTelegram] = useState<string>()
     const [comment, setComment] = useState<string>()
 
-    console.log(lead?.offers?.length)
-
     useEffect(() => {
         fetchLeadComments()
 
@@ -44,7 +48,7 @@ const Info = () => {
         setName(lead?.name)
         setSecondName(lead?.secondName)
         setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
-        // setTelegram()
+        setTelegram(lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value)
     }, [lead])
 
     const createCommentFunc = () => {
@@ -156,10 +160,12 @@ const Info = () => {
                 >
                     <AnimatePresence>
                         {
-                            lead?.tasks?.map(i => (
+                            leadTasks.map(i => (
                                 <TaskItem
                                     task={i}
                                     key={i.id}
+                                    onCreateSubtask={createSubtask}
+                                    onUpdateSubtask={updateSubtask}
                                 />
                             ))
                         }

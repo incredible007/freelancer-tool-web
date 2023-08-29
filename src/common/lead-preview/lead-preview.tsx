@@ -14,6 +14,7 @@ import {prettyDateTime} from "@/utils/date-formatter";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import classes from './lead-preview.module.css'
 import MainLoader from "@/components/main-loader/main-loader";
+import CreateTaskModal from "@/common/lead-preview/create-task-modal";
 
 const LeadPreview = () => {
 
@@ -24,7 +25,8 @@ const LeadPreview = () => {
         detachMessage,
         lead,
         isFetching,
-        fetchLeadModel
+        fetchLeadModel,
+        onCreateTask
     } = useLeadPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<LeadTabs>(LeadTabs.INFO)
@@ -93,6 +95,7 @@ const LeadPreview = () => {
                     />
                     <IconButton
                         type={IconButtonType.EMAIL}
+                        onClick={onCreateTask}
                     />
                     <IconButton
                         type={IconButtonType.SMS}
@@ -151,6 +154,8 @@ const LeadPreview = () => {
                     </VStack>
                 </OverlayScrollbarsComponent>
             </FullscreenModal>
+
+            <CreateTaskModal/>
         </>
     );
 };

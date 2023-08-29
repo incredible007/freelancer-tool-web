@@ -44,6 +44,7 @@ const AppendInput: FC<AppendInputProps> = ({
                     gap={4}
                     flexWrap={'nowrap'}
                     horizontalAlign={'space-between'}
+                    width={'100%'}
                 >
                     <input
                         onFocus={() => setFocus(true)}

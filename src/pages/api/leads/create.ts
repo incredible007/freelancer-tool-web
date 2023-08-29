@@ -28,10 +28,10 @@ export default async function handler(
                             contactType: ContactTypes.PHONE_TYPE,
                             value: dto?.phone
                         },
-                        // {
-                        //     contactType: ContactTypes.TEL,
-                        //     value: dto?.email
-                        // },
+                        {
+                            contactType: ContactTypes.TELEGRAM,
+                            value: dto?.telegram
+                        },
                     ]
                 }
             }

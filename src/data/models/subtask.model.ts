@@ -3,4 +3,5 @@ export interface SubtaskModel {
     createdAt?: Date
     name?: string
     isDone?: boolean
+    taskId?: number
 }

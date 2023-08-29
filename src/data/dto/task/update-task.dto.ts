@@ -1,0 +1,6 @@
+import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
+
+export interface UpdateTaskDto extends CreateTaskDto {
+    id: number
+    isDone?: boolean
+}

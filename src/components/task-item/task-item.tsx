@@ -8,15 +8,24 @@ import {SubtaskModel} from "@/data/models/subtask.model";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import AppendInput from "@/components/inputs/append-input/append-input";
 import {prettyDateTime} from "@/utils/date-formatter";
+import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
+import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 
 interface TaskItemProps {
     task: TaskModel
     initExpanded?: boolean
     onPreviewClicked?: () => void
-    onSubtaskDone?: (subtask: SubtaskModel) => void
+    onUpdateSubtask?: (dto: UpdateSubtaskDto) => void
+    onCreateSubtask?: (dto: CreateSubtaskDto) => void
 }
 
-const TaskItem: FC<TaskItemProps> = ({ task, initExpanded, onSubtaskDone, onPreviewClicked }) => {
+const TaskItem: FC<TaskItemProps> = ({
+                                         task,
+                                         initExpanded,
+                                         onUpdateSubtask = () => {},
+                                         onPreviewClicked,
+                                         onCreateSubtask = () => {}
+                                     }) => {
 
     const [expanded, setExpanded] = useState(false)
     const [subtasks, setSubtask] = useState<SubtaskModel[]>([])
@@ -27,7 +36,6 @@ const TaskItem: FC<TaskItemProps> = ({ task, initExpanded, onSubtaskDone, onPrev
     }, [])
 
     const onAppendSubTask = (name: string) => {
-        console.log(2222)
         setSubtask([
             ...subtasks,
             {
@@ -36,6 +44,18 @@ const TaskItem: FC<TaskItemProps> = ({ task, initExpanded, onSubtaskDone, onPrev
                 isDone: false
             }
         ])
+        onCreateSubtask({ name: name, taskId: task.id })
+    }
+
+    const onDoneUpdateSubtask = (value: boolean, subtask: SubtaskModel) => {
+        const update = {
+            ...subtask,
+            isDone: value
+        }
+        setSubtask([
+            ...subtasks.map(i => i.id === subtask.id ? update : i)
+        ])
+        onUpdateSubtask({ isDone: value, id: subtask.id })
     }
 
     return (
@@ -106,9 +126,11 @@ const TaskItem: FC<TaskItemProps> = ({ task, initExpanded, onSubtaskDone, onPrev
                                             >
                                                 <MainCheckbox
                                                     selected={i.isDone ?? false}
-                                                    onUpdate={() => {}}
+                                                    onUpdate={val => onDoneUpdateSubtask(val, i)}
                                                 />
-                                                <label className={classes.subtaskName}>
+                                                <label
+                                                    className={classes.subtaskName}
+                                                >
                                                     { i.name }
                                                 </label>
                                             </HStack>

@@ -4,6 +4,8 @@
     border-radius: 5px;
     box-sizing: border-box;
     transition: 0.3s;
+    background-color: #fff;
+    width: 100%;
 }
 
 .input {

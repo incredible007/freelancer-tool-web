@@ -7,6 +7,7 @@ interface MainCheckboxProps {
 }
 
 const MainCheckbox: FC<MainCheckboxProps> = ({ selected, onUpdate }) => {
+
     return (
         <>
             <div
