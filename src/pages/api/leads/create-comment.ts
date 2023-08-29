@@ -14,9 +14,15 @@ export default async function handler(
     console.log(dto)
     console.log('=====================')
 
-    const comment = await prisma.leadComments.create({
+    const comment = await prisma.comments.create({
         data: {
-            ...dto
+            text: dto?.text
+        }
+    })
+    const commentConnect = await prisma.leadComments.create({
+        data: {
+            leadId: dto?.leadId,
+            commentId: comment.id
         },
     })
 

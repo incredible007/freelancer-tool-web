@@ -10,7 +10,7 @@ export default async function handler(
     console.log(req.query.leadId)
     console.log('==========================')
 
-    const leads = await prisma.leads.findFirst({
+    const lead = await prisma.leads.findFirst({
         where: {
             id: Number(req.query.leadId),
             isArchive: {
@@ -21,21 +21,40 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
-            offers: {
-                where: {
-                    NOT: {
-                        isArchive: true
-                    }
-                },
+            leadsToOffers: {
                 include: {
-                    offerServiceTasks: true
+                    offer: {
+                        where: {
+                            NOT: {
+                                isArchive: true
+                            }
+                        },
+                        include: {
+                            offerServiceTasks: true
+                        }
+                    }
+                }
+            },
+            leadsToTasks: {
+                include: {
+                    task: {
+                        include: {
+                            subTasks: true
+                        }
+                    }
                 }
             },
             contacts: true
         }
     })
 
+    const mapped = {
+        ...lead,
+        offers: lead?.leadsToOffers.map(o => o.offer),
+        tasks: lead?.leadsToTasks.map(t => t.task)
+    }
+
     res
         .status(200)
-        .json(leads)
+        .json(mapped)
 }

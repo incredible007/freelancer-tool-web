@@ -51,13 +51,21 @@ export default async function handler(
             offerServiceTasks: undefined
         },
         include: {
-            client: true,
             offerServiceTasks: true,
-            lead: true
+            leadsToOffers: {
+                include: {
+                    lead: true
+                }
+            },
         }
     })
 
+    const mapped = {
+        ...offer,
+        lead: offer?.leadsToOffers.at(0)?.lead
+    }
+
     res
         .status(200)
-        .json(offer)
+        .json(mapped)
 }

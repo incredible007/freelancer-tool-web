@@ -17,6 +17,7 @@ import InvoiceItem from "@/components/invoice-item/invoice-item";
 import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
+import TaskItem from "@/components/task-item/task-item";
 
 const Info = () => {
 
@@ -153,6 +154,17 @@ const Info = () => {
                     width={'50%'}
                     gap={10}
                 >
+                    <AnimatePresence>
+                        {
+                            lead?.tasks?.map(i => (
+                                <TaskItem
+                                    task={i}
+                                    key={i.id}
+                                />
+                            ))
+                        }
+                    </AnimatePresence>
+
                     <VStack gap={10}>
                         <MultilineInput
                             hint={'Новый комментарий'}

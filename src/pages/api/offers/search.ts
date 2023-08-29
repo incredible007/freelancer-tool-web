@@ -17,13 +17,21 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
-            client: true,
-            lead: true,
+            leadsToOffers: {
+                include: {
+                    lead: true
+                }
+            },
             offerServiceTasks: true
         }
     })
 
+    const mapped = offers.map(i => ({
+        ...i,
+        lead: i.leadsToOffers.at(0)?.lead
+    }))
+
     res
         .status(200)
-        .json(offers)
+        .json(mapped)
 }

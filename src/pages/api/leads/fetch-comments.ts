@@ -16,9 +16,14 @@ export default async function handler(
         orderBy: {
             createdAt: 'desc'
         },
+        include: {
+            comment: true
+        }
     })
+
+    const mapped = comments.map(i => i.comment)
 
     res
         .status(200)
-        .json(comments)
+        .json(mapped)
 }
