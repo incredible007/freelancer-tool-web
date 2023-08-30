@@ -44,21 +44,23 @@ export default async function handler(
             }
         },
         include: {
-            leadsToOffers: {
+            offers: {
+                where: {
+                    NOT: {
+                        isArchive: true
+                    }
+                },
+            },
+            tasks: {
                 include: {
-                    offer: true
+                    subTasks: true
                 }
             },
             contacts: true
         }
     })
 
-    const mapped = {
-        ...lead,
-        offers: lead?.leadsToOffers.map(o => o.offer)
-    }
-
     res
         .status(200)
-        .json(mapped)
+        .json(lead)
 }

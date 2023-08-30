@@ -26,8 +26,8 @@ const Info = () => {
 
     const {
         lead,
-        leadComments,
-        fetchLeadComments,
+        leadActivity,
+        fetchLeadActivity,
         createComment,
         createSubtask,
         updateSubtask,
@@ -42,7 +42,7 @@ const Info = () => {
     const [comment, setComment] = useState<string>()
 
     useEffect(() => {
-        fetchLeadComments()
+        fetchLeadActivity()
 
         setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
         setName(lead?.name)
@@ -78,6 +78,7 @@ const Info = () => {
                             onUpdateValue={setPhone}
                         />
                         <TextInput
+                            isEditable={true}
                             hint={'Название лида'}
                             value={name}
                             onUpdateValue={setName}
@@ -188,10 +189,10 @@ const Info = () => {
 
                     <AnimatePresence>
                         {
-                            leadComments.length > 0 ?
-                                leadComments.map(i => (
+                            leadActivity.length > 0 ?
+                                leadActivity.map(i => (
                                     <Comment
-                                        text={i.text}
+                                        text={i.commentText}
                                         createdAt={i.createdAt}
                                         key={i.id}
                                     />

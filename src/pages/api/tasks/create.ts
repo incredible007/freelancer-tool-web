@@ -8,7 +8,6 @@ export default async function handler(
     res: NextApiResponse
 ) {
     const dto: CreateTaskDto | undefined = req.body.dto
-    const leadId: number | undefined = req.body.leadId
 
     console.log('=====================')
     console.log(dto)
@@ -28,14 +27,12 @@ export default async function handler(
             }
         },
         include: {
-            subTasks: true
-        }
-    })
-
-    await prisma.leadsToTasks.create({
-        data: {
-            taskId: task.id,
-            leadId: leadId
+            subTasks: true,
+            client: true,
+            offer: true,
+            invoice: true,
+            lead: true,
+            order: true
         }
     })
 

@@ -13,12 +13,13 @@ import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import {TasksRepository} from "@/data/repositories/tasks.repository";
 import {TaskModel} from "@/data/models/task.model";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
+import {LeadActivityModel} from "@/data/models/lead-activity.model";
 
 interface LeadPreviewStoreState {
     isFetching: boolean
     isPreviewModalActive: boolean
     lead?: LeadModel
-    leadComments: LeadCommentModel[]
+    leadActivity: LeadActivityModel[]
     leadTasks: TaskModel[]
 
     isConfirmDeleteActive: boolean
@@ -39,7 +40,7 @@ interface LeadPreviewStoreState {
 
     fetchLeadModel: () => void
     fetchTasks: () => void
-    fetchLeadComments: () => void
+    fetchLeadActivity: () => void
     destroyLead: () => void
     createComment: (dto: CreateLeadCommentDto) => void
     updateLead: (dto: UpdateLeadDto) => void
@@ -53,7 +54,7 @@ export const useLeadPreviewStore = create(
         (set, get, store) => ({
             isFetching: true,
             isPreviewModalActive: false,
-            leadComments: [],
+            leadActivity: [],
             leadTasks: [],
 
             isConfirmDeleteActive: false,
@@ -75,7 +76,7 @@ export const useLeadPreviewStore = create(
             dismissPreview: () => set({
                 isPreviewModalActive: false,
                 lead: undefined,
-                leadComments: []
+                leadActivity: []
             }),
             onConvertToClient: () => {
             },
@@ -112,13 +113,13 @@ export const useLeadPreviewStore = create(
                 }
                 set({ isFetching: false })
             },
-            fetchLeadComments: async () => {
+            fetchLeadActivity: async () => {
                 const id = get().lead?.id
                 if (!id) return
                 try {
                     const res = await LeadsRepository.fetchComments(id)
                     set({
-                        leadComments: res,
+                        leadActivity: res,
                     })
                 } catch (e) {
                     const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
@@ -134,7 +135,7 @@ export const useLeadPreviewStore = create(
                     const res = await LeadsRepository.createComment(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
-                        leadComments: [res, ...get().leadComments],
+                        leadActivity: [res, ...get().leadActivity],
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
@@ -148,7 +149,7 @@ export const useLeadPreviewStore = create(
             },
             fetchTasks: async () => {
                 try {
-                    const res = await TasksRepository.fetchTasks({ take: 10 }, { isDone: false })
+                    const res = await TasksRepository.fetchTasks({ take: 10 }, { isDone: false, leadId: get().lead?.id })
                     set({
                         leadTasks: res,
                     })

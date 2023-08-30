@@ -1,0 +1,9 @@
+.header {
+    position: sticky;
+    overflow: hidden;
+    filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.2));
+    z-index: 1;
+    transition: 0.3s;
+    /*background: white;*/
+    /*background: url('/public/icons/false_icon.svg') repeat;*/
+}

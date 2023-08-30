@@ -4,6 +4,7 @@ import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {ContactModel} from "@/data/models/contact.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {TaskModel} from "@/data/models/task.model";
+import {LeadActivityModel} from "@/data/models/lead-activity.model";
 
 export interface LeadModel {
     id: number
@@ -11,7 +12,7 @@ export interface LeadModel {
     name?: string
     secondName?: string
 
-    comments?: LeadCommentModel[]
+    leadActivity?: LeadActivityModel[]
     offers?: OfferModel[]
     notes?: NoteModel[]
     contacts?: ContactModel[]

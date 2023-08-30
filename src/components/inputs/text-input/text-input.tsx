@@ -1,12 +1,14 @@
-import React, {FC, HTMLInputTypeAttribute, useState} from 'react';
+import React, {FC, HTMLInputTypeAttribute, useEffect, useRef, useState} from 'react';
 import classes from './text-input.module.css'
 import VStack from "@/components/layouts/vstack/v-stack";
+import HStack from "@/components/layouts/hstack/h-stack";
 
 interface TextInputProps {
     value?: string
     placeholder?: string
     hint?: string
     type?: HTMLInputTypeAttribute
+    isEditable?: boolean
     onUpdateValue?: (val: string) => void
 }
 
@@ -15,33 +17,98 @@ const TextInput: FC<TextInputProps> = ({
                                            onUpdateValue = () => {},
                                            placeholder = 'Введите текст',
                                            type,
+                                           isEditable,
                                            hint
                                        }) => {
 
+    const [innerValue, setInnerValue] = useState(value ?? '')
     const [focused, setFocus] = useState(false)
+    const inputRef = useRef<HTMLInputElement>(null)
+
+    useEffect(() => {
+        setInnerValue(value ?? '')
+    }, [value])
+
+    const onCancel = () => {
+        setInnerValue(value ?? '')
+    }
+
+    const onSave = () => {
+        if (value !== innerValue) {
+            onUpdateValue(innerValue)
+        }
+        setFocus(false)
+        inputRef?.current?.blur()
+    }
+
+    const handleBlur = () => {
+        if (!isEditable) {
+            onUpdateValue(innerValue)
+        }
+        setFocus(false)
+    }
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === 'Enter') {
+            onSave()
+        }
+    }
 
     return (
         <div
             className={classes.wrapper}
             style={{ borderColor: focused ? '#4F3FDE' : '#E9E9EA'}}
         >
-            <VStack gap={4} flexWrap={'nowrap'} horizontalAlign={'flex-start'}>
-                <label
-                    className={classes.hint}
+            <HStack
+                width={'100%'}
+                horizontalAlign={'space-between'}
+                flexWrap={'nowrap'}
+            >
+                <VStack
+                    gap={4}
+                    width={'100%'}
+                    flexWrap={'nowrap'}
+                    horizontalAlign={'flex-start'}
                 >
-                    { hint }
-                </label>
+                    <label
+                        className={classes.hint}
+                    >
+                        { hint }
+                    </label>
 
-                <input
-                    onFocus={() => setFocus(true)}
-                    onBlur={() => setFocus(false)}
-                    type={type}
-                    value={value}
-                    onChange={e => onUpdateValue(e.target.value ?? '')}
-                    className={classes.input}
-                    placeholder={placeholder}
-                />
-            </VStack>
+                    <input
+                        ref={inputRef}
+                        onFocus={() => setFocus(true)}
+                        onBlur={handleBlur}
+                        onKeyDown={handleKeyDown}
+                        type={type}
+                        value={innerValue}
+                        onChange={e => setInnerValue(e.target.value ?? '')}
+                        className={classes.input}
+                        placeholder={placeholder}
+                    />
+                </VStack>
+
+                {
+                    (isEditable && value !== innerValue) &&
+                    <HStack
+                        gap={5}
+                        flexWrap={'nowrap'}
+                    >
+                        <img
+                            src='/icons/cancel_icon.svg'
+                            onClick={onCancel}
+                            className={classes.contextButton}
+                        />
+
+                        <img
+                            src='/icons/save_icon.svg'
+                            onClick={onSave}
+                            className={classes.contextButton}
+                        />
+                    </HStack>
+                }
+            </HStack>
         </div>
     );
 };

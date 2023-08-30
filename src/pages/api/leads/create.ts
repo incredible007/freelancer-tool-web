@@ -37,7 +37,7 @@ export default async function handler(
             }
         },
         include: {
-            leadsToOffers: true,
+            offers: true,
             contacts: true
         }
     })

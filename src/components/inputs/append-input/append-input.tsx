@@ -32,7 +32,7 @@ const AppendInput: FC<AppendInputProps> = ({
         if (event.key === 'Enter') {
             updateClicked()
         }
-    };
+    }
 
     return (
         <>

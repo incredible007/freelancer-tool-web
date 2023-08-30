@@ -7,6 +7,7 @@ import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {ClientModel} from "@/data/models/client.model";
+import {LeadActivityModel} from "@/data/models/lead-activity.model";
 
 export class LeadsRepository {
 
@@ -119,9 +120,9 @@ export class LeadsRepository {
                 leadId
             },
             method: 'post',
-            url: `${BASE_URL}/leads/fetch-comments`,
+            url: `${BASE_URL}/leads/fetch-activity`,
         }
-        const response = await axios.request<LeadCommentModel[]>(config)
+        const response = await axios.request<LeadActivityModel[]>(config)
         return response.data
     }
 

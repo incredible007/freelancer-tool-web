@@ -1,7 +1,5 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
-import {ContactTypes} from "@/data/enums/contact-types";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 
 export default async function handler(
@@ -41,43 +39,22 @@ export default async function handler(
         )) ?? []
     ])
 
-    if (dto?.leadId) {
-        await prisma.leadsToOffers.create({
-            data: {
-                offerId: newOffer.id,
-                leadId: dto.leadId
-            },
-        })
-    }
-
-    // todo: create clientsToOffers
-
     const offer = await prisma.offers.findFirst({
         where: {
             id: newOffer.id
         },
         include: {
-            // client: true,
-            leadsToOffers: {
-                include: {
-                    lead: true
-                }
-            },
+            client: true,
             offerServiceTasks: {
                 include: {
                     offerServiceSubtasks: true
                 }
             },
-            // lead: true
+            lead: true
         }
     })
 
-    const mapped = {
-        ...offer,
-        lead: offer?.leadsToOffers.at(0)?.lead
-    }
-
     res
         .status(200)
-        .json(mapped)
+        .json(offer)
 }

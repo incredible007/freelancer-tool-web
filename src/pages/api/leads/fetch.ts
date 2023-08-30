@@ -19,32 +19,24 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
-            leadsToOffers: {
-                include: {
-                    offer: {
-                        where: {
-                            NOT: {
-                                isArchive: true
-                            }
-                        },
+            offers: {
+                where: {
+                    NOT: {
+                        isArchive: true
                     }
-                }
+                },
             },
-            leadsToTasks: {
+            tasks: {
                 include: {
-                    task: true
+                    subTasks: true
                 }
             },
             contacts: true
         }
     })
 
-    const mapped = leads.map(i => ({
-        ...i,
-        offers: i.leadsToOffers.map(o => o.offer),
-    }))
 
     res
         .status(200)
-        .json(mapped)
+        .json(leads)
 }

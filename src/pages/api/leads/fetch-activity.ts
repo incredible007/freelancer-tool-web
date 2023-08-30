@@ -8,7 +8,7 @@ export default async function handler(
 ) {
     const fetch: FetchDto | undefined = req.body.fetch
 
-    const comments = await prisma.leadComments.findMany({
+    const activity = await prisma.leadActivity.findMany({
         ...fetch,
         where: {
             leadId: Number(req.query.leadId)
@@ -16,14 +16,9 @@ export default async function handler(
         orderBy: {
             createdAt: 'desc'
         },
-        include: {
-            comment: true
-        }
     })
-
-    const mapped = comments.map(i => i.comment)
 
     res
         .status(200)
-        .json(mapped)
+        .json(activity)
 }

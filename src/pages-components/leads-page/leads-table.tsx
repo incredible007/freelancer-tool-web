@@ -3,6 +3,7 @@ import {useLeadsStore} from "@/store/use-leads.store";
 import {shallow} from "zustand/shallow";
 import MainTh from "@/components/main-th/main-th";
 import LeadRow from "@/pages-components/leads-page/lead-row";
+import StickyHeader from "@/components/sticky-header/sticky-header";
 
 const LeadsTable = () => {
 
@@ -12,16 +13,14 @@ const LeadsTable = () => {
 
     return (
         <table>
-            <thead>
-            <tr>
+            <StickyHeader>
                 <MainTh title={''}/>
                 <MainTh title={'Лид'}/>
                 <MainTh title={'Создан'}/>
                 <MainTh title={'Телефон'}/>
                 <MainTh title={'Почта'}/>
                 <MainTh title={'Предложения'}/>
-            </tr>
-            </thead>
+            </StickyHeader>
 
             <tbody>
             {

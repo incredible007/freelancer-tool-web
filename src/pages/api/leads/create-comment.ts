@@ -1,7 +1,5 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
-import {ContactTypes} from "@/data/enums/contact-types";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 
 export default async function handler(
@@ -14,19 +12,16 @@ export default async function handler(
     console.log(dto)
     console.log('=====================')
 
-    const comment = await prisma.comments.create({
+    const activity = await prisma.leadActivity.create({
         data: {
-            text: dto?.text
+            commentText: dto?.text,
+            leadId: dto?.leadId,
+            type: 'COMMENT_CREATED'
         }
     })
-    const commentConnect = await prisma.leadComments.create({
-        data: {
-            leadId: dto?.leadId,
-            commentId: comment.id
-        },
-    })
+
 
     res
         .status(200)
-        .json(comment)
+        .json(activity)
 }

@@ -15,6 +15,7 @@ export default async function handler(
 
     const phone = lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value ?? 'Undefined'
     const email = lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value ?? 'Undefined'
+    const telegram = lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value ?? 'Undefined'
 
     await prisma.leads.update({
         where: {
@@ -40,10 +41,10 @@ export default async function handler(
                             contactType: ContactTypes.PHONE_TYPE,
                             value: phone
                         },
-                        // {
-                        //     contactType: ContactTypes.TEL,
-                        //     value: dto?.email
-                        // },
+                        {
+                            contactType: ContactTypes.TELEGRAM,
+                            value: telegram
+                        },
                     ]
                 }
             }

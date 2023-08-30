@@ -1,7 +1,5 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {ContactTypes} from "@/data/enums/contact-types";
-import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
 
 export default async function handler(
@@ -52,20 +50,11 @@ export default async function handler(
         },
         include: {
             offerServiceTasks: true,
-            leadsToOffers: {
-                include: {
-                    lead: true
-                }
-            },
+            lead: true,
         }
     })
 
-    const mapped = {
-        ...offer,
-        lead: offer?.leadsToOffers.at(0)?.lead
-    }
-
     res
         .status(200)
-        .json(mapped)
+        .json(offer)
 }
