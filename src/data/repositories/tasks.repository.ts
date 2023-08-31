@@ -54,13 +54,12 @@ export class TasksRepository {
         return response.data
     }
 
-    static async createTask(dto: CreateTaskDto, leadId?: number) {
+    static async createTask(dto: CreateTaskDto) {
         const config: AxiosRequestConfig = {
             headers: {
             },
             data: {
                 dto,
-                leadId: leadId
             },
             method: 'post',
             url: `${BASE_URL}/tasks/create`,

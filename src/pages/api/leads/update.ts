@@ -39,6 +39,15 @@ export default async function handler(
                         data: {
                             value: dto?.phone
                         }
+                    },
+                    {
+                        where: {
+                            leadId: dto?.id,
+                            contactType: ContactTypes.TELEGRAM,
+                        },
+                        data: {
+                            value: dto?.telegram
+                        }
                     }
                 ],
             }
@@ -50,6 +59,9 @@ export default async function handler(
                         isArchive: true
                     }
                 },
+                include: {
+                    offerServiceTasks: true
+                }
             },
             tasks: {
                 include: {

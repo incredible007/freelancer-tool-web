@@ -40,7 +40,7 @@ const UpdateOffer = () => {
     const [timeAmount, setTimeAmount] = useState<number>()
     const [client, setClient] = useState<ClientModel>()
     const [lead, setLead] = useState<LeadModel>()
-    const [clarification, setClarification] = useState('')
+    const [clarification, setClarification] = useState<string>()
 
     const [tasks, setTasks] = useState<OfferServiceTaskModel[]>([])
     const [updateTaskModel, setUpdateTaskModel] = useState<OfferServiceTaskModel>()
@@ -52,7 +52,7 @@ const UpdateOffer = () => {
         setName(previewOfferModel?.name ?? '')
         setClient(previewOfferModel?.client)
         setLead(previewOfferModel?.lead)
-        setClarification(previewOfferModel?.clarification ?? '')
+        setClarification(previewOfferModel?.clarification)
         setTasks(previewOfferModel?.offerServiceTasks ?? [])
     }, [previewOfferModel])
 
@@ -148,6 +148,7 @@ const UpdateOffer = () => {
 
                                 <MultilineInput
                                     hint={'Уточнение для клиента'}
+                                    isEditable={true}
                                     value={clarification}
                                     onUpdateValue={setClarification}
                                     height={200}

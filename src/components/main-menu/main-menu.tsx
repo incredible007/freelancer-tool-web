@@ -78,6 +78,17 @@ const MainMenu = () => {
                     </HStack>
                 </Link>
 
+                <Link
+                    href={NavRoutes.INVOICES}
+                    className={classes.linkScope}
+                    style={{color: pathname.includes(NavRoutes.INVOICES) ? '#4f3fde' : '#222326' }}
+                >
+                    <HStack gap={20} verticalAlign={'center'}>
+                        <img src='/icons/home_icon.svg'/>
+                        Счета
+                    </HStack>
+                </Link>
+
                 <HStack
                     width={'100%'}
                     padding={'60px 20px'}

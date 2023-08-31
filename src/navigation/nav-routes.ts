@@ -4,5 +4,6 @@ export enum NavRoutes {
     OFFERS = 'offers',
     CLIENTS = 'clients',
     ORDERS = 'orders',
-    TASK_TEMPLATES = 'task-templates'
+    TASK_TEMPLATES = 'task-templates',
+    INVOICES = 'invoices',
 }

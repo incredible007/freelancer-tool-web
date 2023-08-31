@@ -1,13 +1,8 @@
 import {BaseInterface} from "@/store/index";
-import {LeadModel} from "@/data/models/lead.model";
-import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
-import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
-import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
-import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {ClientModel} from "@/data/models/client.model";

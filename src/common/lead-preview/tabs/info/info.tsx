@@ -18,9 +18,6 @@ import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
-import {TaskModel} from "@/data/models/task.model";
-import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
-import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 
 const Info = () => {
 
@@ -31,7 +28,8 @@ const Info = () => {
         createComment,
         createSubtask,
         updateSubtask,
-        leadTasks
+        leadTasks,
+        updateLead
     } = useLeadPreviewStore(state => state, shallow)
 
     const [phone, setPhone] = useState<string>()
@@ -59,6 +57,36 @@ const Info = () => {
         createComment(dto)
     }
 
+    const onUpdatePhone = (value: string) => {
+        if (!lead) return
+        setPhone(value)
+        updateLead({ id: lead?.id, phone: value })
+    }
+
+    const onUpdateName = (value: string) => {
+        if (!lead) return
+        setName(value)
+        updateLead({ id: lead?.id, name: value })
+    }
+
+    const onUpdateSecondName = (value: string) => {
+        if (!lead) return
+        setSecondName(value)
+        updateLead({ id: lead?.id, clientSecondName: value })
+    }
+
+    const onUpdateEmail = (value: string) => {
+        if (!lead) return
+        setEmail(value)
+        updateLead({ id: lead?.id, email: value })
+    }
+
+    const onUpdateTelegram = (value: string) => {
+        if (!lead) return
+        setTelegram(value)
+        updateLead({ id: lead?.id, telegram: value })
+    }
+
     return (
         <>
             <HStack
@@ -74,29 +102,33 @@ const Info = () => {
                         gap={20}
                     >
                         <PhoneInput
+                            isEditable={true}
                             value={phone}
-                            onUpdateValue={setPhone}
+                            onUpdateValue={onUpdatePhone}
                         />
                         <TextInput
                             isEditable={true}
                             hint={'Название лида'}
                             value={name}
-                            onUpdateValue={setName}
+                            onUpdateValue={onUpdateName}
                         />
                         <TextInput
+                            isEditable={true}
                             hint={'Фамилия клиента'}
                             value={secondName}
-                            onUpdateValue={setSecondName}
+                            onUpdateValue={onUpdateSecondName}
                         />
                         <TextInput
+                            isEditable={true}
                             hint={'Почта'}
                             value={email}
-                            onUpdateValue={setEmail}
+                            onUpdateValue={onUpdateEmail}
                         />
                         <TextInput
+                            isEditable={true}
                             hint={'Телеграм'}
                             value={telegram}
-                            onUpdateValue={setTelegram}
+                            onUpdateValue={onUpdateTelegram}
                         />
                     </VStack>
 
@@ -160,16 +192,21 @@ const Info = () => {
                     gap={10}
                 >
                     <AnimatePresence>
-                        {
-                            leadTasks.map(i => (
-                                <TaskItem
-                                    task={i}
-                                    key={i.id}
-                                    onCreateSubtask={createSubtask}
-                                    onUpdateSubtask={updateSubtask}
-                                />
-                            ))
-                        }
+                        <VStack
+                            width={'100%'}
+                            gap={10}
+                        >
+                            {
+                                leadTasks.map(i => (
+                                    <TaskItem
+                                        task={i}
+                                        key={i.id}
+                                        onCreateSubtask={createSubtask}
+                                        onUpdateSubtask={updateSubtask}
+                                    />
+                                ))
+                            }
+                        </VStack>
                     </AnimatePresence>
 
                     <VStack gap={10}>

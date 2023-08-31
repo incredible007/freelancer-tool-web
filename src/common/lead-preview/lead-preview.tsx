@@ -95,6 +95,9 @@ const LeadPreview = () => {
                     />
                     <IconButton
                         type={IconButtonType.EMAIL}
+                    />
+                    <IconButton
+                        type={IconButtonType.CREATE_TASK}
                         onClick={onCreateTask}
                     />
                     <IconButton

@@ -13,6 +13,8 @@ model BankDetails {
   bankName      String?    @map("bank_name") @db.VarChar
   accountNumber String?    @map("account_number") @db.VarChar
   legalDataId   Int?       @map("legal_data_id")
+  bic           String?    @db.VarChar
+  corrAccount   String?    @map("corr_account") @db.VarChar
   legalData     LegalData? @relation(fields: [legalDataId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   invoices      Invoices[]
 
@@ -77,18 +79,21 @@ model InvoiceComments {
   @@map("invoice_comments")
 }
 
-model InvoiceService {
-  id            Int            @id @default(autoincrement())
-  createdAt     DateTime?      @default(now()) @map("created_at") @db.Timestamp(6)
-  invoiceId     Int?           @map("invoice_id")
-  name          String?        @db.VarChar
-  description   String?
-  timeAmountSec Int?           @map("time_amount_sec")
-  priority      PriorityTypes?
-  price         Float?
-  invoice       Invoices?      @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model InvoiceItems {
+  id              Int        @id(map: "invoice_service_pkey") @default(autoincrement())
+  createdAt       DateTime?  @default(now()) @map("created_at") @db.Timestamp(6)
+  invoiceId       Int?       @map("invoice_id")
+  name            String?    @db.VarChar
+  description     String?
+  unitType        UnitTypes? @map("unit_type")
+  amount          Int?
+  costPerUnit     Float?     @map("cost_per_unit")
+  costTotal       Float?     @map("cost_total")
+  discountPercent Float?     @map("discount_percent")
+  vatPercent      Float?     @map("vat_percent")
+  invoice         Invoices?  @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoice_service_invoice_id_fkey")
 
-  @@map("invoice_service")
+  @@map("invoice_items")
 }
 
 model Invoices {
@@ -100,8 +105,9 @@ model Invoices {
   bankDetailId    Int?              @map("bank_detail_id")
   amount          Float?
   leadId          Int?              @map("lead_id")
+  isArchive       Boolean?          @default(false) @map("is_archive")
   invoiceComments InvoiceComments[]
-  invoiceService  InvoiceService[]
+  invoiceItems    InvoiceItems[]
   bankDetail      BankDetails?      @relation(fields: [bankDetailId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   client          Clients?          @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   lead            Leads?            @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoices_leads_id_fk")
@@ -510,4 +516,11 @@ enum LeadActivityTypes {
   NEW_EMAIL
 
   @@map("lead_activity_types")
+}
+
+enum UnitTypes {
+  LABOUR_HOUR
+  SERVICE
+
+  @@map("unit_types")
 }

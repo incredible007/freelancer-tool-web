@@ -40,7 +40,7 @@ const CreateOffer = () => {
     const [timeAmount, setTimeAmount] = useState<number>()
     const [client, setClient] = useState<ClientModel>()
     const [lead, setLead] = useState<LeadModel>()
-    const [clarification, setClarification] = useState('')
+    const [clarification, setClarification] = useState<string>()
 
     const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([])
     const [updateTaskModel, setUpdateTaskModel] = useState<CreateOfferServiceTaskDto>()

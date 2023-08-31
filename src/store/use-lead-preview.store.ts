@@ -146,6 +146,19 @@ export const useLeadPreviewStore = create(
                 }
             },
             updateLead: async (dto: UpdateLeadDto) => {
+                try {
+                    const res = await LeadsRepository.updateLead(dto)
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    set({
+                        lead: res,
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
             },
             fetchTasks: async () => {
                 try {
@@ -162,7 +175,7 @@ export const useLeadPreviewStore = create(
             },
             createTask: async (dto) => {
                 try {
-                    const res = await TasksRepository.createTask(dto, get().lead?.id)
+                    const res = await TasksRepository.createTask({ ...dto, leadId: get().lead?.id})
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
                         leadTasks: [res, ...get().leadTasks],

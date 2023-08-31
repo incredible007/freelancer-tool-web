@@ -11,6 +11,7 @@ export enum IconButtonType {
     EMAIL,
     ETC,
     SMS,
+    CREATE_TASK
 }
 
 interface IconButtonProps {
@@ -39,6 +40,8 @@ const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
                 return <img src='/icons/etc_icon.svg'/>
             case IconButtonType.SMS:
                 return <img src='/icons/sms_icon.svg'/>
+            case IconButtonType.CREATE_TASK:
+                return <img src='/icons/task_icon.svg'/>
         }
     }
 

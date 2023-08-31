@@ -24,7 +24,7 @@ interface UpdateOfferServiceTaskProps {
 const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdate, onDismiss, isActive }) => {
 
     const [taskName, setTaskName] = useState('')
-    const [taskDescription, setTaskDescription] = useState('')
+    const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>(1)
     const [taskAmount, setTaskAmount] = useState<number>(2100)
 
@@ -51,7 +51,8 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
         onUpdate(dto)
     }
 
-    const onUpdateTimeAmount = (val: number) => {
+    const onUpdateTimeAmount = (val?: number) => {
+        if (!val) return
         const sec = val * 3600
         const rate = 2100 / 3600
         const res = Math.round(sec * rate * 100) / 100
