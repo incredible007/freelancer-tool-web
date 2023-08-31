@@ -127,9 +127,9 @@ export const useInvoicesStore = create(
                     })
                 }
             },
-            createInvoice: async (dto: CreateLeadDto) => {
+            createInvoice: async (dto) => {
                 try {
-                    const res = await ClientsRepository.createClient(dto)
+                    const res = await InvoicesRepository.createInvoice(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
                         invoices: [res, ...get().invoices],

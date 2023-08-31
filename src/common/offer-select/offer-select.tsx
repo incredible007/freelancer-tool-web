@@ -2,7 +2,6 @@ import React, {FC, useEffect, useState} from 'react';
 import classes from './offer-select.module.css'
 import {LeadModel} from "@/data/models/lead.model";
 import useSearchDebounce from "@/hooks/use-search-debounce";
-import {LeadsRepository} from "@/data/repositories/leads.repository";
 import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {AnimatePresence, motion} from "framer-motion";
@@ -43,8 +42,6 @@ const OfferSelect: FC<OfferSelectProps> = ({
         setSearchOffers(clients)
     }
 
-    console.log(searchedOffers)
-
     const onUpdateOffer = (client: LeadModel) => {
         setSelectedOffer(client)
         onUpdate(client)
@@ -60,6 +57,7 @@ const OfferSelect: FC<OfferSelectProps> = ({
                     horizontalAlign={'space-between'}
                     flexWrap={'nowrap'}
                     verticalAlign={'center'}
+                    width={'100%'}
                 >
                     <VStack
                         gap={4}

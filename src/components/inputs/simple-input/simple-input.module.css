@@ -1,0 +1,25 @@
+.input {
+    outline: none;
+    border: none;
+    background-color: transparent;
+    color: black;
+    width: 100%;
+}
+
+.input::placeholder {
+    color: #cccccc;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
+}

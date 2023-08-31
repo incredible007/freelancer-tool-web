@@ -107,6 +107,7 @@ const MultilineInput: FC<MultilineInputProps> = ({
 
                 <textarea
                     ref={inputRef}
+                    style={{ height }}
                     onFocus={() => setFocus(true)}
                     onBlur={handleBlur}
                     onKeyDown={handleKeyDown}

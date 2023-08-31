@@ -9,7 +9,7 @@ interface TextInputProps {
     hint?: string
     type?: HTMLInputTypeAttribute
     isEditable?: boolean
-    onUpdateValue?: (val: string) => void
+    onUpdateValue?: (val?: string) => void
 }
 
 const TextInput: FC<TextInputProps> = ({
@@ -21,18 +21,18 @@ const TextInput: FC<TextInputProps> = ({
                                            hint
                                        }) => {
 
-    const [innerValue, setInnerValue] = useState(value ?? '')
+    const [innerValue, setInnerValue] = useState(value)
     const [focused, setFocus] = useState(false)
     const inputRef = useRef<HTMLInputElement>(null)
 
     const isUnsaved = value !== innerValue
 
     useEffect(() => {
-        setInnerValue(value ?? '')
+        setInnerValue(value)
     }, [value])
 
     const onCancel = () => {
-        setInnerValue(value ?? '')
+        setInnerValue(value)
     }
 
     const onSave = () => {

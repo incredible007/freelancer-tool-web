@@ -36,7 +36,12 @@ export default async function handler(
                     subTasks: true
                 }
             },
-            contacts: true
+            contacts: true,
+            invoices: {
+                include: {
+                    invoiceItems: true
+                }
+            }
         }
     })
 

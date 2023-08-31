@@ -1,0 +1,226 @@
+import React, {useState} from 'react';
+import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
+import {useInvoicesStore} from "@/store/use-invoices.store";
+import {shallow} from "zustand/shallow";
+import {ClientModel} from "@/data/models/client.model";
+import {LeadModel} from "@/data/models/lead.model";
+import {BankDetailModel} from "@/data/models/bank-detail.model";
+import {CreateInvoiceItemDto} from "@/data/dto/invoices/create-invoice-item.dto";
+import StickyHeader from "@/components/sticky-header/sticky-header";
+import MainTh from "@/components/main-th/main-th";
+import VStack from "@/components/layouts/vstack/v-stack";
+import SmallButton from "@/components/buttons/small-button/small-button";
+import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
+import classes from './invoice-page.module.css'
+import SimpleInput from "@/components/inputs/simple-input/simple-input";
+import SimpleTextarea from "@/components/inputs/simple-textarea/simple-textarea";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
+import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
+import ClientSelect from "@/common/client-select/client-select";
+import LeadSelect from "@/common/lead-select/lead-select";
+import MainButton from "@/components/buttons/main-button/main-button";
+import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
+import {OfferModel} from "@/data/models/offer.model";
+import OfferSelect from "@/common/offer-select/offer-select";
+import BankDetailsSelect from "@/common/bank-details-select/bank-details-select";
+
+const CreateInvoice = () => {
+
+    const {
+        isCreateModelActive,
+        dismissCreate,
+        createInvoice
+    } = useInvoicesStore(state => state, shallow)
+
+    const [description, setDescription] = useState<string>()
+    const [client, setClient] = useState<ClientModel>()
+    const [lead, setLead] = useState<LeadModel>()
+    const [offer, setOffer] = useState<OfferModel>()
+    const [bankDetail, setBankDetail] = useState<BankDetailModel>()
+    const [invoicesItems, setInvoicesItems] = useState<CreateInvoiceItemDto[]>([])
+
+    const createInvoiceFunc = () => {
+        const totalAmount = invoicesItems
+            .map(i => i.costTotal ?? 0)
+            .reduce((sum, current) => sum + current, 0)
+
+        const dto: CreateInvoiceDto = {
+            description: description,
+            clientId: client?.id,
+            leadId: lead?.id,
+            bankDetailId: bankDetail?.id,
+            amount: totalAmount,
+            invoiceItems: invoicesItems,
+            offerToInvoices: [
+                { offerId: offer?.id }
+            ],
+        }
+        createInvoice(dto)
+    }
+
+    const updateInvoiceItem = (dto: CreateInvoiceItemDto, indexDto: number) => {
+        const inArr = invoicesItems.at(indexDto)
+        const calcDto = {
+            ...inArr,
+            costTotal: ((dto.costPerUnit ?? inArr?.costPerUnit) ?? 0) * ((dto.amount ?? inArr?.amount) ?? 0),
+            ...dto,
+        }
+        setInvoicesItems([
+            ...invoicesItems.map((i, index) => index === indexDto ? calcDto : i)
+        ])
+    }
+
+    const destroyItem = (indexDestroy: number) => {
+        setInvoicesItems([
+            ...invoicesItems.filter((i, index) => index !== indexDestroy)
+        ])
+    }
+
+    return (
+        <FullscreenModal
+            onDismiss={dismissCreate}
+            isActive={isCreateModelActive}
+        >
+            <OverlayScrollbarsComponent
+                options={ { scrollbars: { autoHide: 'scroll' } } }
+                defer
+            >
+                <VStack
+                    padding={30}
+                    gap={20}
+                    width={'80vw'}
+                    maxHeight={'85vh'}
+                >
+
+                    <label>
+                        Создание счета
+                    </label>
+
+                    <MultilineInput
+                        value={description}
+                        height={120}
+                        onUpdateValue={setDescription}
+                        hint={'Описание счета'}
+                    />
+
+                    <BankDetailsSelect
+                        selected={bankDetail}
+                        onUpdate={setBankDetail}
+                    />
+
+                    <ClientSelect
+                        selected={client}
+                        onUpdate={setClient}
+                    />
+
+                    <LeadSelect
+                        selected={lead}
+                        onUpdate={setLead}
+                    />
+
+                    <OfferSelect
+                        selected={offer}
+                        onUpdate={setOffer}
+                    />
+
+                    <table>
+                        <StickyHeader>
+                            <MainTh title={'name, description'}/>
+                            <MainTh title={'costPerUnit'}/>
+                            <MainTh title={'amount'}/>
+                            <MainTh title={'discountPercent'}/>
+                            <MainTh title={'vatPercent'}/>
+                            <MainTh title={'costTotal'}/>
+                            <MainTh title={''}/>
+                        </StickyHeader>
+
+                        <tbody>
+                        {
+                            invoicesItems.map((i, index) => (
+                                <tr>
+                                    <td className={classes.mouseTd} width={'40%'}>
+                                        <VStack gap={10} padding={10}>
+                                            <SimpleInput
+                                                value={i.name}
+                                                fontSize={16}
+                                                fontWeight={500}
+                                                onUpdate={val => updateInvoiceItem({ name: val }, index )}
+                                            />
+                                            <SimpleTextarea
+                                                value={i.description}
+                                                onUpdate={val => updateInvoiceItem({ description: val }, index )}
+                                            />
+                                        </VStack>
+                                    </td>
+
+
+                                    <td className={classes.mouseTd}>
+                                        <SimpleInput
+                                            value={i.costPerUnit}
+                                            onUpdate={val => updateInvoiceItem({ costPerUnit: Number(val) }, index )}
+                                            type={'number'}
+                                        />
+                                    </td>
+
+                                    <td className={classes.mouseTd}>
+                                        <SimpleInput
+                                            value={i.amount}
+                                            onUpdate={val => updateInvoiceItem({ amount: Number(val) }, index )}
+                                            type={'number'}
+                                        />
+                                    </td>
+
+                                    <td className={classes.mouseTd}>
+                                        <SimpleInput
+                                            value={i.discountPercent}
+                                            onUpdate={val => updateInvoiceItem({ discountPercent: Number(val) }, index )}
+                                            type={'number'}
+                                        />
+                                    </td>
+
+                                    <td className={classes.mouseTd}>
+                                        <SimpleInput
+                                            value={i.vatPercent}
+                                            onUpdate={val => updateInvoiceItem({ vatPercent: Number(val) }, index )}
+                                            type={'number'}
+                                        />
+                                    </td>
+
+                                    <td className={classes.mouseTd}>
+                                        <SimpleInput
+                                            value={i.costTotal}
+                                            onUpdate={val => updateInvoiceItem({ costTotal: Number(val) }, index )}
+                                            type={'number'}
+                                        />
+                                    </td>
+
+                                    <td>
+                                        <IconButton
+                                            type={IconButtonType.DESTROY}
+                                            onClick={() => destroyItem(index)}
+                                        />
+                                    </td>
+                                </tr>
+                            ))
+                        }
+                        </tbody>
+                    </table>
+
+                    <SmallButton
+                        title={'Добавить ещё'}
+                        onClick={() => setInvoicesItems([...invoicesItems, {}])}
+                    />
+
+                    <MainButton
+                        title={'Создать счет'}
+                        onClick={createInvoiceFunc}
+                        isDisable={invoicesItems.length < 1}
+                    />
+                </VStack>
+            </OverlayScrollbarsComponent>
+
+        </FullscreenModal>
+    );
+};
+
+export default CreateInvoice;

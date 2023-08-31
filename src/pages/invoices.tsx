@@ -11,6 +11,7 @@ import IconInput from "@/components/inputs/icon-input/icon-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import MainLoader from "@/components/main-loader/main-loader";
 import InvoicesTable from "@/pages-components/invoices-page/invoices-table";
+import CreateInvoice from "@/pages-components/invoices-page/create-invoice";
 
 const Invoices = () => {
 
@@ -49,6 +50,8 @@ const Invoices = () => {
                     ))
                 }
             </AnimatePresence>
+
+            <CreateInvoice/>
 
             <OverlayScrollbarsComponent
                 options={ { scrollbars: { autoHide: 'scroll' } } }

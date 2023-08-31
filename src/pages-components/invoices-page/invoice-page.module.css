@@ -5,3 +5,10 @@
     font-weight: 600;
     line-height: normal;
 }
+
+.mouseTd {
+}
+
+.mouseTd:hover {
+    background-color: #eeeeee;
+}
