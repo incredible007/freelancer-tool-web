@@ -35,7 +35,7 @@ const CreateOffer = () => {
         createOffer
     } = useOffersStore(state => state, shallow)
 
-    const [name, setName] = useState('')
+    const [name, setName] = useState<string>()
     const [amount, setAmount] = useState<number>()
     const [timeAmount, setTimeAmount] = useState<number>()
     const [client, setClient] = useState<ClientModel>()

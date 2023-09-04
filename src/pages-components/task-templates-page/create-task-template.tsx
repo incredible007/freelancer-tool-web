@@ -23,8 +23,8 @@ const CreateTaskTemplate = () => {
         createTemplate
     } = useTaskTemplatesStore(state => state, shallow)
 
-    const [taskName, setTaskName] = useState('')
-    const [taskDescription, setTaskDescription] = useState('')
+    const [taskName, setTaskName] = useState<string>()
+    const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>()
 
     const [subTaskName, setSubTaskName] = useState('')

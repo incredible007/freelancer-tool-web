@@ -5,6 +5,7 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import MainMenu from "@/components/main-menu/main-menu";
 import 'overlayscrollbars/overlayscrollbars.css';
 import LeadPreview from "@/common/lead-preview/lead-preview";
+import OfferPreview from "@/common/offer-preview/offer-preview";
 
 interface AppLayoutProps {
     children: ReactNode
@@ -32,6 +33,8 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
                     :
                     <>
                         <LeadPreview/>
+
+                        <OfferPreview/>
 
                         <MainMenu/>
 

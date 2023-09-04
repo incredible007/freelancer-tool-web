@@ -20,7 +20,11 @@ interface IconButtonProps {
     onClick?: () => void
 }
 
-const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
+const IconButton: FC<IconButtonProps> = ({
+                                             onClick = () => {},
+                                             isDisable,
+                                             type
+                                         }) => {
 
     const renderIcon = () => {
         switch (type) {
@@ -45,11 +49,16 @@ const IconButton: FC<IconButtonProps> = ({ onClick, isDisable, type }) => {
         }
     }
 
+    const onClickFunc = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.stopPropagation()
+        onClick()
+    }
+
     return (
         <div>
             <button
                 className={classes.root}
-                onClick={onClick}
+                onClick={onClickFunc}
                 disabled={isDisable}
                 style={{ borderColor: type === IconButtonType.DESTROY ? '#EB5757' : 'rgba(66, 99, 88, 0.20)'}}
             >

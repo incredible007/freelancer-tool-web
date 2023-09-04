@@ -7,6 +7,7 @@ import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import LabelButton from "@/components/buttons/label-button/label-button";
 import { motion } from 'framer-motion'
+import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
 
 interface OfferRowProps {
     offer: OfferModel
@@ -15,10 +16,13 @@ interface OfferRowProps {
 const OfferRow: FC<OfferRowProps> = ({ offer }) => {
 
     const {
-        onShowPreview,
         updateOfferSelection,
         selectedOffers
     } = useOffersStore(state => state, shallow)
+
+    const {
+        showOfferPreview
+    } = useOfferPreviewStore(state => state, shallow)
 
     const calcHours = () => {
         const seconds = offer.offerServiceTasks
@@ -45,7 +49,7 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
 
                 <td>
                     <LabelButton
-                        onClick={() => onShowPreview(offer)}
+                        onClick={() => showOfferPreview(offer)}
                         text={offer.name ?? 'Нет имени'}
                     />
                 </td>

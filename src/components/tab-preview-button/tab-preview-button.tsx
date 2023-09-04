@@ -1,16 +1,15 @@
 import React, {FC} from 'react';
-import classes from './lead-preview.module.css'
+import classes from './tab-preview-button.module.css'
 import HStack from "@/components/layouts/hstack/h-stack";
 
-interface LeadTabProps {
+interface TabPreviewButtonProps {
     text?: string,
     count?: number
     isSelected?: boolean,
     onClick?: () => void
 }
 
-const LeadTab: FC<LeadTabProps> = ({ text, count = 0, isSelected , onClick }) => {
-
+const TabPreviewButton: FC<TabPreviewButtonProps> = ({ text, count = 0, isSelected , onClick }) => {
 
     return (
         <div
@@ -22,7 +21,7 @@ const LeadTab: FC<LeadTabProps> = ({ text, count = 0, isSelected , onClick }) =>
             }}
         >
             <HStack
-                gap={10}
+                gap={count > 0 ? 10 : 0}
                 height={'100%'}
                 width={'100%'}
                 verticalAlign={'center'}
@@ -31,16 +30,20 @@ const LeadTab: FC<LeadTabProps> = ({ text, count = 0, isSelected , onClick }) =>
                 { text }
 
                 {
-                    count > 0 &&
-                    <div
-                        className={classes.offerTabCircle}
-                    >
-                        { count }
-                    </div>
+                    count > 0 ?
+                        <div
+                            className={classes.offerTabCircle}
+                        >
+                            { count }
+                        </div>
+                        :
+                        <div
+                            style={{ height: 30 }}
+                        />
                 }
             </HStack>
         </div>
     );
 };
 
-export default LeadTab;
+export default TabPreviewButton;

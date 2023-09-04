@@ -18,6 +18,7 @@ import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
+import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
 
 const Info = () => {
 
@@ -31,6 +32,9 @@ const Info = () => {
         leadTasks,
         updateLead
     } = useLeadPreviewStore(state => state, shallow)
+    const {
+        showOfferPreview
+    } = useOfferPreviewStore(state => state, shallow)
 
     const [phone, setPhone] = useState<string>()
     const [name, setName] = useState<string>()
@@ -151,6 +155,7 @@ const Info = () => {
                                 lead?.offers?.map(i => (
                                     <OfferItem
                                         offer={i}
+                                        onClick={() => showOfferPreview(i)}
                                     />
                                 ))
                                 :

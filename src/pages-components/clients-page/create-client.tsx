@@ -19,11 +19,11 @@ const CreateClient = () => {
         createClient
     } = useClientsStore(state => state, shallow)
 
-    const [phone, setPhone] = useState('')
-    const [name, setName] = useState('')
-    const [secondName, setSecondName] = useState('')
-    const [email, setEmail] = useState('')
-    const [telegram, setTelegram] = useState('')
+    const [phone, setPhone] = useState<string>()
+    const [name, setName] = useState<string>()
+    const [secondName, setSecondName] = useState<string>()
+    const [email, setEmail] = useState<string>()
+    const [telegram, setTelegram] = useState<string>()
 
     const createClientFunc = () => {
         const dto: CreateClientDto = {

@@ -146,4 +146,18 @@ export class OffersRepository {
         return response.data
     }
 
+    static async fetchOfferModel(offerId?: number) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                offerId,
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/fetch-model`,
+        }
+        const response = await axios.request<OfferModel>(config)
+        return response.data
+    }
+
 }

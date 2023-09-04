@@ -27,7 +27,7 @@ const InvoiceItem: FC<InvoiceItemProps> = ({ invoice, onClick }) => {
     const parse: FormatMoneyParse | undefined = moneyAmount as FormatMoneyParse
 
     const timeAmount = invoice.invoiceItems
-        ?.map(i => i.timeAmountSec ?? 0)
+        ?.map(i => i.amount ?? 0)
         .reduce((sum, current) => sum + current, 0) ?? 0
 
     return (

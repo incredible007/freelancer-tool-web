@@ -7,7 +7,7 @@ export enum LeadTabs {
     TASKS = 'TASKS'
 }
 
-export const localizedApplicantTypes = (value?: string) => {
+export const localizedLeadTabs = (value?: string) => {
     switch (value) {
         case LeadTabs.INFO: return 'Общее'
         case LeadTabs.INVOICES: return 'Счета'
@@ -22,7 +22,7 @@ export const leadTabsArr = Object.values(LeadTabs)
     .map(t => (
             {
                 type: t,
-                localize: localizedApplicantTypes(t)
+                localize: localizedLeadTabs(t)
             }
         )
     )

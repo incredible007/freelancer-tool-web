@@ -23,7 +23,7 @@ interface UpdateOfferServiceTaskProps {
 
 const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdate, onDismiss, isActive }) => {
 
-    const [taskName, setTaskName] = useState('')
+    const [taskName, setTaskName] = useState<string>()
     const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>(1)
     const [taskAmount, setTaskAmount] = useState<number>(2100)

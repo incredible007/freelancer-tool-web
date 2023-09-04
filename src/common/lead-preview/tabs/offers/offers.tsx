@@ -12,6 +12,7 @@ import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {OfferModel} from "@/data/models/offer.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import classes from "./offers.module.css";
+import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
 
 const Offers = () => {
 
@@ -24,6 +25,10 @@ const Offers = () => {
         selectedOffers,
         updateOfferSelection
     } = useLeadPreviewStore(state => state, shallow)
+
+    const {
+        showOfferPreview
+    } = useOfferPreviewStore(state => state, shallow)
 
     useEffect(() => {
         fetchOffers()
@@ -76,7 +81,7 @@ const Offers = () => {
 
                                     <td>
                                         <LabelButton
-                                            // onClick={() => onShowPreview(offer)}
+                                            onClick={() => showOfferPreview(offer)}
                                             text={offer.name ?? 'Нет имени'}
                                         />
                                     </td>

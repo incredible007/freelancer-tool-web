@@ -5,8 +5,7 @@ import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import HStack from "@/components/layouts/hstack/h-stack";
-import {LeadTabs, leadTabsArr, localizedApplicantTypes} from "@/common/lead-preview/lead-tabs";
-import LeadTab from "@/common/lead-preview/lead-tab";
+import {LeadTabs, localizedLeadTabs} from "@/common/lead-preview/lead-tabs";
 import Info from "@/common/lead-preview/tabs/info/info";
 import {AnimatePresence} from "framer-motion";
 import SystemNotificationModal from "@/components/system-notification-modal/system-notification-modal";
@@ -17,6 +16,7 @@ import MainLoader from "@/components/main-loader/main-loader";
 import CreateTaskModal from "@/common/lead-preview/create-task-modal";
 import Invoices from "@/common/lead-preview/tabs/invoices/invoices";
 import Offers from "@/common/lead-preview/tabs/offers/offers";
+import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button";
 
 const LeadPreview = () => {
 
@@ -52,21 +52,21 @@ const LeadPreview = () => {
         <>
             <HStack gap={30}>
 
-                <LeadTab
-                    text={localizedApplicantTypes(LeadTabs.INFO)}
+                <TabPreviewButton
+                    text={localizedLeadTabs(LeadTabs.INFO)}
                     isSelected={LeadTabs.INFO === currTab}
                     onClick={() => updateTab(LeadTabs.INFO)}
                 />
 
-                <LeadTab
-                    text={localizedApplicantTypes(LeadTabs.INVOICES)}
+                <TabPreviewButton
+                    text={localizedLeadTabs(LeadTabs.INVOICES)}
                     isSelected={LeadTabs.INVOICES === currTab}
                     count={lead?._count?.invoices}
                     onClick={() => updateTab(LeadTabs.INVOICES)}
                 />
 
-                <LeadTab
-                    text={localizedApplicantTypes(LeadTabs.OFFERS)}
+                <TabPreviewButton
+                    text={localizedLeadTabs(LeadTabs.OFFERS)}
                     isSelected={LeadTabs.OFFERS === currTab}
                     count={lead?._count?.offers}
                     onClick={() => updateTab(LeadTabs.OFFERS)}

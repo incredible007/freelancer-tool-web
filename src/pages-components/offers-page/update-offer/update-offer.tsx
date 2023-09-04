@@ -4,7 +4,6 @@ import {shallow} from "zustand/shallow";
 import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead.model";
 import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
-import {UpdateOfferServiceTaskDto} from "@/data/dto/offer/update-offer-service-task.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
@@ -23,7 +22,6 @@ import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer-service-task";
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
-import {TaskTemplateModel} from "@/data/models/task-template.model";
 import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 
 const UpdateOffer = () => {
@@ -35,7 +33,7 @@ const UpdateOffer = () => {
         updateOffer
     } = useOffersStore(state => state, shallow)
 
-    const [name, setName] = useState('')
+    const [name, setName] = useState<string>()
     const [amount, setAmount] = useState<number>()
     const [timeAmount, setTimeAmount] = useState<number>()
     const [client, setClient] = useState<ClientModel>()
@@ -126,7 +124,7 @@ const UpdateOffer = () => {
 
                                 <MoneyInput
                                     hint={'Сумма предложения'}
-                                    value={amount}
+                                    // value={amount}
                                     // onUpdateValue={setAmount}
                                 />
 

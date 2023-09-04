@@ -12,5 +12,8 @@ WORKDIR /opt/app
 ADD package.json ./
 RUN npm install --only=prod
 COPY --from=build /opt/app/.next ./.next
+COPY --from=build /opt/app/public ./public
+COPY --from=build /opt/app/prisma ./prisma
+RUN npx prisma generate
 
 CMD ["npm", "start"]
