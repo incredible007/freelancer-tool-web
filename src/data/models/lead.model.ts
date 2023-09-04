@@ -12,6 +12,12 @@ export interface LeadModel {
     name?: string
     secondName?: string
 
+    _count?: {
+        offers?: number
+        invoices?: number,
+        tasks?: number
+    }
+
     leadActivity?: LeadActivityModel[]
     offers?: OfferModel[]
     notes?: NoteModel[]

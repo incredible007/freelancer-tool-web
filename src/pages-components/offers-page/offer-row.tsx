@@ -30,10 +30,10 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
     return (
         <>
             <motion.tr
-                // initial={{ height: 0, opacity: 0, x: '100%' }}
-                // animate={{ height: 'auto' , opacity: 1, x: '0%' }}
-                // transition={{duration: 2.0, type: 'spring'}}
-                // exit={{ height: 0, opacity: 0, x: '100%'}}
+                initial={{ opacity: 0, y: '-100%' }}
+                animate={{ opacity: 1, y: '0%'  }}
+                transition={{duration: 2.0, type: 'spring'}}
+                exit={{ opacity: 0 }}
             >
 
                 <td height={70}>

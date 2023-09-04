@@ -9,6 +9,7 @@ import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 import {ClientModel} from "@/data/models/client.model";
+import {LeadModel} from "@/data/models/lead.model";
 
 export class OffersRepository {
 
@@ -127,6 +128,21 @@ export class OffersRepository {
             url: `${BASE_URL}/offers/delete-offers`,
         }
         const response = await axios.request(config)
+        return response.data
+    }
+
+    static async fetchLeadOffers(leadId?: number, fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch,
+                leadId
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/fetch-lead-offers`,
+        }
+        const response = await axios.request<OfferModel[]>(config)
         return response.data
     }
 

@@ -12,8 +12,9 @@ const LabelButton: FC<HighlightedLabelProps> = ({ text, onClick }) => {
             <label
                 className={classes.label}
                 onClick={onClick}
+                style={{color: text ? '#000' : '#d7d7d7'}}
             >
-                { text ?? 'Нет информации' }
+                { text ?? 'Не указано' }
             </label>
         </>
     );

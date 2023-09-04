@@ -10,6 +10,7 @@ import LabelButton from "@/components/buttons/label-button/label-button";
 import HStack from "@/components/layouts/hstack/h-stack";
 import classes from './leads-page.module.css'
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import { motion } from 'framer-motion';
 
 interface LeadRowProps {
     lead: LeadModel
@@ -29,7 +30,12 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
     } = useLeadPreviewStore(state => state, shallow)
 
     return (
-        <tr>
+        <motion.tr
+            initial={{ opacity: 0, y: '-100%' }}
+            animate={{ opacity: 1, y: '0%'  }}
+            transition={{duration: 0.6, type: 'spring'}}
+            exit={{ opacity: 0 }}
+        >
 
             <td height={70}>
                 <MainCheckbox
@@ -41,7 +47,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
             <td>
                 <LabelButton
                     onClick={() => showLeadPreview(lead)}
-                    text={lead.name ?? 'Нет имени'}
+                    text={lead.name}
                 />
             </td>
 
@@ -77,7 +83,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
             </td>
 
 
-        </tr>
+        </motion.tr>
     );
 };
 

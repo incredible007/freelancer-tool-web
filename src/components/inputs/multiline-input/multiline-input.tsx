@@ -27,10 +27,6 @@ const MultilineInput: FC<MultilineInputProps> = ({
 
     const isUnsaved = value !== innerValue
 
-    console.log('================')
-    console.log(innerValue)
-    console.log('================')
-
     useEffect(() => {
         setInnerValue(value)
     }, [value])

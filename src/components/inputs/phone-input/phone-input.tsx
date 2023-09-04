@@ -9,7 +9,7 @@ interface PhoneInputProps {
     placeholder?: string
     hint?: string
     isEditable?: boolean
-    onUpdateValue?: (val: string) => void
+    onUpdateValue?: (val?: string) => void
 }
 
 const PhoneInput: FC<PhoneInputProps> = ({
@@ -20,18 +20,18 @@ const PhoneInput: FC<PhoneInputProps> = ({
                                              isEditable,
                                          }) => {
 
-    const [innerValue, setInnerValue] = useState(value ?? '')
+    const [innerValue, setInnerValue] = useState(value)
     const [focused, setFocus] = useState(false)
     const inputRef = useRef<HTMLInputElement>(null)
 
     const isUnsaved = value !== innerValue
 
     useEffect(() => {
-        setInnerValue(value ?? '')
+        setInnerValue(value)
     }, [value])
 
     const onCancel = () => {
-        setInnerValue(value ?? '')
+        setInnerValue(value)
     }
 
     const onSave = () => {

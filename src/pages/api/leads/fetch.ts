@@ -25,11 +25,13 @@ export default async function handler(
                         isArchive: true
                     }
                 },
+                take: 10
             },
             tasks: {
                 include: {
                     subTasks: true
-                }
+                },
+                take: 10
             },
             contacts: true,
         }

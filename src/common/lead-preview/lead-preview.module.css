@@ -7,6 +7,7 @@
     font-weight: 500;
     line-height: normal;
     transition: 0.3s;
+    /*min-height: 99px;*/
 }
 
 .offerTab:hover {

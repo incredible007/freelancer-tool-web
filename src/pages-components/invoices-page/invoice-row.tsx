@@ -5,6 +5,7 @@ import {useInvoicesStore} from "@/store/use-invoices.store";
 import {shallow} from "zustand/shallow";
 import {prettyDateTime} from "@/utils/date-formatter";
 import LabelButton from "@/components/buttons/label-button/label-button";
+import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 
 interface InvoiceRowProps {
     invoice: InvoiceModel
@@ -16,6 +17,15 @@ const InvoiceRow: FC<InvoiceRowProps> = ({ invoice }) => {
         selectedInvoices,
         updateInvoicesSelection
     } = useInvoicesStore(state => state, shallow)
+
+    const {
+        showLeadPreview
+    } = useLeadPreviewStore(state => state, shallow)
+
+    const onShowLeadPreview = () => {
+        if (!invoice.lead) return
+        showLeadPreview(invoice.lead)
+    }
 
     return (
         <tr>
@@ -47,7 +57,7 @@ const InvoiceRow: FC<InvoiceRowProps> = ({ invoice }) => {
                         />
                         :
                         <LabelButton
-                            // onClick={() => showLeadPreview(lead)}
+                            onClick={onShowLeadPreview}
                             text={invoice.lead?.name ?? 'Нет имени'}
                         />
                 }

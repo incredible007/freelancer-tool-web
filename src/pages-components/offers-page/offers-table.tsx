@@ -26,7 +26,7 @@ const OffersTable = () => {
             </thead>
 
             <tbody>
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
                 {
                     offers.map(i => <OfferRow key={i.id} offer={i}/>)
                 }

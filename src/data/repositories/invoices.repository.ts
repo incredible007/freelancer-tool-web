@@ -34,4 +34,19 @@ export class InvoicesRepository {
         return response.data
     }
 
+    static async fetchLeadInvoices(leadId?: number, fetch?: FetchDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                fetch,
+                leadId
+            },
+            method: 'post',
+            url: `${BASE_URL}/invoices/fetch-lead-invoices`,
+        }
+        const response = await axios.request<InvoiceModel[]>(config)
+        return response.data
+    }
+
 }

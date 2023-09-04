@@ -21,8 +21,15 @@ const LeadTab: FC<LeadTabProps> = ({ text, count = 0, isSelected , onClick }) =>
                 color: isSelected ? '#000000' : '#BDBDBD'
             }}
         >
-            <HStack gap={10} verticalAlign={'center'}>
+            <HStack
+                gap={10}
+                height={'100%'}
+                width={'100%'}
+                verticalAlign={'center'}
+            >
+
                 { text }
+
                 {
                     count > 0 &&
                     <div

@@ -57,31 +57,31 @@ const Info = () => {
         createComment(dto)
     }
 
-    const onUpdatePhone = (value: string) => {
+    const onUpdatePhone = (value?: string) => {
         if (!lead) return
         setPhone(value)
         updateLead({ id: lead?.id, phone: value })
     }
 
-    const onUpdateName = (value: string) => {
+    const onUpdateName = (value?: string) => {
         if (!lead) return
         setName(value)
         updateLead({ id: lead?.id, name: value })
     }
 
-    const onUpdateSecondName = (value: string) => {
+    const onUpdateSecondName = (value?: string) => {
         if (!lead) return
         setSecondName(value)
         updateLead({ id: lead?.id, clientSecondName: value })
     }
 
-    const onUpdateEmail = (value: string) => {
+    const onUpdateEmail = (value?: string) => {
         if (!lead) return
         setEmail(value)
         updateLead({ id: lead?.id, email: value })
     }
 
-    const onUpdateTelegram = (value: string) => {
+    const onUpdateTelegram = (value?: string) => {
         if (!lead) return
         setTelegram(value)
         updateLead({ id: lead?.id, telegram: value })
@@ -191,23 +191,26 @@ const Info = () => {
                     width={'50%'}
                     gap={10}
                 >
-                    <AnimatePresence>
-                        <VStack
-                            width={'100%'}
-                            gap={10}
-                        >
-                            {
-                                leadTasks.map(i => (
-                                    <TaskItem
-                                        task={i}
-                                        key={i.id}
-                                        onCreateSubtask={createSubtask}
-                                        onUpdateSubtask={updateSubtask}
-                                    />
-                                ))
-                            }
-                        </VStack>
-                    </AnimatePresence>
+                    {
+                        leadTasks.length > 0 &&
+                        <AnimatePresence>
+                            <VStack
+                                width={'100%'}
+                                gap={10}
+                            >
+                                {
+                                    leadTasks.map(i => (
+                                        <TaskItem
+                                            task={i}
+                                            key={i.id}
+                                            onCreateSubtask={createSubtask}
+                                            onUpdateSubtask={updateSubtask}
+                                        />
+                                    ))
+                                }
+                            </VStack>
+                        </AnimatePresence>
+                    }
 
                     <VStack gap={10}>
                         <MultilineInput

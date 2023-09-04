@@ -14,6 +14,8 @@ import {TasksRepository} from "@/data/repositories/tasks.repository";
 import {TaskModel} from "@/data/models/task.model";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 import {LeadActivityModel} from "@/data/models/lead-activity.model";
+import {InvoiceModel} from "@/data/models/invoice.model";
+import {OfferModel} from "@/data/models/offer.model";
 
 interface LeadPreviewStoreState {
     isFetching: boolean
@@ -21,12 +23,15 @@ interface LeadPreviewStoreState {
     lead?: LeadModel
     leadActivity: LeadActivityModel[]
     leadTasks: TaskModel[]
+    selectedInvoices: InvoiceModel[]
+    selectedOffers: OfferModel[]
 
     isConfirmDeleteActive: boolean
     isConfirmConvertToClientActive: boolean
     isCreateTaskActive: boolean
 
     messages: SystemNotificationDto[]
+    appendMessage: (message: SystemNotificationDto) => void
     detachMessage: (message: SystemNotificationDto) => void
 
     showLeadPreview: (value: LeadModel) => void
@@ -37,6 +42,8 @@ interface LeadPreviewStoreState {
     dismissDelete: () => void
     onCreateTask: () => void
     dismissCreateTask: () => void
+    updateInvoicesSelection: (lead: InvoiceModel) => void
+    updateOfferSelection: (offer: OfferModel) => void
 
     fetchLeadModel: () => void
     fetchTasks: () => void
@@ -56,12 +63,17 @@ export const useLeadPreviewStore = create(
             isPreviewModalActive: false,
             leadActivity: [],
             leadTasks: [],
+            selectedInvoices: [],
+            selectedOffers: [],
 
             isConfirmDeleteActive: false,
             isConfirmConvertToClientActive: false,
             isCreateTaskActive: false,
 
             messages: [],
+            appendMessage: (message) => set({
+                messages: [...get().messages, message]
+            }),
             detachMessage: (message: SystemNotificationDto) => set({
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
@@ -94,6 +106,22 @@ export const useLeadPreviewStore = create(
             dismissCreateTask: () => set({
                 isCreateTaskActive: false
             }),
+            updateInvoicesSelection: (lead) => {
+                const isInclude = get().selectedInvoices.find(i => i.id === lead.id) !== undefined
+                const exclude = get().selectedInvoices.filter(i => i.id !== lead.id)
+                const include = [lead, ...get().selectedInvoices]
+                set({
+                    selectedInvoices: isInclude ? exclude : include
+                })
+            },
+            updateOfferSelection: (lead) => {
+                const isInclude = get().selectedOffers.find(i => i.id === lead.id) !== undefined
+                const exclude = get().selectedOffers.filter(i => i.id !== lead.id)
+                const include = [lead, ...get().selectedOffers]
+                set({
+                    selectedOffers: isInclude ? exclude : include
+                })
+            },
 
             fetchLeadModel: async () => {
                 const id = get().lead?.id

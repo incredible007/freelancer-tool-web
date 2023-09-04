@@ -21,6 +21,25 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
+            _count: {
+                select: {
+                    offers: {
+                        where: {
+                            NOT: {
+                                isArchive: true
+                            }
+                        }
+                    },
+                    invoices: {
+                        where: {
+                            NOT: {
+                                isArchive: true
+                            }
+                        }
+                    },
+                    tasks: true
+                }
+            },
             offers: {
                 where: {
                     NOT: {

@@ -4,6 +4,7 @@ import {shallow} from "zustand/shallow";
 import MainTh from "@/components/main-th/main-th";
 import LeadRow from "@/pages-components/leads-page/lead-row";
 import StickyHeader from "@/components/sticky-header/sticky-header";
+import {AnimatePresence} from "framer-motion";
 
 const LeadsTable = () => {
 
@@ -23,9 +24,11 @@ const LeadsTable = () => {
             </StickyHeader>
 
             <tbody>
-            {
-                leads.map(i => <LeadRow key={i.id} lead={i}/>)
-            }
+            <AnimatePresence initial={false}>
+                {
+                    leads.map(i => <LeadRow key={i.id} lead={i}/>)
+                }
+            </AnimatePresence>
             </tbody>
         </table>
     );

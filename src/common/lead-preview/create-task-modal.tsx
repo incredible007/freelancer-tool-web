@@ -24,8 +24,8 @@ const CreateTaskModal = () => {
         createTask
     } = useLeadPreviewStore(state => state, shallow)
 
-    const [name, setName] = useState('')
-    const [description, setDescription] = useState('')
+    const [name, setName] = useState<string>()
+    const [description, setDescription] = useState<string>()
     const [deadline, setDeadline] = useState<Date>()
     const [subtasks, setSubtasks] = useState<CreateSubtaskDto[]>([])
 

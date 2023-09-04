@@ -5,7 +5,7 @@ import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import HStack from "@/components/layouts/hstack/h-stack";
-import {LeadTabs, leadTabsArr} from "@/common/lead-preview/lead-tabs";
+import {LeadTabs, leadTabsArr, localizedApplicantTypes} from "@/common/lead-preview/lead-tabs";
 import LeadTab from "@/common/lead-preview/lead-tab";
 import Info from "@/common/lead-preview/tabs/info/info";
 import {AnimatePresence} from "framer-motion";
@@ -15,6 +15,8 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import classes from './lead-preview.module.css'
 import MainLoader from "@/components/main-loader/main-loader";
 import CreateTaskModal from "@/common/lead-preview/create-task-modal";
+import Invoices from "@/common/lead-preview/tabs/invoices/invoices";
+import Offers from "@/common/lead-preview/tabs/offers/offers";
 
 const LeadPreview = () => {
 
@@ -38,8 +40,8 @@ const LeadPreview = () => {
     const renderContent = () => {
         switch (currTab) {
             case LeadTabs.FILES: return <></>
-            case LeadTabs.INVOICES: return <></>
-            case LeadTabs.OFFERS: return <></>
+            case LeadTabs.INVOICES: return <Invoices/>
+            case LeadTabs.OFFERS: return <Offers/>
             case LeadTabs.TASKS: return <></>
             case LeadTabs.NOTES: return <></>
             case LeadTabs.INFO: return <Info/>
@@ -49,16 +51,27 @@ const LeadPreview = () => {
     const renderHeader = () => (
         <>
             <HStack gap={30}>
-                {
-                    leadTabsArr.map( i => (
-                        <LeadTab
-                            text={i.localize}
-                            count={10}
-                            isSelected={i.type === currTab}
-                            onClick={() => updateTab(i.type)}
-                        />
-                    ))
-                }
+
+                <LeadTab
+                    text={localizedApplicantTypes(LeadTabs.INFO)}
+                    isSelected={LeadTabs.INFO === currTab}
+                    onClick={() => updateTab(LeadTabs.INFO)}
+                />
+
+                <LeadTab
+                    text={localizedApplicantTypes(LeadTabs.INVOICES)}
+                    isSelected={LeadTabs.INVOICES === currTab}
+                    count={lead?._count?.invoices}
+                    onClick={() => updateTab(LeadTabs.INVOICES)}
+                />
+
+                <LeadTab
+                    text={localizedApplicantTypes(LeadTabs.OFFERS)}
+                    isSelected={LeadTabs.OFFERS === currTab}
+                    count={lead?._count?.offers}
+                    onClick={() => updateTab(LeadTabs.OFFERS)}
+                />
+
             </HStack>
 
             <HStack
