@@ -1,11 +1,6 @@
 import React, {useState} from 'react';
-import classes from './offer-preview.module.css'
-import {localizedOfferTabs, OfferTabs} from "@/common/offer-preview/offer-tabs";
-import HStack from "@/components/layouts/hstack/h-stack";
-import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button";
+import {OfferTabs} from "@/common/offer-preview/offer-tabs";
 import VStack from "@/components/layouts/vstack/v-stack";
-import {prettyDateTime} from "@/utils/date-formatter";
-import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
 import {shallow} from "zustand/shallow";
 import {AnimatePresence} from "framer-motion";
@@ -15,6 +10,9 @@ import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import MainLoader from "@/components/main-loader/main-loader";
 import CreateTaskModal from "@/common/lead-preview/create-task-modal";
 import Info from "@/common/offer-preview/tabs/info/info";
+import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
+import Header from "@/common/offer-preview/header/header";
+import ConfirmModal from "@/components/confirm-modal/confirm-modal";
 
 const OfferPreview = () => {
 
@@ -25,14 +23,16 @@ const OfferPreview = () => {
         isPreviewModalActive,
         dismissPreview,
         fetchOfferModel,
-        isFetching
+        isFetching,
+        isCreateServiceTaskActive,
+        dismissCreateServiceTask,
+        createServiceTask,
+        isConfirmDeleteServiceActive,
+        dismissDestroyService,
+        destroyService
     } = useOfferPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<OfferTabs>(OfferTabs.INFO)
-
-    const updateTab = (tab: string) => {
-        setTab(tab as OfferTabs)
-    }
 
     const renderContent = () => {
         switch (currTab) {
@@ -43,78 +43,6 @@ const OfferPreview = () => {
             case OfferTabs.INFO: return <Info/>
         }
     }
-
-    const renderHeader = () => (
-        <>
-            <HStack gap={30}>
-
-                <TabPreviewButton
-                    text={localizedOfferTabs(OfferTabs.INFO)}
-                    isSelected={OfferTabs.INFO === currTab}
-                    onClick={() => updateTab(OfferTabs.INFO)}
-                />
-
-                <TabPreviewButton
-                    text={localizedOfferTabs(OfferTabs.INVOICES)}
-                    isSelected={OfferTabs.INVOICES === currTab}
-                    count={offer?._count?.invoices}
-                    onClick={() => updateTab(OfferTabs.INVOICES)}
-                />
-
-            </HStack>
-
-            <HStack
-                width={'100%'}
-                flexWrap={'nowrap'}
-                horizontalAlign={'space-between'}
-                verticalAlign={'center'}
-            >
-                <VStack
-                    gap={5}
-                    horizontalAlign={'flex-start'}
-                >
-                    <label
-                        className={classes.caption}
-                    >
-                        { `ID ${offer?.id} Создан ${prettyDateTime(offer?.createdAt)}` }
-                    </label>
-                    <label
-                        className={classes.title}
-                    >
-                        { offer?.name ?? 'Без имени' }
-                    </label>
-                </VStack>
-
-                <HStack
-                    gap={10}
-                >
-                    <IconButton
-                        type={IconButtonType.REFRESH}
-                        onClick={fetchOfferModel}
-                    />
-                    <IconButton
-                        type={IconButtonType.DESTROY}
-                    />
-                    <IconButton
-                        type={IconButtonType.EMAIL}
-                    />
-                    <IconButton
-                        type={IconButtonType.CREATE_TASK}
-                        // onClick={onCreateTask}
-                    />
-                    <IconButton
-                        type={IconButtonType.SMS}
-                    />
-                    <IconButton
-                        type={IconButtonType.CONVERT}
-                    />
-                    <IconButton
-                        type={IconButtonType.ETC}
-                    />
-                </HStack>
-            </HStack>
-        </>
-    )
 
     return (
         <>
@@ -151,7 +79,10 @@ const OfferPreview = () => {
                                 <MainLoader/>
                                 :
                                 <>
-                                    { renderHeader() }
+                                    <Header
+                                        currTab={currTab}
+                                        onUpdate={setTab}
+                                    />
 
                                     { renderContent() }
                                 </>
@@ -161,6 +92,20 @@ const OfferPreview = () => {
             </FullscreenModal>
 
             <CreateTaskModal/>
+
+            <CreateOfferServiceTaskModal
+                isActive={isCreateServiceTaskActive}
+                onCreate={createServiceTask}
+                onDismiss={dismissCreateServiceTask}
+            />
+
+            <ConfirmModal
+                title={'Подтвердите удаление'}
+                description={'Описание'}
+                isConfirmActive={isConfirmDeleteServiceActive}
+                onDismiss={dismissDestroyService}
+                onConfirm={destroyService}
+            />
         </>
     );
 };

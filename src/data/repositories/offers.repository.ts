@@ -160,4 +160,18 @@ export class OffersRepository {
         return response.data
     }
 
+    static async deleteServiceTask(serviceId: number) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            params: {
+                serviceId,
+            },
+            method: 'delete',
+            url: `${BASE_URL}/offers/delete-service-task`,
+        }
+        const response = await axios.request<any>(config)
+        return response.data
+    }
+
 }

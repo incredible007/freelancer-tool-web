@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect, useRef, useState} from 'react';
 import VStack from "@/components/layouts/vstack/v-stack";
 import classes from "./lead-select.module.css";
 import HStack from "@/components/layouts/hstack/h-stack";
@@ -11,12 +11,14 @@ import {LeadsRepository} from "@/data/repositories/leads.repository";
 interface LeadSelectProps {
     selected?: LeadModel
     hint?: string
+    isEditable?: boolean
     onUpdate?: (value: LeadModel) => void
 }
 
 const LeadSelect: FC<LeadSelectProps> = ({
                                              selected,
                                              onUpdate = () => {},
+                                             isEditable,
                                              hint = 'Выберите лида'
                                          }) => {
 
@@ -25,6 +27,7 @@ const LeadSelect: FC<LeadSelectProps> = ({
     const [focused, setFocus] = useState(false)
     const [isShowContext, setContextShow] = useState(false)
     const [searchValue, setSearchValue] = useState('')
+    const inputRef = useRef<HTMLInputElement>(null)
 
     const debounceVal = useSearchDebounce(searchValue, 500)
 
@@ -36,14 +39,23 @@ const LeadSelect: FC<LeadSelectProps> = ({
         setSelectedLead(selected)
     }, [selected])
 
+    const isUnsaved = selected?.id !== selectedLead?.id
+
     const search = async () => {
         const clients = await LeadsRepository.searchLeads(debounceVal)
         setSearchLeads(clients)
     }
 
-    const onUpdateLead = (client: LeadModel) => {
-        setSelectedLead(client)
-        onUpdate(client)
+    const onCancel = () => {
+        setSelectedLead(selected)
+    }
+
+    const onSave = () => {
+        if (isUnsaved && selectedLead) {
+            onUpdate(selectedLead)
+        }
+        setFocus(false)
+        inputRef?.current?.blur()
     }
 
     return (
@@ -51,7 +63,7 @@ const LeadSelect: FC<LeadSelectProps> = ({
             <VStack>
                 <div
                     className={classes.wrapper}
-                    style={{ borderColor: focused ? '#4F3FDE' : '#E9E9EA'}}
+                    style={{ borderColor: focused ? '#4F3FDE' : isUnsaved ? '#F2C94C' : '#E9E9EA'}}
                 >
                     <HStack
                         horizontalAlign={'space-between'}
@@ -71,6 +83,7 @@ const LeadSelect: FC<LeadSelectProps> = ({
                             </label>
 
                             <input
+                                ref={inputRef}
                                 onFocus={() => setFocus(true)}
                                 onBlur={() => setFocus(false)}
                                 onClick={() => setContextShow(true)}
@@ -81,15 +94,42 @@ const LeadSelect: FC<LeadSelectProps> = ({
                             />
                         </VStack>
 
-                        {
-                            selectedLead &&
-                            <label
-                                className={classes.selectedClientWrapper}
-                                onClick={() => setContextShow(!isShowContext)}
-                            >
-                                { selectedLead?.name ?? 'Без имени' }
-                            </label>
-                        }
+                        <HStack
+                            gap={5}
+                            verticalAlign={'center'}
+                            flexWrap={'nowrap'}
+                            maxWidth={'50%'}
+                        >
+                            {
+                                selectedLead &&
+                                <label
+                                    className={classes.selectedClientWrapper}
+                                    onClick={() => setContextShow(!isShowContext)}
+                                >
+                                    { selectedLead?.name ?? 'Без имени' }
+                                </label>
+                            }
+
+                            {
+                                (isEditable && isUnsaved) &&
+                                <HStack
+                                    gap={5}
+                                    flexWrap={'nowrap'}
+                                >
+                                    <img
+                                        src='/icons/cancel_icon.svg'
+                                        onClick={onCancel}
+                                        className={classes.contextButton}
+                                    />
+
+                                    <img
+                                        src='/icons/save_icon.svg'
+                                        onClick={onSave}
+                                        className={classes.contextButton}
+                                    />
+                                </HStack>
+                            }
+                        </HStack>
                     </HStack>
                 </div>
 
@@ -116,7 +156,7 @@ const LeadSelect: FC<LeadSelectProps> = ({
                                             >
                                                 <MainCheckbox
                                                     selected={c.id === selectedLead?.id}
-                                                    onUpdate={() => onUpdateLead(c)}
+                                                    onUpdate={() => setSelectedLead(c)}
                                                 />
                                                 <label
                                                     style={{maxWidth: '80%', textAlign: 'start'}}

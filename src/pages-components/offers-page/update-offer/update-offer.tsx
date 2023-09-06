@@ -19,10 +19,10 @@ import classes from "@/pages-components/offers-page/offers-page.module.css";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import ServiceTask from "@/pages-components/offers-page/service-task";
 import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
-import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer-service-task";
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
+import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
 
 const UpdateOffer = () => {
 
@@ -228,7 +228,7 @@ const UpdateOffer = () => {
             {/*    task={updateTaskModel}*/}
             {/*/>*/}
 
-            <CreateOfferServiceTask
+            <CreateOfferServiceTaskModal
                 isActive={isCreateTaskActive}
                 onDismiss={() => setCreateTaskActive(false)}
                 onCreate={createTask}

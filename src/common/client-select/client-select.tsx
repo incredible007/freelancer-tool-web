@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect, useRef, useState} from 'react';
 import {ClientModel} from "@/data/models/client.model";
 import classes from './client-select.module.css'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -11,12 +11,14 @@ import {ClientsRepository} from "@/data/repositories/clients.repository";
 interface ClientSelectProps {
     selected?: ClientModel
     hint?: string
+    isEditable?: boolean
     onUpdate?: (value: ClientModel) => void
 }
 
 const ClientSelect: FC<ClientSelectProps> = ({
                                                  selected,
                                                  onUpdate = () => {},
+                                                 isEditable,
                                                  hint = 'Выберите клиента'
                                              }) => {
 
@@ -25,6 +27,7 @@ const ClientSelect: FC<ClientSelectProps> = ({
     const [focused, setFocus] = useState(false)
     const [isShowContext, setContextShow] = useState(false)
     const [searchValue, setSearchValue] = useState('')
+    const inputRef = useRef<HTMLInputElement>(null)
 
     const debounceVal = useSearchDebounce(searchValue, 500)
 
@@ -36,14 +39,23 @@ const ClientSelect: FC<ClientSelectProps> = ({
         search()
     }, [debounceVal])
 
+    const isUnsaved = selected?.id !== selectedClient?.id
+
     const search = async () => {
         const clients = await ClientsRepository.searchClients(debounceVal)
         setSearchClients(clients)
     }
 
-    const onUpdateClient = (client: ClientModel) => {
-        setSelectedClient(client)
-        onUpdate(client)
+    const onCancel = () => {
+        setSelectedClient(selected)
+    }
+
+    const onSave = () => {
+        if (isUnsaved && selectedClient) {
+            onUpdate(selectedClient)
+        }
+        setFocus(false)
+        inputRef?.current?.blur()
     }
 
     return (
@@ -51,7 +63,7 @@ const ClientSelect: FC<ClientSelectProps> = ({
             <VStack>
                 <div
                     className={classes.wrapper}
-                    style={{ borderColor: focused ? '#4F3FDE' : '#E9E9EA'}}
+                    style={{ borderColor: focused ? '#4F3FDE' : isUnsaved ? '#F2C94C' : '#E9E9EA'}}
                 >
                     <HStack
                         horizontalAlign={'space-between'}
@@ -81,15 +93,42 @@ const ClientSelect: FC<ClientSelectProps> = ({
                             />
                         </VStack>
 
-                        {
-                            selectedClient &&
-                            <label
-                                className={classes.selectedClientWrapper}
-                                onClick={() => setContextShow(!isShowContext)}
-                            >
-                                { selectedClient?.name ?? 'Без имени' }
-                            </label>
-                        }
+                        <HStack
+                            gap={5}
+                            verticalAlign={'center'}
+                            flexWrap={'nowrap'}
+                            maxWidth={'50%'}
+                        >
+                            {
+                                selectedClient &&
+                                <label
+                                    className={classes.selectedClientWrapper}
+                                    onClick={() => setContextShow(!isShowContext)}
+                                >
+                                    { selectedClient?.name ?? 'Без имени' }
+                                </label>
+                            }
+
+                            {
+                                (isEditable && isUnsaved) &&
+                                <HStack
+                                    gap={5}
+                                    flexWrap={'nowrap'}
+                                >
+                                    <img
+                                        src='/icons/cancel_icon.svg'
+                                        onClick={onCancel}
+                                        className={classes.contextButton}
+                                    />
+
+                                    <img
+                                        src='/icons/save_icon.svg'
+                                        onClick={onSave}
+                                        className={classes.contextButton}
+                                    />
+                                </HStack>
+                            }
+                        </HStack>
                     </HStack>
                 </div>
 
@@ -116,7 +155,7 @@ const ClientSelect: FC<ClientSelectProps> = ({
                                             >
                                                 <MainCheckbox
                                                     selected={c.id === selectedClient?.id}
-                                                    onUpdate={() => onUpdateClient(c)}
+                                                    onUpdate={() => setSelectedClient(c)}
                                                 />
                                                 <label
                                                     style={{maxWidth: '90%', textAlign: 'start'}}

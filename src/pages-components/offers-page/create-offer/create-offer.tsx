@@ -4,16 +4,13 @@ import {shallow} from "zustand/shallow";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
-import PhoneInput from "@/components/inputs/phone-input/phone-input";
 import TextInput from "@/components/inputs/text-input/text-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
-import SmallButton from "@/components/buttons/small-button/small-button";
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 import classes from '../offers-page.module.css'
 import UpdateOfferServiceTask from "@/pages-components/offers-page/create-offer/update-offer-service-task";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import CreateOfferServiceTask from "@/pages-components/offers-page/create-offer-service-task";
 import ServiceTask from "@/pages-components/offers-page/service-task";
 import ClientSelect from "@/common/client-select/client-select";
 import LeadSelect from "@/common/lead-select/lead-select";
@@ -25,6 +22,7 @@ import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 import MainButton from "@/components/buttons/main-button/main-button";
 import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 import {TaskTemplateModel} from "@/data/models/task-template.model";
+import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
 
 
 const CreateOffer = () => {
@@ -206,6 +204,7 @@ const CreateOffer = () => {
                                 <TaskTemplateAppendSelect
                                     onAppend={appendTemplateTask}
                                 />
+
                                 <IconButton
                                     type={IconButtonType.CREATE}
                                     onClick={() => setCreateTaskActive(true)}
@@ -241,7 +240,7 @@ const CreateOffer = () => {
                 task={updateTaskModel}
             />
 
-            <CreateOfferServiceTask
+            <CreateOfferServiceTaskModal
                 isActive={isCreateTaskActive}
                 onDismiss={() => setCreateTaskActive(false)}
                 onCreate={createTask}

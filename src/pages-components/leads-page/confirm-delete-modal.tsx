@@ -40,7 +40,6 @@ const ConfirmDeleteModal = () => {
                     </HStack>
                 </VStack>
 
-
             </FullscreenModal>
 
         </>

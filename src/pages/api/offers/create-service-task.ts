@@ -15,7 +15,7 @@ export default async function handler(
     const task = await prisma.offerServiceTasks.create({
         data: {
             ...dto,
-            offerId: Number(req.query.offerId),
+            // offerId: Number(req.query.offerId),
             offerServiceSubtasks: {
                 createMany: {
                     data: [

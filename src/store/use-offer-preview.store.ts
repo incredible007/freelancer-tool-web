@@ -20,6 +20,8 @@ import {OfferActivityModel} from "@/data/models/offer-activity.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
 
 interface OfferPreviewStoreState {
     isFetching: boolean
@@ -31,6 +33,18 @@ interface OfferPreviewStoreState {
 
     isConfirmDeleteActive: boolean
     isCreateTaskActive: boolean
+
+    isCreateServiceTaskActive: boolean
+    onShowCreateServiceTask: () => void
+    dismissCreateServiceTask: () => void
+    createServiceTask: (dto: CreateOfferServiceTaskDto) => void
+
+    // service tasks
+    isConfirmDeleteServiceActive: boolean
+    onDestroyService: (val: OfferServiceTaskModel) => void
+    destroyServiceModel?: OfferServiceTaskModel
+    dismissDestroyService: () => void
+    destroyService: () => void
 
     messages: SystemNotificationDto[]
     appendMessage: (message: SystemNotificationDto) => void
@@ -76,6 +90,67 @@ export const useOfferPreviewStore = create(
             detachMessage: (message: SystemNotificationDto) => set({
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
+
+            isCreateServiceTaskActive: false,
+            onShowCreateServiceTask: () => set({
+                isCreateServiceTaskActive: true
+            }),
+            dismissCreateServiceTask: () => set({
+                isCreateServiceTaskActive: false
+            }),
+            createServiceTask: async (dto) => {
+                try {
+                    const res = await OffersRepository.createServiceTask({ ...dto, offerId: get().offer?.id })
+                    const offer = get().offer
+                    if (!offer) return
+                    const offerUpdate = {
+                        ...offer,
+                        offerServiceTasks: [...offer.offerServiceTasks ?? [], res]
+                    }
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    get().appendMessage(success)
+                    set({
+                        offer: offerUpdate,
+                        isCreateServiceTaskActive: false
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    get().appendMessage(failure)
+                }
+            },
+
+            isConfirmDeleteServiceActive: false,
+            onDestroyService: (val) => set({
+                isConfirmDeleteServiceActive: true,
+                destroyServiceModel: val
+            }),
+            dismissDestroyService: () => set({
+                isConfirmDeleteServiceActive: false,
+                destroyServiceModel: undefined
+            }),
+            destroyService: async () => {
+                const id = get().destroyServiceModel?.id
+                if (!id) return
+                try {
+                    await OffersRepository.deleteServiceTask(id)
+                    const offer = get().offer
+                    if (!offer) return
+                    const offerUpdate = {
+                        ...offer,
+                        offerServiceTasks: offer.offerServiceTasks?.filter(i => i.id !== id)
+                    }
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    get().appendMessage(success)
+                    set({
+                        offer: offerUpdate,
+                        isConfirmDeleteServiceActive: false,
+                        destroyServiceModel: undefined
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    get().appendMessage(failure)
+                }
+            },
 
             showOfferPreview: (value) => {
                 set({

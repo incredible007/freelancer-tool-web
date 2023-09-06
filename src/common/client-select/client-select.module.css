@@ -37,14 +37,14 @@
     padding: 3px;
     border-radius: 5px;
     color: #828282;
-    font-weight: 400;
     font-size: 12px;
-    line-height: 18px;
     font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
     background: #F2F2F2;
-    max-width: 30%;
-    /*max-height: 50%;*/
-    /*overflow: clip;*/
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
 }
 
 .selectedClientWrapper:hover {
@@ -72,4 +72,13 @@
 .contextWrapper:hover {
     box-shadow: 0px 40px 64px 0px rgba(91, 104, 113, 0.24), 0px 0px 1px 0px rgba(26, 32, 36, 0.32);
     transition: 0.3s;
+}
+
+.contextButton {
+}
+
+.contextButton:hover {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s;
 }

@@ -20,6 +20,8 @@ import DateInput from "@/components/inputs/date-input/date-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import ServiceItem from "@/components/service-item/service-item";
+import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
+import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 
 const Info = () => {
 
@@ -31,7 +33,9 @@ const Info = () => {
         createSubtask,
         updateSubtask,
         offerTasks,
-        updateOffer
+        updateOffer,
+        onShowCreateServiceTask,
+        onDestroyService
     } = useOfferPreviewStore(state => state, shallow)
 
     const [name, setName] = useState<string>()
@@ -52,7 +56,7 @@ const Info = () => {
             .reduce((sum, current) => sum + current, 0) ?? 0
 
         setName(offer?.name)
-        setAmount(offer?.totalPrice)
+        setAmount(timeSecs / 3600 * 2100)
         setTimeEstimation(timeSecs / 3600)
         setClient(offer?.client)
         setLead(offer?.lead)
@@ -106,11 +110,13 @@ const Info = () => {
 
                         <ClientSelect
                             selected={client}
+                            isEditable={true}
                             onUpdate={setClient}
                         />
 
                         <LeadSelect
                             selected={lead}
+                            isEditable={true}
                             onUpdate={setLead}
                         />
 
@@ -139,7 +145,7 @@ const Info = () => {
                             verticalAlign={'center'}
                         >
                             <label>
-                                Задачи
+                                Услуги предложения
                             </label>
                             <HStack
                                 gap={10}
@@ -149,6 +155,7 @@ const Info = () => {
                                 />
                                 <IconButton
                                     type={IconButtonType.CREATE}
+                                    onClick={onShowCreateServiceTask}
                                 />
                             </HStack>
                         </HStack>
@@ -163,6 +170,7 @@ const Info = () => {
                                         timeEstimationSec={i.timeAmountSec}
                                         subtasks={i.offerServiceSubtasks?.map(s => s.name ?? '')}
                                         key={i.id}
+                                        onDestroy={() => onDestroyService(i)}
                                     />
                                 ))
                                 :
@@ -229,6 +237,7 @@ const Info = () => {
                     </AnimatePresence>
                 </VStack>
             </HStack>
+
         </>
     );
 };

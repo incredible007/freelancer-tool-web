@@ -1,35 +1,36 @@
 import React, {FC, useState} from 'react';
 import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
+import classes from "./create-offer-service-task-modal.module.css";
 import TextInput from "@/components/inputs/text-input/text-input";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import NumberInput from "@/components/inputs/number-input/number-input";
 import MoneyInput from "@/components/inputs/money-input/money-input";
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
-import classes from './offers-page.module.css'
-import AppendInput from "@/components/inputs/append-input/append-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
+import AppendInput from "@/components/inputs/append-input/append-input";
 import MainButton from "@/components/buttons/main-button/main-button";
+import {TaskTemplateModel} from "@/data/models/task-template.model";
+import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 
-interface CreateOfferServiceTaskProps {
+interface CreateOfferServiceTaskModalProps {
     isActive: boolean
     onCreate: (task: CreateOfferServiceTaskDto) => void
     onDismiss: () => void
 }
 
-const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onCreate, onDismiss }) => {
+const CreateOfferServiceTaskModal: FC<CreateOfferServiceTaskModalProps> = ({ isActive, onCreate, onDismiss }) => {
 
     const [taskName, setTaskName] = useState<string>()
     const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>(1)
     const [taskAmount, setTaskAmount] = useState<number>(2100)
+    const [subTasks, setSubtasks] = useState<CreateOfferServiceSubtaskDto[]>([])
 
     const [subTaskName, setSubTaskName] = useState('')
-
-    const [subTasks, setSubtasks] = useState<CreateOfferServiceSubtaskDto[]>([])
 
     const onCreateTask = () => {
         const dto: CreateOfferServiceTaskDto = {
@@ -52,13 +53,30 @@ const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onC
     }
 
     const appendSubtask = (val: string) => {
-        setSubtasks([...subTasks, { name: val }])
+        setSubtasks([
+            ...subTasks, { name: val }
+        ])
     }
 
     const destroySubtask = (taskIndex: number) => {
         setSubtasks([
             ...subTasks.filter((i, index) => index !== taskIndex)
         ])
+    }
+
+    const setTemplateTask = (template: TaskTemplateModel) => {
+        const sec = template.timePlanSec ?? 0
+        const rate = 2100 / 3600
+        const taskAmount = Math.round(sec * rate * 100) / 100
+        const tasks = template.subtaskTemplates?.map(i => ({
+            name: i.name
+        }))
+
+        setTaskName(template.name)
+        setTaskDescription(template.description)
+        setTaskTime(sec / 3600)
+        setTaskAmount(taskAmount)
+        setSubtasks(tasks)
     }
 
     return (
@@ -86,6 +104,11 @@ const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onC
                         </label>
 
                         <VStack gap={20}>
+
+                            <TaskTemplateAppendSelect
+                                onAppend={setTemplateTask}
+                            />
+
                             <TextInput
                                 hint={'Название задачи'}
                                 value={taskName}
@@ -163,6 +186,7 @@ const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onC
                             onClick={onCreateTask}
                             title={'Добавить задачу'}
                         />
+
                     </VStack>
                 </OverlayScrollbarsComponent>
 
@@ -171,4 +195,4 @@ const CreateOfferServiceTask: FC<CreateOfferServiceTaskProps> = ({ isActive, onC
     );
 };
 
-export default CreateOfferServiceTask;
+export default CreateOfferServiceTaskModal;

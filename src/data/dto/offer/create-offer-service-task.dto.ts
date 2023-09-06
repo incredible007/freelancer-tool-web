@@ -5,6 +5,7 @@ export interface CreateOfferServiceTaskDto {
     description?: string
     timeAmountSec?: number
     price?: number
+    offerId?: number
 
     offerServiceSubtasks?: CreateOfferServiceSubtaskDto[]
 }
