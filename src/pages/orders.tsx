@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react';
-import {useClientsStore} from "@/store/use-clients.store";
 import {shallow} from "zustand/shallow";
 import {useOrdersStore} from "@/store/use-orders.store";
 import {AnimatePresence} from "framer-motion";
@@ -10,7 +9,6 @@ import classes from "@/pages-components/clients-page/clients-page.module.css";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconInput from "@/components/inputs/icon-input/icon-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import ClientsTable from "@/pages-components/clients-page/clients-table";
 import OrdersTable from "@/pages-components/orders-page/orders-table";
 import CreateOrder from "@/pages-components/orders-page/create-order";
 import MainLoader from "@/components/main-loader/main-loader";

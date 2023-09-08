@@ -5,10 +5,8 @@ import {shallow} from "zustand/shallow";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {ContactTypes} from "@/data/enums/contact-types";
-import VStack from "@/components/layouts/vstack/v-stack";
 import LabelButton from "@/components/buttons/label-button/label-button";
 import HStack from "@/components/layouts/hstack/h-stack";
-import classes from './leads-page.module.css'
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import { motion } from 'framer-motion';
 

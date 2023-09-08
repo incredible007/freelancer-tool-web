@@ -15,20 +15,20 @@ export default async function handler(
     const newOffer = await prisma.offers.create({
         data: {
             ...dto,
-            offerServiceTasks: undefined
+            items: undefined
         },
     })
 
     await prisma.$transaction([
-        ...dto?.offerServiceTasks?.map(t => (
-            prisma.offerServiceTasks.create({
+        ...dto?.items?.map(t => (
+            prisma.offerItems.create({
                 data: {
                     ...t,
                     offerId: newOffer.id,
-                    offerServiceSubtasks: {
+                    subItems: {
                         createMany: {
                             data: [
-                                ...t.offerServiceSubtasks?.map(s => ({
+                                ...t.subItems?.map(s => ({
                                     ...s
                                 })) ?? []
                             ]
@@ -45,9 +45,9 @@ export default async function handler(
         },
         include: {
             client: true,
-            offerServiceTasks: {
+            items: {
                 include: {
-                    offerServiceSubtasks: true
+                    subItems: true
                 }
             },
             lead: true

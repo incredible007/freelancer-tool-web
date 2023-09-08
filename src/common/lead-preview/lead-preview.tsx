@@ -13,10 +13,10 @@ import {prettyDateTime} from "@/utils/date-formatter";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import classes from './lead-preview.module.css'
 import MainLoader from "@/components/main-loader/main-loader";
-import CreateTaskModal from "@/common/lead-preview/create-task-modal";
 import Invoices from "@/common/lead-preview/tabs/invoices/invoices";
 import Offers from "@/common/lead-preview/tabs/offers/offers";
 import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button";
+import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
 
 const LeadPreview = () => {
 
@@ -28,7 +28,10 @@ const LeadPreview = () => {
         lead,
         isFetching,
         fetchLeadModel,
-        onCreateTask
+        onCreateTask,
+        isCreateTaskActive,
+        dismissCreateTask,
+        createTask
     } = useLeadPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<LeadTabs>(LeadTabs.INFO)
@@ -171,7 +174,11 @@ const LeadPreview = () => {
                 </OverlayScrollbarsComponent>
             </FullscreenModal>
 
-            <CreateTaskModal/>
+            <CreateTaskModal
+                isModalActive={isCreateTaskActive}
+                onCreateTask={createTask}
+                onDismiss={dismissCreateTask}
+            />
         </>
     );
 };

@@ -6,10 +6,9 @@ import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
-import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
-import {ClientModel} from "@/data/models/client.model";
-import {LeadModel} from "@/data/models/lead.model";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
+import {OfferItemModel} from "@/data/models/offer-item.model";
+import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 
 export class OffersRepository {
 
@@ -27,7 +26,7 @@ export class OffersRepository {
         return response.data
     }
 
-    static async createServiceTask(dto: CreateOfferServiceTaskDto, offerId?: number) {
+    static async createServiceTask(dto: CreateOfferItemDto, offerId?: number) {
         const config: AxiosRequestConfig = {
             headers: {
             },
@@ -40,7 +39,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/create-service-task`,
         }
-        const response = await axios.request<OfferServiceTaskModel>(config)
+        const response = await axios.request<OfferItemModel>(config)
         return response.data
     }
 
@@ -86,7 +85,7 @@ export class OffersRepository {
         return response.data
     }
 
-    static async createComment(dto: CreateLeadCommentDto) {
+    static async createComment(dto: CreateOfferCommentDto) {
         const config: AxiosRequestConfig = {
             headers: {
             },

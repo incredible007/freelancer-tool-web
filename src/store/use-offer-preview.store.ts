@@ -3,8 +3,6 @@ import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
-import {LeadModel} from "@/data/models/lead.model";
-import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
@@ -13,15 +11,14 @@ import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import {TasksRepository} from "@/data/repositories/tasks.repository";
 import {TaskModel} from "@/data/models/task.model";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
-import {LeadActivityModel} from "@/data/models/lead-activity.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferActivityModel} from "@/data/models/offer-activity.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
-import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
+import {OfferItemModel} from "@/data/models/offer-item.model";
 
 interface OfferPreviewStoreState {
     isFetching: boolean
@@ -37,12 +34,12 @@ interface OfferPreviewStoreState {
     isCreateServiceTaskActive: boolean
     onShowCreateServiceTask: () => void
     dismissCreateServiceTask: () => void
-    createServiceTask: (dto: CreateOfferServiceTaskDto) => void
+    createServiceTask: (dto: CreateOfferItemDto) => void
 
     // service tasks
     isConfirmDeleteServiceActive: boolean
-    onDestroyService: (val: OfferServiceTaskModel) => void
-    destroyServiceModel?: OfferServiceTaskModel
+    onDestroyService: (val: OfferItemModel) => void
+    destroyServiceModel?: OfferItemModel
     dismissDestroyService: () => void
     destroyService: () => void
 
@@ -103,9 +100,9 @@ export const useOfferPreviewStore = create(
                     const res = await OffersRepository.createServiceTask({ ...dto, offerId: get().offer?.id })
                     const offer = get().offer
                     if (!offer) return
-                    const offerUpdate = {
+                    const offerUpdate: OfferModel = {
                         ...offer,
-                        offerServiceTasks: [...offer.offerServiceTasks ?? [], res]
+                        items: [...offer.items ?? [], res]
                     }
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     get().appendMessage(success)
@@ -135,9 +132,9 @@ export const useOfferPreviewStore = create(
                     await OffersRepository.deleteServiceTask(id)
                     const offer = get().offer
                     if (!offer) return
-                    const offerUpdate = {
+                    const offerUpdate: OfferModel = {
                         ...offer,
-                        offerServiceTasks: offer.offerServiceTasks?.filter(i => i.id !== id)
+                        items: offer.items?.filter(i => i.id !== id)
                     }
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     get().appendMessage(success)
@@ -211,7 +208,7 @@ export const useOfferPreviewStore = create(
                 const id = get().offer?.id
                 if (!id) return
                 try {
-                    const res = await LeadsRepository.fetchComments(id)
+                    const res = await OffersRepository.fetchComments(id, { take: 100 })
                     set({
                         offerActivity: res,
                     })
@@ -224,9 +221,9 @@ export const useOfferPreviewStore = create(
             },
             destroyOffer: async () => {
             },
-            createComment: async (dto: CreateLeadCommentDto) => {
+            createComment: async (dto: CreateOfferCommentDto) => {
                 try {
-                    const res = await LeadsRepository.createComment(dto)
+                    const res = await OffersRepository.createComment(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
                         offerActivity: [res, ...get().offerActivity],
@@ -241,7 +238,7 @@ export const useOfferPreviewStore = create(
             },
             updateOffer: async (dto: UpdateLeadDto) => {
                 try {
-                    const res = await LeadsRepository.updateLead(dto)
+                    const res = await OffersRepository.updateOffer(dto)
                     const success = { id: makeId(), message: 'Данные предложения сохранены', type: SystemNotificationType.SUCCESS }
                     set({
                         offer: res,

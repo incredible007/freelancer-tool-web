@@ -7,7 +7,7 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import TextInput from "@/components/inputs/text-input/text-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import classes from '../offers-page.module.css'
 import UpdateOfferServiceTask from "@/pages-components/offers-page/create-offer/update-offer-service-task";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
@@ -40,8 +40,8 @@ const CreateOffer = () => {
     const [lead, setLead] = useState<LeadModel>()
     const [clarification, setClarification] = useState<string>()
 
-    const [tasks, setTasks] = useState<CreateOfferServiceTaskDto[]>([])
-    const [updateTaskModel, setUpdateTaskModel] = useState<CreateOfferServiceTaskDto>()
+    const [tasks, setTasks] = useState<CreateOfferItemDto[]>([])
+    const [updateTaskModel, setUpdateTaskModel] = useState<CreateOfferItemDto>()
     const [updateTaskIndex, setUpdateTaskIndex] = useState<number>()
     const [isUpdateTaskActive, setUpdateTaskActive] = useState(false)
     const [isCreateTaskActive, setCreateTaskActive] = useState(false)
@@ -58,7 +58,7 @@ const CreateOffer = () => {
         setTimeAmount(timeTotal)
     }, [tasks])
 
-    const createTask = (task: CreateOfferServiceTaskDto) => {
+    const createTask = (task: CreateOfferItemDto) => {
         setTasks([
             ...tasks, task
         ])
@@ -69,12 +69,12 @@ const CreateOffer = () => {
         const sec = template.timePlanSec ?? 0
         const rate = 2100 / 3600
         const taskAmount = Math.round(sec * rate * 100) / 100
-        const task: CreateOfferServiceTaskDto = {
+        const task: CreateOfferItemDto = {
             name: template.name,
             description: template.description,
             timeAmountSec: template.timePlanSec ?? 0,
             price: taskAmount,
-            offerServiceSubtasks: template.subtaskTemplates?.map(i => ({
+            subItems: template.subtaskTemplates?.map(i => ({
                 name: i.name
             }))
         }
@@ -83,7 +83,7 @@ const CreateOffer = () => {
         ])
     }
 
-    const updateTask = (task: CreateOfferServiceTaskDto) => {
+    const updateTask = (task: CreateOfferItemDto) => {
         setTasks([
             ...tasks.map((i, index) => index === updateTaskIndex ? task : i)
         ])
@@ -99,7 +99,7 @@ const CreateOffer = () => {
             clarification: clarification,
             name: name,
             totalPrice: amount,
-            offerServiceTasks: tasks
+            items: tasks
         }
         createOffer(dto)
     }

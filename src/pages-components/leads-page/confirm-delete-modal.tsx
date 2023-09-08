@@ -1,7 +1,6 @@
 import React from 'react';
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {useLeadsStore} from "@/store/use-leads.store";
-import {startServer} from "next/dist/server/lib/start-server";
 import {shallow} from "zustand/shallow";
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";

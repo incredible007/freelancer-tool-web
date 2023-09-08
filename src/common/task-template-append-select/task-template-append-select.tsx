@@ -6,7 +6,6 @@ import classes from "./task-template-append-select.module.css";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {AnimatePresence, motion} from "framer-motion";
 import {TaskTemplatesRepository} from "@/data/repositories/task-templates.repository";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 
 interface TaskTemplateAppendSelect {
     hint?: string

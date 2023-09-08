@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import classes from '../offers-page.module.css'
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import TextInput from "@/components/inputs/text-input/text-input";
@@ -12,12 +12,12 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import AppendInput from "@/components/inputs/append-input/append-input";
 import MainButton from "@/components/buttons/main-button/main-button";
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
+import {CreateOfferSubItemDto} from "@/data/dto/offer/create-offer-sub-item.dto";
 
 interface UpdateOfferServiceTaskProps {
     isActive: boolean
-    task?: CreateOfferServiceTaskDto
-    onUpdate: (task: CreateOfferServiceTaskDto) => void
+    task?: CreateOfferItemDto
+    onUpdate: (task: CreateOfferItemDto) => void
     onDismiss: () => void
 }
 
@@ -30,23 +30,23 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
 
     const [subTaskName, setSubTaskName] = useState('')
 
-    const [subTasks, setSubtasks] = useState<CreateOfferServiceSubtaskDto[]>([])
+    const [subTasks, setSubtasks] = useState<CreateOfferSubItemDto[]>([])
 
     useEffect(() => {
         setTaskName(task?.name ?? '')
         setTaskDescription(task?.description ?? '')
         setTaskTime((task?.timeAmountSec ?? 1) / 3600)
         setTaskAmount(task?.price ?? 2100)
-        setSubtasks(task?.offerServiceSubtasks ?? [])
+        setSubtasks(task?.subItems ?? [])
     }, [task])
 
     const onUpdateTask = () => {
-        const dto: CreateOfferServiceTaskDto = {
+        const dto: CreateOfferItemDto = {
             name: taskName,
             description: taskDescription,
             timeAmountSec: taskTime * 3600,
             price: taskAmount,
-            offerServiceSubtasks: subTasks
+            subItems: subTasks
         }
         onUpdate(dto)
     }

@@ -3,7 +3,6 @@ import {ClientModel} from "@/data/models/client.model";
 import {useClientsStore} from "@/store/use-clients.store";
 import {shallow} from "zustand/shallow";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
-import classes from "./clients-page.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {ContactTypes} from "@/data/enums/contact-types";
 import LabelButton from "@/components/buttons/label-button/label-button";

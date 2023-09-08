@@ -18,7 +18,7 @@ export default async function handler(
         },
         include: {
             lead: true,
-            offerServiceTasks: true
+            items: true
         }
     })
 

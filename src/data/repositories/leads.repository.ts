@@ -4,7 +4,6 @@ import {BASE_URL} from "@/data";
 import {LeadModel} from "@/data/models/lead.model";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
-import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {ClientModel} from "@/data/models/client.model";
 import {LeadActivityModel} from "@/data/models/lead-activity.model";

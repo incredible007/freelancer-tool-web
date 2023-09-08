@@ -19,6 +19,7 @@ const Header: FC<HeaderProps> = ({ currTab, onUpdate = () => {} }) => {
     const {
         offer,
         fetchOfferModel,
+        onCreateTask
     } = useOfferPreviewStore(state => state, shallow)
 
     return (
@@ -77,7 +78,7 @@ const Header: FC<HeaderProps> = ({ currTab, onUpdate = () => {} }) => {
                     />
                     <IconButton
                         type={IconButtonType.CREATE_TASK}
-                        // onClick={onCreateTask}
+                        onClick={onCreateTask}
                     />
                     <IconButton
                         type={IconButtonType.SMS}

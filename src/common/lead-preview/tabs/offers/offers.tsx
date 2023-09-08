@@ -46,7 +46,7 @@ const Offers = () => {
     }
 
     const calcHours = (offer: OfferModel) => {
-        const seconds = offer.offerServiceTasks
+        const seconds = offer.items
             ?.map(i => i.timeAmountSec ?? 0)
             .reduce((sum, current) => sum + current, 0) ?? 0
         return seconds / 3600
@@ -100,7 +100,7 @@ const Offers = () => {
 
                                     <td>
                                         {
-                                            `${offer.offerServiceTasks?.length ?? 0} задач`
+                                            `${offer.items?.length ?? 0} задач`
                                         }
                                     </td>
 

@@ -1,8 +1,6 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {CreateTaskTemplateDto} from "@/data/dto/task-template/create-task-template.dto";
 import {prisma} from "@/data/prisma";
 import {UpdateTaskTemplateDto} from "@/data/dto/task-template/update-task-template.dto";
-import {ContactTypes} from "@/data/enums/contact-types";
 
 export default async function handler(
     req: NextApiRequest,

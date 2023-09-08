@@ -1,18 +1,3 @@
-.previewButtonTitle {
-    color: #2F80ED;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-decoration-line: underline;
-    transition: opacity 0.3s;
-}
-
-.previewButtonTitle:hover {
-    cursor: pointer;
-    opacity: 0.5;
-    transition: opacity 0.3s;
-}
 
 .taskWrapper {
     display: flex;

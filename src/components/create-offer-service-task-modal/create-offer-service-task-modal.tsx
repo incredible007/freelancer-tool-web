@@ -1,6 +1,6 @@
 import React, {FC, useState} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
-import {CreateOfferServiceSubtaskDto} from "@/data/dto/offer/create-offer-service-subtask.dto";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
+import {CreateOfferSubItemDto} from "@/data/dto/offer/create-offer-sub-item.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
@@ -18,7 +18,7 @@ import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-
 
 interface CreateOfferServiceTaskModalProps {
     isActive: boolean
-    onCreate: (task: CreateOfferServiceTaskDto) => void
+    onCreate: (task: CreateOfferItemDto) => void
     onDismiss: () => void
 }
 
@@ -28,17 +28,17 @@ const CreateOfferServiceTaskModal: FC<CreateOfferServiceTaskModalProps> = ({ isA
     const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>(1)
     const [taskAmount, setTaskAmount] = useState<number>(2100)
-    const [subTasks, setSubtasks] = useState<CreateOfferServiceSubtaskDto[]>([])
+    const [subTasks, setSubtasks] = useState<CreateOfferSubItemDto[]>([])
 
     const [subTaskName, setSubTaskName] = useState('')
 
     const onCreateTask = () => {
-        const dto: CreateOfferServiceTaskDto = {
+        const dto: CreateOfferItemDto = {
             name: taskName,
             description: taskDescription,
             timeAmountSec: taskTime * 3600,
             price: taskAmount,
-            offerServiceSubtasks: subTasks
+            subItems: subTasks
         }
         onCreate(dto)
     }

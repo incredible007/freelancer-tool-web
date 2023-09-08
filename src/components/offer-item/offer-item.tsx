@@ -13,7 +13,7 @@ interface OfferItemProps {
 
 const OfferItem: FC<OfferItemProps> = ({ offer, onClick }) => {
 
-    const amount = offer.offerServiceTasks
+    const amount = offer.items
         ?.map(i => i.price ?? 0)
         .reduce((sum, current) => sum + current, 0)
 
@@ -32,7 +32,7 @@ const OfferItem: FC<OfferItemProps> = ({ offer, onClick }) => {
     )
     const parse: FormatMoneyParse | undefined = moneyAmount as FormatMoneyParse
 
-    const timeAmount = offer.offerServiceTasks
+    const timeAmount = offer.items
         ?.map(i => i.timeAmountSec ?? 0)
         .reduce((sum, current) => sum + current, 0) ?? 0
 

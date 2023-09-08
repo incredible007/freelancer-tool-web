@@ -7,7 +7,6 @@ import classes from "@/pages-components/task-templates-page/task-templates-page.
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconInput from "@/components/inputs/icon-input/icon-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import OffersTable from "@/pages-components/offers-page/offers-table";
 import {useTaskTemplatesStore} from "@/store/use-tasks-templates.store";
 import {shallow} from "zustand/shallow";
 import CreateTaskTemplate from "@/pages-components/task-templates-page/create-task-template";

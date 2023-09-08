@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
@@ -8,7 +8,7 @@ import { FormatMoney } from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
 
 interface ServiceTaskProps {
-    task: CreateOfferServiceTaskDto
+    task: CreateOfferItemDto
     onEdit: () => void
     onDestroy: () => void
 }
@@ -78,8 +78,8 @@ const ServiceTask: FC<ServiceTaskProps> = ({ task, onDestroy, onEdit  }) => {
                 >
                     <VStack gap={15} horizontalAlign={'flex-start'}>
                         {
-                            (task.offerServiceSubtasks?.length ?? 0) > 0 ?
-                                task.offerServiceSubtasks?.map((i, index)=> (
+                            (task.subItems?.length ?? 0) > 0 ?
+                                task.subItems?.map((i, index)=> (
                                     <label
                                         className={classes.subtaskTitle}
                                     >

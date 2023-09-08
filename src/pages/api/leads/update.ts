@@ -9,10 +9,6 @@ export default async function handler(
 ) {
     const dto: UpdateLeadDto | undefined = req.body
 
-    console.log('=====================')
-    console.log(dto)
-    console.log('=====================')
-
     const lead = await prisma.leads.update({
         where: {
             id: dto?.id
@@ -60,7 +56,7 @@ export default async function handler(
                     }
                 },
                 include: {
-                    offerServiceTasks: true
+                    items: true
                 }
             },
             tasks: {

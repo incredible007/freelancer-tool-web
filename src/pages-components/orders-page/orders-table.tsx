@@ -3,7 +3,6 @@ import MainTh from "@/components/main-th/main-th";
 import {shallow} from "zustand/shallow";
 import {useOrdersStore} from "@/store/use-orders.store";
 import OrderRow from "@/pages-components/orders-page/order-row";
-import classes from "./orders.module.css";
 
 const OrdersTable = () => {
 

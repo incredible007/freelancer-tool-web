@@ -1,6 +1,5 @@
 import React, {FC} from 'react';
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
-import classes from "./orders.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {shallow} from "zustand/shallow";
 import {useOrdersStore} from "@/store/use-orders.store";
@@ -22,7 +21,7 @@ const OrderRow: FC<OrderRowProps> = ({ order }) => {
         updateOrdersSelection
     } = useOrdersStore(state => state, shallow)
 
-    const amount = order.offer?.offerServiceTasks
+    const amount = order.offer?.items
         ?.map(i => i.price ?? 0)
         .reduce((sum, current) => sum + current, 0)
 

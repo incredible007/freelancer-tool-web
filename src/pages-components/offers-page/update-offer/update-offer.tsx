@@ -18,8 +18,8 @@ import MainButton from "@/components/buttons/main-button/main-button";
 import classes from "@/pages-components/offers-page/offers-page.module.css";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import ServiceTask from "@/pages-components/offers-page/service-task";
-import {OfferServiceTaskModel} from "@/data/models/offer-service-task.model";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {OfferItemModel} from "@/data/models/offer-item.model";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
@@ -40,8 +40,8 @@ const UpdateOffer = () => {
     const [lead, setLead] = useState<LeadModel>()
     const [clarification, setClarification] = useState<string>()
 
-    const [tasks, setTasks] = useState<OfferServiceTaskModel[]>([])
-    const [updateTaskModel, setUpdateTaskModel] = useState<OfferServiceTaskModel>()
+    const [tasks, setTasks] = useState<OfferItemModel[]>([])
+    const [updateTaskModel, setUpdateTaskModel] = useState<OfferItemModel>()
     const [updateTaskIndex, setUpdateTaskIndex] = useState<number>()
     const [isUpdateTaskActive, setUpdateTaskActive] = useState(false)
     const [isCreateTaskActive, setCreateTaskActive] = useState(false)
@@ -66,7 +66,7 @@ const UpdateOffer = () => {
         setTimeAmount(timeTotal)
     }, [tasks])
 
-    const createTask = (task: CreateOfferServiceTaskDto) => {
+    const createTask = (task: CreateOfferItemDto) => {
         OffersRepository.createServiceTask(task, previewOfferModel?.id)
             .then(r => {
                 setTasks([

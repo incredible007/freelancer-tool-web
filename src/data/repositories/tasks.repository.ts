@@ -2,7 +2,6 @@ import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import axios, {AxiosRequestConfig} from "axios";
 import {BASE_URL} from "@/data";
-import {TaskTemplateModel} from "@/data/models/task-template.model";
 import {SubtaskModel} from "@/data/models/subtask.model";
 import {FetchDto} from "@/data/dto/fetch.dto";
 import {TaskFilters} from "@/data/filters/task.filters";

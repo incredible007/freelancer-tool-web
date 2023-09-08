@@ -1,4 +1,4 @@
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
+import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 
 export interface CreateOfferDto {
     clientId?: number
@@ -8,5 +8,5 @@ export interface CreateOfferDto {
     totalPrice?: number
     specialExpiredAt?: Date
 
-    offerServiceTasks?: CreateOfferServiceTaskDto[]
+    items?: CreateOfferItemDto[]
 }

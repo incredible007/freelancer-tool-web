@@ -1,5 +1,4 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {FetchDto} from "@/data/dto/fetch.dto";
 import {prisma} from "@/data/prisma";
 
 export default async function handler(

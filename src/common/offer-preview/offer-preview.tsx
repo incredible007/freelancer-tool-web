@@ -8,28 +8,29 @@ import SystemNotificationModal from "@/components/system-notification-modal/syst
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import MainLoader from "@/components/main-loader/main-loader";
-import CreateTaskModal from "@/common/lead-preview/create-task-modal";
 import Info from "@/common/offer-preview/tabs/info/info";
 import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
 import Header from "@/common/offer-preview/header/header";
 import ConfirmModal from "@/components/confirm-modal/confirm-modal";
+import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
 
 const OfferPreview = () => {
 
     const {
-        offer,
         messages,
         detachMessage,
         isPreviewModalActive,
         dismissPreview,
-        fetchOfferModel,
         isFetching,
         isCreateServiceTaskActive,
         dismissCreateServiceTask,
         createServiceTask,
         isConfirmDeleteServiceActive,
         dismissDestroyService,
-        destroyService
+        destroyService,
+        isCreateTaskActive,
+        dismissCreateTask,
+        createTask
     } = useOfferPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<OfferTabs>(OfferTabs.INFO)
@@ -91,7 +92,11 @@ const OfferPreview = () => {
                 </OverlayScrollbarsComponent>
             </FullscreenModal>
 
-            <CreateTaskModal/>
+            <CreateTaskModal
+                isModalActive={isCreateTaskActive}
+                onDismiss={dismissCreateTask}
+                onCreateTask={createTask}
+            />
 
             <CreateOfferServiceTaskModal
                 isActive={isCreateServiceTaskActive}

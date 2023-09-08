@@ -10,7 +10,6 @@ import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
-import {CreateClientDto} from "@/data/dto/clients/create-client.dto";
 
 interface LeadsStoreState extends BaseInterface {
     leads: LeadModel[]

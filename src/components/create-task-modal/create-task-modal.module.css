@@ -1,0 +1,18 @@
+.taskWrapper {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 20px;
+    border-radius: 5px;
+    border: 2px solid #E0E0E0;
+    background: #FFF;
+}
+
+.title {
+    color: #141413;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+}

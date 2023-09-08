@@ -1,4 +1,4 @@
-import React, {EventHandler, FC, ReactEventHandler, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import classes from './service-item.module.css'
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";

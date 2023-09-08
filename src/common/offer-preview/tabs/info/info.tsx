@@ -20,8 +20,6 @@ import DateInput from "@/components/inputs/date-input/date-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import ServiceItem from "@/components/service-item/service-item";
-import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 
 const Info = () => {
 
@@ -51,7 +49,7 @@ const Info = () => {
     useEffect(() => {
         fetchOfferActivity()
 
-        const timeSecs = offer?.offerServiceTasks
+        const timeSecs = offer?.items
             ?.map(i => i.timeAmountSec ?? 0)
             .reduce((sum, current) => sum + current, 0) ?? 0
 
@@ -67,9 +65,50 @@ const Info = () => {
     const createCommentFunc = () => {
         const dto: CreateOfferCommentDto = {
             offerId: offer?.id,
-            text: comment
+            commentText: comment
         }
         createComment(dto)
+    }
+
+    const onUpdateName = (value?: string) => {
+        if (!offer) return
+        setName(value)
+        updateOffer({ id: offer.id, name: value })
+    }
+
+    const onUpdateAmount = (value?: number) => {
+        if (!offer) return
+        setAmount(value)
+        updateOffer({ id: offer.id, totalPrice: value })
+    }
+
+    const onUpdateTimeEstimation = (value?: number) => {
+        if (!offer) return
+        setTimeEstimation(value)
+    }
+
+    const onUpdateClient = (value?: ClientModel) => {
+        if (!offer) return
+        setClient(value)
+        updateOffer({ id: offer.id, clientId: value?.id })
+    }
+
+    const onUpdateLead = (value?: LeadModel) => {
+        if (!offer) return
+        setLead(value)
+        updateOffer({ id: offer.id, leadId: value?.id })
+    }
+
+    const onUpdateDeadline = (value?: Date) => {
+        if (!offer) return
+        setDeadline(value)
+        updateOffer({ id: offer.id, specialExpiredAt: value })
+    }
+
+    const onUpdateClarification = (value?: string) => {
+        if (!offer) return
+        setClarification(value)
+        updateOffer({ id: offer.id, clarification: value })
     }
 
     return (
@@ -91,19 +130,19 @@ const Info = () => {
                             isEditable={true}
                             hint={'Название предложения'}
                             value={name}
-                            onUpdateValue={setName}
+                            onUpdateValue={onUpdateName}
                         />
 
                         <NumberInput
                             value={amount}
-                            onUpdate={setAmount}
+                            onUpdate={onUpdateAmount}
                             isEditable={true}
                             hint={'Сумма предложения'}
                         />
 
                         <NumberInput
                             value={timeEstimation}
-                            onUpdate={setTimeEstimation}
+                            onUpdate={onUpdateTimeEstimation}
                             isEditable={true}
                             hint={'Временные затраты в часах'}
                         />
@@ -111,25 +150,25 @@ const Info = () => {
                         <ClientSelect
                             selected={client}
                             isEditable={true}
-                            onUpdate={setClient}
+                            onUpdate={onUpdateClient}
                         />
 
                         <LeadSelect
                             selected={lead}
                             isEditable={true}
-                            onUpdate={setLead}
+                            onUpdate={onUpdateLead}
                         />
 
                         <DateInput
                             value={deadline}
-                            onUpdateValue={setDeadline}
+                            onUpdateValue={onUpdateDeadline}
                             hint={'Deadline'}
                         />
 
                         <MultilineInput
                             value={clarification}
-                            onUpdateValue={setClarification}
-                            hint={'clarification'}
+                            onUpdateValue={onUpdateClarification}
+                            hint={'Уточнение для клиента'}
                             isEditable={true}
                         />
 
@@ -161,14 +200,14 @@ const Info = () => {
                         </HStack>
 
                         {
-                            (offer?.offerServiceTasks && offer?.offerServiceTasks?.length !== 0) ?
-                                offer?.offerServiceTasks?.map(i => (
+                            (offer?.items && offer?.items?.length !== 0) ?
+                                offer?.items?.map(i => (
                                     <ServiceItem
                                         title={i.name}
                                         description={i.description}
                                         amount={i.price}
                                         timeEstimationSec={i.timeAmountSec}
-                                        subtasks={i.offerServiceSubtasks?.map(s => s.name ?? '')}
+                                        subtasks={i.subItems?.map(s => s.name ?? '')}
                                         key={i.id}
                                         onDestroy={() => onDestroyService(i)}
                                     />

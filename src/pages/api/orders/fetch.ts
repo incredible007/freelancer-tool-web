@@ -1,5 +1,4 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {CreateOrderDto} from "@/data/dto/orders/create-order.dto";
 import {prisma} from "@/data/prisma";
 import {FetchDto} from "@/data/dto/fetch.dto";
 

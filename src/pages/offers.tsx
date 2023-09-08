@@ -7,7 +7,6 @@ import classes from "@/pages-components/offers-page/offers-page.module.css";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconInput from "@/components/inputs/icon-input/icon-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import LeadsTable from "@/pages-components/leads-page/leads-table";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import OffersTable from "@/pages-components/offers-page/offers-table";

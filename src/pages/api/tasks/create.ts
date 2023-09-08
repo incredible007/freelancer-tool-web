@@ -1,6 +1,5 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 
 export default async function handler(

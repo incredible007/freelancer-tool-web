@@ -228,63 +228,53 @@ model Notes {
   @@map("notes")
 }
 
-model OfferComments {
-  id        Int       @id @default(autoincrement())
-  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
-  text      String?
-  offerId   Int?      @map("offer_id")
-  offer     Offers?   @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+model OfferSubitems {
+  id        Int         @id(map: "offer_service_subtasks_pkey") @default(autoincrement())
+  createdAt DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
+  itemId    Int?        @map("item_id")
+  name      String?     @db.VarChar
+  item      OfferItems? @relation(fields: [itemId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_subtasks_offer_service_task_if_fkey")
 
-  @@map("offer_comments")
+  @@map("offer_subitems")
 }
 
-model OfferServiceSubtasks {
-  id                 Int                @id @default(autoincrement())
-  createdAt          DateTime?          @default(now()) @map("created_at") @db.Timestamp(6)
-  offerServiceTaskId Int?               @map("offer_service_task_id")
-  name               String?            @db.VarChar
-  offerServiceTask   OfferServiceTasks? @relation(fields: [offerServiceTaskId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_subtasks_offer_service_task_if_fkey")
+model OfferItems {
+  id            Int             @id(map: "offer_service_tasks_pkey") @default(autoincrement())
+  createdAt     DateTime?       @default(now()) @map("created_at") @db.Timestamp(6)
+  offerId       Int?            @map("offer_id")
+  name          String?         @db.VarChar
+  description   String?
+  timeAmountSec Int?            @map("time_amount_sec")
+  priority      PriorityTypes?
+  price         Float?
+  offer         Offers?         @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_tasks_offer_id_fkey")
+  subItems      OfferSubitems[]
 
-  @@map("offer_service_subtasks")
-}
-
-model OfferServiceTasks {
-  id                   Int                    @id @default(autoincrement())
-  createdAt            DateTime?              @default(now()) @map("created_at") @db.Timestamp(6)
-  offerId              Int?                   @map("offer_id")
-  name                 String?                @db.VarChar
-  description          String?
-  timeAmountSec        Int?                   @map("time_amount_sec")
-  priority             PriorityTypes?
-  price                Float?
-  offerServiceSubtasks OfferServiceSubtasks[]
-  offer                Offers?                @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@map("offer_service_tasks")
+  @@map("offer_items")
 }
 
 model Offers {
-  id                 Int                 @id @default(autoincrement())
-  createdAt          DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
-  clientLastSeenTime DateTime?           @map("client_last_seen_time") @db.Timestamp(6)
-  viewsCount         Int?                @map("views_count")
-  specialExpiredAt   DateTime?           @map("special_expired_at") @db.Timestamp(6)
+  id                 Int               @id @default(autoincrement())
+  createdAt          DateTime?         @default(now()) @map("created_at") @db.Timestamp(6)
+  clientLastSeenTime DateTime?         @map("client_last_seen_time") @db.Timestamp(6)
+  viewsCount         Int?              @map("views_count")
+  specialExpiredAt   DateTime?         @map("special_expired_at") @db.Timestamp(6)
   clarification      String?
-  name               String?             @db.VarChar
-  totalPrice         Float?              @map("total_price")
-  isArchive          Boolean?            @default(false) @map("is_archive")
-  leadId             Int?                @map("lead_id")
-  clientId           Int?                @map("client_id")
+  name               String?           @db.VarChar
+  totalPrice         Float?            @map("total_price")
+  isArchive          Boolean?          @default(false) @map("is_archive")
+  leadId             Int?              @map("lead_id")
+  clientId           Int?              @map("client_id")
   leadActivity       LeadActivity[]
   media              MediaToOffer[]
   notes              Notes[]
-  offerComments      OfferComments[]
-  offerServiceTasks  OfferServiceTasks[]
+  offerActivity     OfferActivity[]
+  items              OfferItems[]
   offerToInvoices    OfferToInvoices[]
-  client             Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
-  lead               Leads?              @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_leads_id_fk")
+  client             Clients?          @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
+  lead               Leads?            @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_leads_id_fk")
   orders             Orders[]
-  tasks              Tasks[]             @relation("tasks_offer_idTooffers")
+  tasks              Tasks[]           @relation("tasks_offer_idTooffers")
 
   @@map("offers")
 }
@@ -460,6 +450,18 @@ model OfferToInvoices {
   @@map("offer_to_invoices")
 }
 
+model OfferActivity {
+  id          Int                 @id @default(autoincrement())
+  createdAt   DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  type        OfferActivityTypes?
+  offerId     Int?                @map("offer_id")
+  commentText String?             @map("comment_text")
+  upTaskId    Int?                @map("up_task_id")
+  offer      Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_activity_offers_id_fk")
+
+  @@map("offer_activity")
+}
+
 enum ClientTypes {
   INDIVIDUAL
   COMPANY
@@ -523,4 +525,13 @@ enum UnitTypes {
   SERVICE
 
   @@map("unit_types")
+}
+
+enum OfferActivityTypes {
+  COMMENT_CREATED
+  INVOICE_CREATED
+  TASK_CREATED
+  NEW_EMAIL
+
+  @@map("offer_activity_types")
 }

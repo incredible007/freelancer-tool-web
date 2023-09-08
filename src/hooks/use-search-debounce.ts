@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 
 export default function useSearchDebounce<T>(value: T, delay: number) {
+
     const [debouncedValue, setDebouncedValue] = useState(value)
 
     useEffect(

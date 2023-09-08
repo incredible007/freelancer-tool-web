@@ -6,40 +6,6 @@
     line-height: normal;
 }
 
-.secondTitle {
-    color: #141413;
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.previewButtonTitle {
-    color: #2F80ED;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-decoration-line: underline;
-    transition: opacity 0.3s;
-}
-
-.previewButtonTitle:hover {
-    cursor: pointer;
-    opacity: 0.5;
-    transition: opacity 0.3s;
-}
-
-.taskWrapper {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    padding: 20px;
-    border-radius: 5px;
-    border: 2px solid #E0E0E0;
-    background: #FFF;
-}
-
 .createTitle {
     color: #141413;
     font-size: 30px;

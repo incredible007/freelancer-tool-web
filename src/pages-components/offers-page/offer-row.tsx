@@ -1,7 +1,6 @@
 import React, {FC} from 'react';
 import {OfferModel} from "@/data/models/offer.model";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
-import classes from "./offers-page.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
@@ -25,7 +24,7 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
     } = useOfferPreviewStore(state => state, shallow)
 
     const calcHours = () => {
-        const seconds = offer.offerServiceTasks
+        const seconds = offer.items
             ?.map(i => i.timeAmountSec ?? 0)
             .reduce((sum, current) => sum + current, 0) ?? 0
         return seconds / 3600
@@ -66,7 +65,7 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
 
                 <td>
                     {
-                        `${offer.offerServiceTasks?.length ?? 0} задач`
+                        `${offer.items?.length ?? 0} задач`
                     }
                 </td>
 

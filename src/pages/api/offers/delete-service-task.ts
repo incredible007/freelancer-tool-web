@@ -1,6 +1,5 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
-import {CreateOfferServiceTaskDto} from "@/data/dto/offer/create-offer-service-task.dto";
 
 export default async function handler(
     req: NextApiRequest,
@@ -8,18 +7,15 @@ export default async function handler(
 ) {
 
     await prisma.$transaction([
-        prisma.offerServiceSubtasks.deleteMany({
+        prisma.offerSubitems.deleteMany({
             where: {
-                offerServiceTaskId: Number(req.query.serviceId)
+                itemId: Number(req.query.serviceId)
             }
         }),
-        prisma.offerServiceTasks.delete({
+        prisma.offerItems.delete({
             where: {
                 id: Number(req.query.serviceId)
             },
-            include: {
-
-            }
         }),
     ])
 

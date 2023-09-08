@@ -1,5 +1,4 @@
 import React from 'react';
-import classes from "./orders.module.css";
 
 const OrderPreview = () => {
     return (

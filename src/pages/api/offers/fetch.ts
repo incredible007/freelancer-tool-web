@@ -20,9 +20,9 @@ export default async function handler(
         },
         include: {
             client: true,
-            offerServiceTasks: {
+            items: {
                 include: {
-                    offerServiceSubtasks: true
+                    subItems: true
                 }
             },
             lead: true,

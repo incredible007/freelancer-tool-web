@@ -1,5 +1,4 @@
 import {UnitTypes} from "@/data/enums/unit-types";
-import {CreateInvoiceItemDto} from "@/data/dto/invoices/create-invoice-item.dto";
 
 export interface UpdateInvoiceItemDto {
     id: number

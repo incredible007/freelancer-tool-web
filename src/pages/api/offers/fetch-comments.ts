@@ -8,10 +8,10 @@ export default async function handler(
 ) {
     const fetch: FetchDto | undefined = req.body.fetch
 
-    const comments = await prisma.offerComments.findMany({
+    const comments = await prisma.offerActivity.findMany({
         ...fetch,
         where: {
-            offerId: Number(req.query.leadId)
+            offerId: Number(req.query.offerId)
         },
         orderBy: {
             createdAt: 'desc'

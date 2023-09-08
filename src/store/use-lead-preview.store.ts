@@ -4,7 +4,6 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {LeadModel} from "@/data/models/lead.model";
-import {LeadCommentModel} from "@/data/models/lead-comment.model";
 import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
@@ -233,15 +232,9 @@ export const useLeadPreviewStore = create(
             },
             updateSubtask: async (dto) => {
                 try {
-                    const res = await TasksRepository.updateSubtask(dto)
-                    // const tasks = get().leadTasks
-                    //     ?.map(t => t.id === res.taskId ? {
-                    //         ...t,
-                    //         subTasks: t.subTasks?.map(s => s.id === res.id ? res : s)
-                    //     } : t)
+                    await TasksRepository.updateSubtask(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
-                        // leadTasks: tasks,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {

@@ -1,6 +1,5 @@
 import React, {FC} from 'react';
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
-import classes from "./task-templates-page.module.css";
 import {useTaskTemplatesStore} from "@/store/use-tasks-templates.store";
 import {shallow} from "zustand/shallow";
 import {TaskTemplateModel} from "@/data/models/task-template.model";

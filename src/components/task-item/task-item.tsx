@@ -80,7 +80,7 @@ const TaskItem: FC<TaskItemProps> = ({
                                     <motion.label
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: 'auto', opacity: 1 }}
-                                        transition={{duration: 0.4, type: 'tween'}}
+                                        transition={{duration: 0.4, type: 'spring'}}
                                         exit={{ height: 0, opacity: 0 }}
                                         className={classes.caption}
                                     >
@@ -104,7 +104,7 @@ const TaskItem: FC<TaskItemProps> = ({
                             className={classes.expandWrapper}
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
-                            transition={{duration: 0.4, type: 'tween'}}
+                            transition={{duration: 0.4, type: 'spring'}}
                             exit={{ height: 0, opacity: 0  }}
                         >
                             <VStack

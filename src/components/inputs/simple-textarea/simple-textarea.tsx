@@ -1,4 +1,4 @@
-import React, {FC, HTMLInputTypeAttribute, useEffect, useRef, useState} from 'react';
+import React, {FC, useEffect, useRef, useState} from 'react';
 import classes from './simple-textarea.module.css'
 
 interface SimpleInputProps {

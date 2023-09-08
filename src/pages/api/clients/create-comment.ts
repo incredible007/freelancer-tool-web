@@ -1,5 +1,4 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {prisma} from "@/data/prisma";
 import {CreateClientCommentDto} from "@/data/dto/clients/create-client-comment.dto";
 

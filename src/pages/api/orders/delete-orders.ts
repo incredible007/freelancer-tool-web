@@ -1,6 +1,4 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {CreateOrderDto} from "@/data/dto/orders/create-order.dto";
-import {prisma} from "@/data/prisma";
 
 export default async function handler(
     req: NextApiRequest,

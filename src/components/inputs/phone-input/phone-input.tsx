@@ -1,4 +1,4 @@
-import React, {FC, HTMLInputTypeAttribute, useEffect, useRef, useState} from 'react';
+import React, {FC, useEffect, useRef, useState} from 'react';
 import classes from './phone-input.module.css'
 import VStack from "@/components/layouts/vstack/v-stack";
 import {PatternFormat} from "react-number-format";

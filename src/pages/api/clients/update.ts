@@ -1,5 +1,4 @@
 import {NextApiRequest, NextApiResponse} from "next";
-import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {prisma} from "@/data/prisma";
 import {ContactTypes} from "@/data/enums/contact-types";
 import {UpdateClientDto} from "@/data/dto/clients/update-client.dto";

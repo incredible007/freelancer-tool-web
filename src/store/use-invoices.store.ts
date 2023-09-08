@@ -1,16 +1,11 @@
 import {BaseInterface} from "@/store/index";
 import {ClientModel} from "@/data/models/client.model";
-import {ClientCommentModel} from "@/data/models/client-comment.model";
-import {CreateClientDto} from "@/data/dto/clients/create-client.dto";
-import {CreateClientCommentDto} from "@/data/dto/clients/create-client-comment.dto";
-import {UpdateClientDto} from "@/data/dto/clients/update-client.dto";
 import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {ClientsRepository} from "@/data/repositories/clients.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
-import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
 import {UpdateInvoiceDto} from "@/data/dto/invoices/update-invoice.dto";

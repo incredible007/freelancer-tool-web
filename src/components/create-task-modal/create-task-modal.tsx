@@ -1,28 +1,30 @@
-import React, {useState} from 'react';
+import React, {FC, useState} from 'react';
+import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
+import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
-import {shallow} from "zustand/shallow";
+import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
 import TextInput from "@/components/inputs/text-input/text-input";
-import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
-import DateInput from "@/components/inputs/date-input/date-input";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
-import classes from "./lead-preview.module.css";
+import DateInput from "@/components/inputs/date-input/date-input";
+import classes from "./create-task-modal.module.css";
 import HStack from "@/components/layouts/hstack/h-stack";
+import {makeId} from "@/utils/make-id";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import AppendInput from "@/components/inputs/append-input/append-input";
-import {makeId} from "@/utils/make-id";
-import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import MainButton from "@/components/buttons/main-button/main-button";
-import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 
-const CreateTaskModal = () => {
+interface CreateTaskModalProps {
+    isModalActive?: boolean
+    onDismiss?: () => void
+    onCreateTask?: (dto: CreateTaskDto) => void
+}
 
-    const {
-        isCreateTaskActive,
-        dismissCreateTask,
-        createTask
-    } = useLeadPreviewStore(state => state, shallow)
+const CreateTaskModal: FC<CreateTaskModalProps> = ({
+                                                       isModalActive = false,
+                                                       onCreateTask = () => {},
+                                                       onDismiss = () => {}
+}) => {
 
     const [name, setName] = useState<string>()
     const [description, setDescription] = useState<string>()
@@ -39,20 +41,20 @@ const CreateTaskModal = () => {
         ])
     }
 
-    const onCreateTask = () => {
+    const onCreateTaskFunc = () => {
         const dto: CreateTaskDto = {
             name: name,
             description: description,
             deadline: deadline,
             subTasks: subtasks
         }
-        createTask(dto)
+        onCreateTask(dto)
     }
 
     return (
         <FullscreenModal
-            isActive={isCreateTaskActive}
-            onDismiss={dismissCreateTask}
+            isActive={isModalActive}
+            onDismiss={onDismiss}
         >
             <OverlayScrollbarsComponent
                 options={ { scrollbars: { autoHide: 'scroll' } } }
@@ -64,7 +66,9 @@ const CreateTaskModal = () => {
                     maxHeight={'85vh'}
                     gap={20}
                 >
-                    <label>
+                    <label
+                        className={classes.title}
+                    >
                         Создание задачи
                     </label>
 
@@ -136,7 +140,7 @@ const CreateTaskModal = () => {
 
                     <MainButton
                         title={'Добавить задачу'}
-                        onClick={onCreateTask}
+                        onClick={onCreateTaskFunc}
                     />
                 </VStack>
             </OverlayScrollbarsComponent>

@@ -1,6 +1,5 @@
-import React, {EventHandler, FC, HTMLInputTypeAttribute, KeyboardEventHandler, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import classes from './append-input.module.css'
-import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 
 interface AppendInputProps {

@@ -123,7 +123,3 @@ select, option {
     border-radius: 5px;
 }
 
-.react-calendar__tile:enabled:hover,
-.react-calendar__tile:enabled:focus {
-    border-radius: 5px;
-}
