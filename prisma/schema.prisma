@@ -247,6 +247,7 @@ model OfferItems {
   timeAmountSec Int?            @map("time_amount_sec")
   priority      PriorityTypes?
   price         Float?
+  isRequired   Boolean? @map("is_required")
   offer         Offers?         @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_tasks_offer_id_fkey")
   subItems      OfferSubitems[]
 
@@ -265,10 +266,13 @@ model Offers {
   isArchive          Boolean?          @default(false) @map("is_archive")
   leadId             Int?              @map("lead_id")
   clientId           Int?              @map("client_id")
+  uuid               String?           @unique(map: "offers_uuid_unique") @db.Uuid
+  description        String?
+  offerNumber       String?           @db.VarChar @map("offer_number")
   leadActivity       LeadActivity[]
   media              MediaToOffer[]
   notes              Notes[]
-  offerActivity     OfferActivity[]
+  offerActivity      OfferActivity[]
   items              OfferItems[]
   offerToInvoices    OfferToInvoices[]
   client             Clients?          @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
@@ -457,7 +461,7 @@ model OfferActivity {
   offerId     Int?                @map("offer_id")
   commentText String?             @map("comment_text")
   upTaskId    Int?                @map("up_task_id")
-  offer      Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_activity_offers_id_fk")
+  offer       Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_activity_offers_id_fk")
 
   @@map("offer_activity")
 }

@@ -15,6 +15,9 @@ export interface OfferModel {
     clarification?: string
     name?: string
     totalPrice?: number
+    uuid?: string
+    description?: string
+    offerNumber?: string
 
     _count?: {
         invoices?: number,

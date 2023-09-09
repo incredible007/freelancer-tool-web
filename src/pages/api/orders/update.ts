@@ -23,7 +23,7 @@ export default async function handler(
             client: true,
             offer: {
                 include: {
-                    offerServiceTasks: true
+                    items: true
                 }
             }
         }

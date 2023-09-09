@@ -10,6 +10,7 @@ import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {OfferModel} from "@/data/models/offer.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
+import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 
 interface OffersStoreState extends BaseInterface {
     offers: OfferModel[]
@@ -35,7 +36,7 @@ interface OffersStoreState extends BaseInterface {
     fetchOfferComments: () => void
     destroyOffers: () => void
     createOffer: (dto: CreateLeadDto) => void
-    createComment: (dto: CreateLeadCommentDto) => void
+    createComment: (dto: CreateOfferCommentDto) => void
     updateOffer: (dto: UpdateLeadDto) => void
     searchOffers: (value: string) => void
 }

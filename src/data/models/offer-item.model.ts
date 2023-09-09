@@ -6,6 +6,7 @@ export interface OfferItemModel {
     description?: string
     timeAmountSec?: number
     price?: number
+    isRequired?: boolean
 
     subItems?: OfferSubItemModel[]
 }

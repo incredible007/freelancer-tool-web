@@ -4,6 +4,8 @@ import {LoginDto} from "@/data/dto/login.dto";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {create} from "zustand";
+import { createWithEqualityFn } from 'zustand/traditional'
+import {shallow} from "zustand/shallow";
 
 interface BaseStoreState {
     isAuthorized: boolean
@@ -22,7 +24,7 @@ interface BaseStoreState {
     login: (dto: LoginDto) => void
 }
 
-export const useBaseStore = create(
+export const useBaseStore = createWithEqualityFn(
     persist<BaseStoreState>(
         (set, get, store) => ({
             isAuthorized: false,
@@ -68,5 +70,6 @@ export const useBaseStore = create(
             storage: createJSONStorage(() => localStorage), // (optional) by default, 'localStorage' is used
             skipHydration: true
         }
-    )
+    ),
+    shallow
 )

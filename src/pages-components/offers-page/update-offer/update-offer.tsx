@@ -51,7 +51,7 @@ const UpdateOffer = () => {
         setClient(previewOfferModel?.client)
         setLead(previewOfferModel?.lead)
         setClarification(previewOfferModel?.clarification)
-        setTasks(previewOfferModel?.offerServiceTasks ?? [])
+        setTasks(previewOfferModel?.items ?? [])
     }, [previewOfferModel])
 
     useEffect(() => {
