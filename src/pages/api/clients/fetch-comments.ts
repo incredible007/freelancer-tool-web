@@ -8,7 +8,7 @@ export default async function handler(
 ) {
     const fetch: FetchDto | undefined = req.body.fetch
 
-    const comments = await prisma.clientComments.findMany({
+    const comments = await prisma.clientActivity.findMany({
         ...fetch,
         where: {
             clientId: Number(req.query.clientId)

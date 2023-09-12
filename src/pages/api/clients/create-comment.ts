@@ -12,7 +12,7 @@ export default async function handler(
     console.log(dto)
     console.log('=====================')
 
-    const comment = await prisma.clientComments.create({
+    const comment = await prisma.clientActivity.create({
         data: {
             ...dto
         },

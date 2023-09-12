@@ -47,7 +47,7 @@ const ClientPreview = () => {
     const createCommentFunc = () => {
         const dto: CreateClientCommentDto = {
             clientId: previewClientModel?.id,
-            text: comment
+            commentText: comment
         }
         createComment(dto)
     }

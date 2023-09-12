@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import classes from './task-item.module.css'
 import {TaskModel} from "@/data/models/task.model";
-import { motion, AnimatePresence } from 'framer-motion'
+import {motion, AnimatePresence, useDragControls} from 'framer-motion'
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {SubtaskModel} from "@/data/models/subtask.model";
@@ -10,6 +10,7 @@ import AppendInput from "@/components/inputs/append-input/append-input";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
+import { Reorder } from 'framer-motion'
 
 interface TaskItemProps {
     task: TaskModel
@@ -30,16 +31,18 @@ const TaskItem: FC<TaskItemProps> = ({
     const [expanded, setExpanded] = useState(false)
     const [subtasks, setSubtask] = useState<SubtaskModel[]>([])
 
+    const controls = useDragControls()
+
     useEffect(() => {
         setExpanded(initExpanded ?? false)
         setSubtask(task.subTasks ?? [])
-    }, [])
+    }, [task])
 
     const onAppendSubTask = (name: string) => {
         setSubtask([
             ...subtasks,
             {
-                id: (subtasks.at(subtasks.length - 1)?.id ?? 0) + 1,
+                id: (subtasks.at(subtasks.length - 1)?.id ?? 0) + 10,
                 name: name,
                 isDone: false
             }
@@ -107,37 +110,49 @@ const TaskItem: FC<TaskItemProps> = ({
                             transition={{duration: 0.4, type: 'spring'}}
                             exit={{ height: 0, opacity: 0  }}
                         >
-                            <VStack
-                                gap={5}
+                            <Reorder.Group
+                                onReorder={setSubtask}
+                                values={subtasks}
+                                axis="y"
                             >
-                                {
-                                    subtasks.map(i => (
-                                        <motion.div
-                                            className={classes.expandWrapper}
-                                            initial={{ y: '100%' }}
-                                            animate={{ y: '0%' }}
-                                            transition={{duration: 0.4, type: 'spring'}}
-                                            // exit={{ y: '100%'  }}
-                                        >
-                                            <HStack
-                                                verticalAlign={'center'}
-                                                gap={5}
+                                <VStack
+                                    gap={5}
+                                >
+                                    {
+                                        subtasks.map(i => (
+                                            <Reorder.Item
+                                                value={i}
+                                                as={'div'}
                                                 key={i.id}
+                                                initial={{ y: '100%' }}
+                                                animate={{ y: '0%' }}
+                                                transition={{duration: 0.4, type: 'spring'}}
                                             >
-                                                <MainCheckbox
-                                                    selected={i.isDone ?? false}
-                                                    onUpdate={val => onDoneUpdateSubtask(val, i)}
-                                                />
-                                                <label
-                                                    className={classes.subtaskName}
+                                                <div
+                                                    className={classes.expandWrapper}
+                                                    // exit={{ y: '100%'  }}
+                                                    // key={i.id}
                                                 >
-                                                    { i.name }
-                                                </label>
-                                            </HStack>
-                                        </motion.div>
-                                    ))
-                                }
-                            </VStack>
+                                                    <HStack
+                                                        verticalAlign={'center'}
+                                                        gap={5}
+                                                    >
+                                                        <MainCheckbox
+                                                            selected={i.isDone ?? false}
+                                                            onUpdate={val => onDoneUpdateSubtask(val, i)}
+                                                        />
+                                                        <label
+                                                            className={classes.subtaskName}
+                                                        >
+                                                            { i.name }
+                                                        </label>
+                                                    </HStack>
+                                                </div>
+                                            </Reorder.Item>
+                                        ))
+                                    }
+                                </VStack>
+                            </Reorder.Group>
 
                             <AppendInput
                                 onAppend={onAppendSubTask}
