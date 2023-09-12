@@ -25,7 +25,7 @@ const TextInput: FC<TextInputProps> = ({
     const [focused, setFocus] = useState(false)
     const inputRef = useRef<HTMLInputElement>(null)
 
-    const isUnsaved = value !== innerValue
+    const isUnsavedEditable = value !== innerValue && isEditable
 
     useEffect(() => {
         setInnerValue(value)
@@ -59,7 +59,7 @@ const TextInput: FC<TextInputProps> = ({
     return (
         <div
             className={classes.wrapper}
-            style={{ borderColor: focused ? '#4F3FDE' : isUnsaved ? '#F2C94C' : '#E9E9EA'}}
+            style={{ borderColor: focused ? '#4F3FDE' : isUnsavedEditable ? '#F2C94C' : '#E9E9EA'}}
         >
             <HStack
                 width={'100%'}
@@ -92,7 +92,7 @@ const TextInput: FC<TextInputProps> = ({
                 </VStack>
 
                 {
-                    (isEditable && isUnsaved) &&
+                    isUnsavedEditable &&
                     <HStack
                         gap={5}
                         flexWrap={'nowrap'}

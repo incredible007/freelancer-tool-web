@@ -4,11 +4,11 @@ import {motion, AnimatePresence} from "framer-motion";
 
 interface FullscreenModalProps {
     isActive: boolean
-    onDismiss: () => void
+    onDismiss?: () => void
     children: React.ReactNode
 }
 
-const FullscreenModal: FC<FullscreenModalProps> = ({ isActive, onDismiss, children }) => {
+const FullscreenModal: FC<FullscreenModalProps> = ({ isActive, onDismiss = () => {}, children }) => {
     return (
         <AnimatePresence>
             {

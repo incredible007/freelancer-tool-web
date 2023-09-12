@@ -12,7 +12,7 @@ import Comment from "@/components/comment/comment";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {AnimatePresence} from "framer-motion";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import OfferItem from "@/components/offer-item/offer-item";
+import OfferComponent from "@/components/offer-component/offer-component";
 import InvoiceItem from "@/components/invoice-item/invoice-item";
 import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
@@ -30,7 +30,9 @@ const Info = () => {
         createSubtask,
         updateSubtask,
         leadTasks,
-        updateLead
+        updateLead,
+        onCreateOffer,
+        onCreateInvoice
     } = useLeadPreviewStore(state => state, shallow)
     const {
         showOfferPreview
@@ -147,19 +149,22 @@ const Info = () => {
                             </label>
                             <IconButton
                                 type={IconButtonType.CREATE}
+                                onClick={onCreateOffer}
                             />
                         </HStack>
 
                         {
                             (lead?.offers && lead?.offers?.length !== 0) ?
                                 lead?.offers?.map(i => (
-                                    <OfferItem
+                                    <OfferComponent
                                         offer={i}
                                         onClick={() => showOfferPreview(i)}
                                     />
                                 ))
                                 :
-                                <EmptyOffer/>
+                                <EmptyOffer
+                                    onClick={onCreateOffer}
+                                />
                         }
                     </VStack>
 
@@ -173,6 +178,7 @@ const Info = () => {
                             </label>
                             <IconButton
                                 type={IconButtonType.CREATE}
+                                onClick={onCreateInvoice}
                             />
                         </HStack>
 
@@ -185,7 +191,9 @@ const Info = () => {
                                     />
                                 ))
                                 :
-                                <EmptyInvoices/>
+                                <EmptyInvoices
+                                    onClick={onCreateInvoice}
+                                />
                         }
                     </VStack>
 

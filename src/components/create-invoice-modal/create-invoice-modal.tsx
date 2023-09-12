@@ -1,36 +1,42 @@
-import React, {useState} from 'react';
-import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
-import {useInvoicesStore} from "@/store/use-invoices.store";
-import {shallow} from "zustand/shallow";
+import React, {FC, useEffect, useState} from 'react';
+import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
+import classes from './create-invoice-modal.module.css'
 import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead.model";
+import {OfferModel} from "@/data/models/offer.model";
 import {BankDetailModel} from "@/data/models/bank-detail.model";
 import {CreateInvoiceItemDto} from "@/data/dto/invoices/create-invoice-item.dto";
+import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
+import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
+import VStack from "@/components/layouts/vstack/v-stack";
+import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
+import BankDetailsSelect from "@/common/bank-details-select/bank-details-select";
+import ClientSelect from "@/common/client-select/client-select";
+import LeadSelect from "@/common/lead-select/lead-select";
+import OfferSelect from "@/common/offer-select/offer-select";
 import StickyHeader from "@/components/sticky-header/sticky-header";
 import MainTh from "@/components/main-th/main-th";
-import VStack from "@/components/layouts/vstack/v-stack";
-import SmallButton from "@/components/buttons/small-button/small-button";
-import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
-import classes from './invoice-page.module.css'
 import SimpleInput from "@/components/inputs/simple-input/simple-input";
 import SimpleTextarea from "@/components/inputs/simple-textarea/simple-textarea";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
-import ClientSelect from "@/common/client-select/client-select";
-import LeadSelect from "@/common/lead-select/lead-select";
+import SmallButton from "@/components/buttons/small-button/small-button";
 import MainButton from "@/components/buttons/main-button/main-button";
-import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
-import {OfferModel} from "@/data/models/offer.model";
-import OfferSelect from "@/common/offer-select/offer-select";
-import BankDetailsSelect from "@/common/bank-details-select/bank-details-select";
 
-const CreateInvoice = () => {
+interface CreateInvoiceModalProps {
+    initialClient?: ClientModel
+    initialLead?: LeadModel
+    isActive?: boolean
+    onDismiss?: () => void
+    onCreate?: (dto: CreateInvoiceDto) => void
+}
 
-    const {
-        isCreateModelActive,
-        dismissCreate,
-        createInvoice
-    } = useInvoicesStore(state => state, shallow)
+const CreateInvoiceModal: FC<CreateInvoiceModalProps> = ({
+                                                             initialClient,
+                                                             initialLead,
+                                                             isActive = false,
+                                                             onCreate = () => {},
+                                                             onDismiss = () => {}
+                                                         }) => {
 
     const [description, setDescription] = useState<string>()
     const [client, setClient] = useState<ClientModel>()
@@ -38,6 +44,11 @@ const CreateInvoice = () => {
     const [offer, setOffer] = useState<OfferModel>()
     const [bankDetail, setBankDetail] = useState<BankDetailModel>()
     const [invoicesItems, setInvoicesItems] = useState<CreateInvoiceItemDto[]>([])
+
+    useEffect(() => {
+        setClient(initialClient)
+        setLead(initialLead)
+    }, [initialClient, initialLead])
 
     const createInvoiceFunc = () => {
         const totalAmount = invoicesItems
@@ -52,10 +63,12 @@ const CreateInvoice = () => {
             amount: totalAmount,
             invoiceItems: invoicesItems,
             offerToInvoices: [
-                { offerId: offer?.id }
+                {
+                    offerId: offer?.id
+                }
             ],
         }
-        createInvoice(dto)
+        onCreate(dto)
     }
 
     const updateInvoiceItem = (dto: CreateInvoiceItemDto, indexDto: number) => {
@@ -78,8 +91,8 @@ const CreateInvoice = () => {
 
     return (
         <FullscreenModal
-            onDismiss={dismissCreate}
-            isActive={isCreateModelActive}
+            onDismiss={onDismiss}
+            isActive={isActive}
         >
             <OverlayScrollbarsComponent
                 options={ { scrollbars: { autoHide: 'scroll' } } }
@@ -223,4 +236,4 @@ const CreateInvoice = () => {
     );
 };
 
-export default CreateInvoice;
+export default CreateInvoiceModal;

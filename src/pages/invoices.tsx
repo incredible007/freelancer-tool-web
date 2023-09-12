@@ -11,7 +11,7 @@ import IconInput from "@/components/inputs/icon-input/icon-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import MainLoader from "@/components/main-loader/main-loader";
 import InvoicesTable from "@/pages-components/invoices-page/invoices-table";
-import CreateInvoice from "@/pages-components/invoices-page/create-invoice";
+import CreateInvoiceModal from "@/components/create-invoice-modal/create-invoice-modal";
 
 const Invoices = () => {
 
@@ -24,7 +24,10 @@ const Invoices = () => {
         detachMessage,
         onCreate,
         onDelete,
-        selectedInvoices
+        selectedInvoices,
+        isCreateModelActive,
+        dismissCreate,
+        createInvoice
     } = useInvoicesStore(state => state, shallow)
 
     const [searchSearchValue, setSearchValue] = useState('')
@@ -51,7 +54,11 @@ const Invoices = () => {
                 }
             </AnimatePresence>
 
-            <CreateInvoice/>
+            <CreateInvoiceModal
+                isActive={isCreateModelActive}
+                onCreate={createInvoice}
+                onDismiss={dismissCreate}
+            />
 
             <OverlayScrollbarsComponent
                 options={ { scrollbars: { autoHide: 'scroll' } } }

@@ -1,46 +1,44 @@
 import React, {FC, useEffect, useState} from 'react';
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
-import classes from '../offers-page.module.css'
+import {CreateOfferSubItemDto} from "@/data/dto/offer/create-offer-sub-item.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
-import TextInput from "@/components/inputs/text-input/text-input";
-import NumberInput from "@/components/inputs/number-input/number-input";
-import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
-import MoneyInput from "@/components/inputs/money-input/money-input";
-import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
+import VStack from "@/components/layouts/vstack/v-stack";
+import classes from "./create-offer-item-modal.module.css";
+import TextInput from "@/components/inputs/text-input/text-input";
+import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
+import NumberInput from "@/components/inputs/number-input/number-input";
+import MoneyInput from "@/components/inputs/money-input/money-input";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import AppendInput from "@/components/inputs/append-input/append-input";
 import MainButton from "@/components/buttons/main-button/main-button";
-import {CreateOfferSubItemDto} from "@/data/dto/offer/create-offer-sub-item.dto";
+import {TaskTemplateModel} from "@/data/models/task-template.model";
+import TaskTemplateAppendSelect from "@/common/task-template-append-select/task-template-append-select";
 
-interface UpdateOfferServiceTaskProps {
+interface CreateOfferItemModalProps {
     isActive: boolean
-    task?: CreateOfferItemDto
-    onUpdate: (task: CreateOfferItemDto) => void
+    initialDto?: CreateOfferItemDto
+    onCreate: (task: CreateOfferItemDto) => void
     onDismiss: () => void
 }
 
-const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdate, onDismiss, isActive }) => {
+const CreateOfferItemModal: FC<CreateOfferItemModalProps> = ({
+                                                                 isActive,
+                                                                 onCreate,
+                                                                 onDismiss,
+                                                                 initialDto
+                                                             }) => {
 
     const [taskName, setTaskName] = useState<string>()
     const [taskDescription, setTaskDescription] = useState<string>()
     const [taskTime, setTaskTime] = useState<number>(1)
     const [taskAmount, setTaskAmount] = useState<number>(2100)
+    const [subTasks, setSubtasks] = useState<CreateOfferSubItemDto[]>([])
 
     const [subTaskName, setSubTaskName] = useState('')
 
-    const [subTasks, setSubtasks] = useState<CreateOfferSubItemDto[]>([])
-
-    useEffect(() => {
-        setTaskName(task?.name ?? '')
-        setTaskDescription(task?.description ?? '')
-        setTaskTime((task?.timeAmountSec ?? 1) / 3600)
-        setTaskAmount(task?.price ?? 2100)
-        setSubtasks(task?.subItems ?? [])
-    }, [task])
-
-    const onUpdateTask = () => {
+    const onCreateTask = () => {
         const dto: CreateOfferItemDto = {
             name: taskName,
             description: taskDescription,
@@ -48,7 +46,8 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
             price: taskAmount,
             subItems: subTasks
         }
-        onUpdate(dto)
+        onCreate(dto)
+        onDismiss()
     }
 
     const onUpdateTimeAmount = (val?: number) => {
@@ -61,7 +60,9 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
     }
 
     const appendSubtask = (val: string) => {
-        setSubtasks([...subTasks, { name: val }])
+        setSubtasks([
+            ...subTasks, { name: val }
+        ])
     }
 
     const destroySubtask = (taskIndex: number) => {
@@ -69,6 +70,33 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
             ...subTasks.filter((i, index) => index !== taskIndex)
         ])
     }
+
+    const setTemplateTask = (template: TaskTemplateModel) => {
+        const sec = template.timePlanSec ?? 0
+        const rate = 2100 / 3600
+        const taskAmount = Math.round(sec * rate * 100) / 100
+        const tasks = template.subtaskTemplates?.map(i => ({
+            name: i.name
+        }))
+
+        setTaskName(template.name)
+        setTaskDescription(template.description)
+        setTaskTime(sec / 3600)
+        setTaskAmount(taskAmount)
+        setSubtasks(tasks)
+    }
+
+    useEffect(() => {
+        const sec = initialDto?.timeAmountSec ?? 0
+        const rate = 2100 / 3600
+        const taskAmount = Math.round(sec * rate * 100) / 100
+
+        setTaskName(initialDto?.name)
+        setTaskDescription(initialDto?.description)
+        setTaskTime(sec / 3600)
+        setTaskAmount(taskAmount)
+        setSubtasks(initialDto?.subItems ?? [])
+    }, [initialDto])
 
     return (
         <>
@@ -91,10 +119,15 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
                         <label
                             className={classes.createTitle}
                         >
-                            Изменение задачи
+                            Добавление позиции для предложения
                         </label>
 
                         <VStack gap={20}>
+
+                            <TaskTemplateAppendSelect
+                                onAppend={setTemplateTask}
+                            />
+
                             <TextInput
                                 hint={'Название задачи'}
                                 value={taskName}
@@ -169,9 +202,10 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
                         </VStack>
 
                         <MainButton
-                            onClick={onUpdateTask}
-                            title={'Сохранить'}
+                            onClick={onCreateTask}
+                            title={'Добавить задачу'}
                         />
+
                     </VStack>
                 </OverlayScrollbarsComponent>
 
@@ -180,4 +214,4 @@ const UpdateOfferServiceTask: FC<UpdateOfferServiceTaskProps> = ({ task, onUpdat
     );
 };
 
-export default UpdateOfferServiceTask;
+export default CreateOfferItemModal;

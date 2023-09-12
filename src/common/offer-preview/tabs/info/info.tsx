@@ -19,7 +19,7 @@ import LeadSelect from "@/common/lead-select/lead-select";
 import DateInput from "@/components/inputs/date-input/date-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
-import ServiceItem from "@/components/service-item/service-item";
+import OfferItem from "@/components/offer-item/offer-item";
 
 const Info = () => {
 
@@ -202,7 +202,7 @@ const Info = () => {
                         {
                             (offer?.items && offer?.items?.length !== 0) ?
                                 offer?.items?.map(i => (
-                                    <ServiceItem
+                                    <OfferItem
                                         title={i.name}
                                         description={i.description}
                                         amount={i.price}

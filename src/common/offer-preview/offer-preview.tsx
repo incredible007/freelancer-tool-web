@@ -9,10 +9,11 @@ import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import MainLoader from "@/components/main-loader/main-loader";
 import Info from "@/common/offer-preview/tabs/info/info";
-import CreateOfferServiceTaskModal from "@/components/create-offer-service-task-modal/create-offer-service-task-modal";
+import CreateOfferItemModal from "@/components/create-offer-item-modal/create-offer-item-modal";
 import Header from "@/common/offer-preview/header/header";
 import ConfirmModal from "@/components/confirm-modal/confirm-modal";
 import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
+import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
 
 const OfferPreview = () => {
 
@@ -98,7 +99,7 @@ const OfferPreview = () => {
                 onCreateTask={createTask}
             />
 
-            <CreateOfferServiceTaskModal
+            <CreateOfferItemModal
                 isActive={isCreateServiceTaskActive}
                 onCreate={createServiceTask}
                 onDismiss={dismissCreateServiceTask}

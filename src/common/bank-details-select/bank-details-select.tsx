@@ -49,7 +49,10 @@ const BankDetailsSelect: FC<BankDetailsSelectProps> = ({
 
     return (
         <>
-            <VStack>
+            <VStack
+                gap={0}
+                width={'100%'}
+            >
                 <div
                     className={classes.wrapper}
                     style={{ borderColor: focused ? '#4F3FDE' : '#E9E9EA'}}
@@ -58,6 +61,7 @@ const BankDetailsSelect: FC<BankDetailsSelectProps> = ({
                         horizontalAlign={'space-between'}
                         flexWrap={'nowrap'}
                         verticalAlign={'center'}
+                        width={'100%'}
                     >
                         <VStack
                             gap={4}
@@ -152,6 +156,7 @@ const BankDetailsSelect: FC<BankDetailsSelectProps> = ({
                         </VStack>
                     }
                 </AnimatePresence>
+
             </VStack>
         </>
     );

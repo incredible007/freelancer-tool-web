@@ -10,9 +10,8 @@ import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import OffersTable from "@/pages-components/offers-page/offers-table";
-import CreateOffer from "@/pages-components/offers-page/create-offer/create-offer";
-import UpdateOffer from "@/pages-components/offers-page/update-offer/update-offer";
 import MainLoader from "@/components/main-loader/main-loader";
+import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
 
 const Offers = () => {
 
@@ -25,7 +24,10 @@ const Offers = () => {
         detachMessage,
         onCreate,
         onDelete,
-        selectedOffers
+        selectedOffers,
+        isCreateModelActive,
+        dismissCreate,
+        createOffer
     } = useOffersStore(state => state, shallow)
 
     const [searchSearchValue, setSearchValue] = useState('')
@@ -41,9 +43,11 @@ const Offers = () => {
     return (
         <>
 
-            <CreateOffer/>
-
-            <UpdateOffer/>
+            <CreateOfferModal
+                isActive={isCreateModelActive}
+                onDismiss={dismissCreate}
+                onCreate={createOffer}
+            />
 
             <AnimatePresence>
                 {

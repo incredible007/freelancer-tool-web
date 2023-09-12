@@ -24,7 +24,9 @@ const MoneyInput: FC<MoneyInputProps> = ({
     const [focused, setFocus] = useState(false)
     const inputRef = useRef<HTMLInputElement>(null)
 
-    const isUnsaved = value !== innerValue
+    const isUnsavedEditable = value !== innerValue && isEditable
+
+    // console.log('MoneyInput rerender')
 
     useEffect(() => {
         setInnerValue(value)
@@ -58,7 +60,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
     return (
         <div
             className={classes.wrapper}
-            style={{ borderColor: focused ? '#4F3FDE' : isUnsaved ? '#F2C94C' : '#E9E9EA'}}
+            style={{ borderColor: focused ? '#4F3FDE' : isUnsavedEditable ? '#F2C94C' : '#E9E9EA'}}
         >
             <HStack
                 width={'100%'}
@@ -82,7 +84,8 @@ const MoneyInput: FC<MoneyInputProps> = ({
                         onFocus={() => setFocus(true)}
                         onBlur={handleBlur}
                         onKeyDown={handleKeyDown}
-                        onValueChange={(values, sourceInfo) => setInnerValue(Number(values.formattedValue ?? 0))}
+                        onValueChange={(values, sourceInfo) => setInnerValue(values.floatValue)}
+                        // onValueChange={(values, sourceInfo) => console.log(values.floatValue)}
                         value={innerValue}
                         className={classes.input}
                         allowLeadingZeros
@@ -96,7 +99,7 @@ const MoneyInput: FC<MoneyInputProps> = ({
                 </VStack>
 
                 {
-                    (isEditable && isUnsaved) &&
+                    isUnsavedEditable &&
                     <HStack
                         gap={5}
                         flexWrap={'nowrap'}

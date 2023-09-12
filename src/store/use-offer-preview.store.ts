@@ -88,6 +88,7 @@ export const useOfferPreviewStore = create(
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
 
+            // service tasks
             isCreateServiceTaskActive: false,
             onShowCreateServiceTask: () => set({
                 isCreateServiceTaskActive: true

@@ -1,23 +1,39 @@
-import React, {FC} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import classes from './offer-item.module.css'
+import HStack from "@/components/layouts/hstack/h-stack";
+import VStack from "@/components/layouts/vstack/v-stack";
+import {AnimatePresence, motion} from "framer-motion";
+import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import {FormatMoney} from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
-import VStack from "@/components/layouts/vstack/v-stack";
-import {prettyDateTime} from "@/utils/date-formatter";
-import {OfferModel} from "@/data/models/offer.model";
 
-interface OfferItemProps {
-    offer: OfferModel
-    onClick?: () => void
+interface ServiceItemProps {
+    title?: string
+    description?: string
+    amount?: number
+    timeEstimationSec?: number
+    subtasks?: string[]
+    initExpanded?: boolean
+    onPreviewClicked?: () => void
+    onDestroy?: () => void
 }
 
-const OfferItem: FC<OfferItemProps> = ({ offer, onClick }) => {
+const OfferItem: FC<ServiceItemProps> = ({
+                                               title,
+                                               description,
+                                               amount,
+                                               timeEstimationSec = 0,
+                                               subtasks = [],
+                                               initExpanded,
+                                               onDestroy,
+                                               onPreviewClicked = () => {}
+                                           }) => {
 
-    const amount = offer.items
-        ?.map(i => i.price ?? 0)
-        .reduce((sum, current) => sum + current, 0)
+    const [expanded, setExpanded] = useState(false)
 
-    console.log(offer)
+    useEffect(() => {
+        setExpanded(initExpanded ?? false)
+    }, [])
 
     const fm = new FormatMoney({
         decimals: 2
@@ -32,53 +48,102 @@ const OfferItem: FC<OfferItemProps> = ({ offer, onClick }) => {
     )
     const parse: FormatMoneyParse | undefined = moneyAmount as FormatMoneyParse
 
-    const timeAmount = offer.items
-        ?.map(i => i.timeAmountSec ?? 0)
-        .reduce((sum, current) => sum + current, 0) ?? 0
+    const onPreviewClickedInn = (e: React.MouseEvent<HTMLLabelElement>) => {
+        e.stopPropagation()
+        onPreviewClicked()
+    }
 
     return (
-        <div
-            className={classes.wrapper}
-            onClick={onClick}
-        >
-            <VStack
-                gap={8}
-                horizontalAlign={'flex-start'}
+        <>
+            <div
+                className={classes.wrapper}
+                onClick={() => setExpanded(!expanded)}
             >
-                <label
-                    className={classes.title}
+                <HStack
+                    width={'100%'}
+                    horizontalAlign={'space-between'}
+                    verticalAlign={'center'}
                 >
-                    { offer.name }
-                </label>
-                <label
-                    className={classes.caption}
-                >
-                    { `Создано ${ prettyDateTime(offer.createdAt) }` }
-                </label>
-                <label
-                    className={classes.caption}
-                >
-                    { `Просмотрено 2 раза (последний ${ prettyDateTime(offer.createdAt) })` }
-                </label>
+                    <VStack gap={8}>
+                        <label
+                            className={classes.name}
+                            onClick={onPreviewClickedInn}
+                        >
+                            { title }
+                        </label>
+                        <HStack
+                            gap={5}
+                            verticalAlign={'center'}
+                        >
+                            <label
+                                className={classes.priceAmount}
+                            >
+                                {parse.fullAmount} {parse.symbol}
+                            </label>
+                            <label
+                                className={classes.timeEstimationLabel}
+                            >
+                                { `${ timeEstimationSec / 3600 } трудочасов` }
+                            </label>
+                        </HStack>
+                    </VStack>
 
-            </VStack>
+                    <img
+                        src={expanded ? '/icons/arrow_up_icon.svg' : '/icons/arrow_down_icon.svg'}
+                        onClick={() => setExpanded(!expanded)}
+                        className={classes.expandButton}
+                    />
+                </HStack>
 
-            <VStack
-                gap={8}
-                horizontalAlign={'flex-end'}
-            >
-                <label
-                    className={classes.priceLabel}
-                >
-                    { `${parse.fullAmount} ${parse.symbol}` }
-                </label>
-                <label
-                    className={classes.timeEstimationLabel}
-                >
-                    { `${timeAmount / 3600} трудочасов` }
-                </label>
-            </VStack>
-        </div>
+                <AnimatePresence>
+                    {
+                        expanded &&
+                        <motion.div
+                            className={classes.expandWrapper}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            transition={{duration: 0.4, type: 'tween'}}
+                            exit={{ height: 0, opacity: 0  }}
+                        >
+                            <label
+                                className={classes.caption}
+                            >
+                                { description }
+                            </label>
+
+                            {
+                                subtasks.length > 0 ?
+                                    <VStack
+                                        gap={5}
+                                    >
+                                        {
+                                            subtasks.map((i, index) => (
+                                                <label
+                                                    className={classes.subtaskName}
+                                                >
+                                                    { `${index + 1}. ${i}` }
+                                                </label>
+                                            ))
+                                        }
+                                    </VStack>
+                                    :
+                                    <label
+                                        className={classes.subtaskName}
+                                    >
+                                        Без подзадач
+                                    </label>
+                            }
+
+                            <IconButton
+                                type={IconButtonType.DESTROY}
+                                onClick={onDestroy}
+                            />
+
+                        </motion.div>
+                    }
+                </AnimatePresence>
+            </div>
+        </>
     );
 };
 

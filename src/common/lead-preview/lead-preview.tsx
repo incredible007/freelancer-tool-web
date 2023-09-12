@@ -17,6 +17,8 @@ import Invoices from "@/common/lead-preview/tabs/invoices/invoices";
 import Offers from "@/common/lead-preview/tabs/offers/offers";
 import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button";
 import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
+import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
+import CreateInvoiceModal from "@/components/create-invoice-modal/create-invoice-modal";
 
 const LeadPreview = () => {
 
@@ -31,7 +33,13 @@ const LeadPreview = () => {
         onCreateTask,
         isCreateTaskActive,
         dismissCreateTask,
-        createTask
+        createTask,
+        isCreateOfferModalActive,
+        dismissCreateOffer,
+        createOffer,
+        isCreateInvoiceModalActive,
+        dismissCreateInvoice,
+        createInvoice
     } = useLeadPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<LeadTabs>(LeadTabs.INFO)
@@ -179,6 +187,21 @@ const LeadPreview = () => {
                 onCreateTask={createTask}
                 onDismiss={dismissCreateTask}
             />
+
+            <CreateOfferModal
+                isActive={isCreateOfferModalActive}
+                onDismiss={dismissCreateOffer}
+                onCreate={createOffer}
+                initialLead={lead}
+            />
+
+            <CreateInvoiceModal
+                isActive={isCreateInvoiceModalActive}
+                onCreate={createInvoice}
+                onDismiss={dismissCreateInvoice}
+                initialLead={lead}
+            />
+
         </>
     );
 };

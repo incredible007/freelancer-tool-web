@@ -15,6 +15,10 @@ import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 import {LeadActivityModel} from "@/data/models/lead-activity.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {OfferModel} from "@/data/models/offer.model";
+import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
+import {OffersRepository} from "@/data/repositories/offers.repository";
+import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
+import {InvoicesRepository} from "@/data/repositories/invoices.repository";
 
 interface LeadPreviewStoreState {
     isFetching: boolean
@@ -29,6 +33,19 @@ interface LeadPreviewStoreState {
     isConfirmConvertToClientActive: boolean
     isCreateTaskActive: boolean
 
+    // invoice
+    isCreateInvoiceModalActive: boolean
+    onCreateInvoice: () => void
+    dismissCreateInvoice: () => void
+    createInvoice: (dto: CreateInvoiceDto) => void
+
+    // offer
+    isCreateOfferModalActive: boolean
+    onCreateOffer: () => void
+    dismissCreateOffer: () => void
+    createOffer: (dto: CreateOfferDto) => void
+
+    // system notification
     messages: SystemNotificationDto[]
     appendMessage: (message: SystemNotificationDto) => void
     detachMessage: (message: SystemNotificationDto) => void
@@ -69,6 +86,77 @@ export const useLeadPreviewStore = create(
             isConfirmConvertToClientActive: false,
             isCreateTaskActive: false,
 
+            // leads
+            isCreateInvoiceModalActive: false,
+            onCreateInvoice: () => set({
+                isCreateInvoiceModalActive: true,
+            }),
+            dismissCreateInvoice: () => set({
+                isCreateInvoiceModalActive: false,
+            }),
+            createInvoice: async (dto) => {
+                const lead = get().lead
+                if (!lead) return
+                try {
+                    const res = await InvoicesRepository.createInvoice(dto)
+                    const update: LeadModel = {
+                        ...lead,
+                        invoices: [...lead.invoices ?? [], res],
+                        _count: {
+                            ...lead._count,
+                            invoices: (lead._count?.invoices ?? 0) + 1
+                        }
+                    }
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        isCreateInvoiceModalActive: false,
+                        lead: update,
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+
+            // offers
+            isCreateOfferModalActive: false,
+            onCreateOffer: () => set({
+                isCreateOfferModalActive: true
+            }),
+            dismissCreateOffer: () => set({
+                isCreateOfferModalActive: false
+            }),
+            createOffer: async (dto) => {
+                const lead = get().lead
+                if (!lead) return
+                try {
+                    const res = await OffersRepository.createOffer(dto)
+                    const update: LeadModel = {
+                        ...lead,
+                        offers: [...lead.offers ?? [], res],
+                        _count: {
+                            ...lead._count,
+                            offers: (lead._count?.offers ?? 0) + 1
+                        }
+                    }
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        isCreateOfferModalActive: false,
+                        lead: update,
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+
+            // system notifications
             messages: [],
             appendMessage: (message) => set({
                 messages: [...get().messages, message]
