@@ -4,12 +4,14 @@ import {ContactModel} from "@/data/models/contact.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {TaskModel} from "@/data/models/task.model";
 import {LeadActivityModel} from "@/data/models/lead-activity.model";
+import {StageModel} from "@/data/models/stage.model";
 
 export interface LeadModel {
     id: number
     createdAt?: Date
     name?: string
     secondName?: string
+    stageId?: number
 
     _count?: {
         offers?: number
@@ -23,4 +25,5 @@ export interface LeadModel {
     contacts?: ContactModel[]
     invoices?: InvoiceModel[]
     tasks?: TaskModel[]
+    stage?: StageModel
 }

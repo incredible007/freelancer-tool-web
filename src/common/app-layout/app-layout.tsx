@@ -3,6 +3,7 @@ import {useBaseStore} from "@/store/use-base.store";
 import VStack from "@/components/layouts/vstack/v-stack";
 import MainMenu from "@/components/main-menu/main-menu";
 import 'overlayscrollbars/overlayscrollbars.css';
+import '@trcitw/stardev-uikit-lib/dist/esm/index.css'
 import LeadPreview from "@/common/lead-preview/lead-preview";
 import OfferPreview from "@/common/offer-preview/offer-preview";
 
@@ -13,12 +14,20 @@ interface AppLayoutProps {
 const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
 
     const {
-        isAuthorized
+        isAuthorized,
+        fetchStages
     } = useBaseStore(state => state)
 
     useEffect(() => {
         useBaseStore.persist.rehydrate()
+        fetchStages()
     }, [])
+
+    useEffect(() => {
+        if (isAuthorized) {
+            // fetchStages()
+        }
+    }, [isAuthorized])
 
     return (
         <>

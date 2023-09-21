@@ -6,6 +6,8 @@ import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {create} from "zustand";
 import { createWithEqualityFn } from 'zustand/traditional'
 import {shallow} from "zustand/shallow";
+import {StageModel} from "@/data/models/stage.model";
+import {StagesRepository} from "@/data/repositories/stages.repository";
 
 interface BaseStoreState {
     isAuthorized: boolean
@@ -13,15 +15,19 @@ interface BaseStoreState {
     messages: SystemNotificationDto[]
     isLoading: boolean
 
+    stages: StageModel[]
+
     isConfirmLogoutActive: boolean
 
     detachMessage: (message: SystemNotificationDto) => void
-    appendSuccessMessage: (message: string) => void
-    appendFailureMessage: (message: string) => void
+    appendSuccessMessage: (message?: string) => void
+    appendFailureMessage: (message?: string) => void
     toggleConfirmLogout: (val: boolean) => void
     logout: () => void
 
+    //async
     login: (dto: LoginDto) => void
+    fetchStages: () => void
 }
 
 export const useBaseStore = createWithEqualityFn(
@@ -31,15 +37,17 @@ export const useBaseStore = createWithEqualityFn(
             messages: [],
             isLoading: false,
 
+            stages: [],
+
             isConfirmLogoutActive: false,
 
             detachMessage: (message) => set({
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
-            appendSuccessMessage: (message: string) => set({
+            appendSuccessMessage: (message) => set({
                 messages: [{id: makeId(), message, type: SystemNotificationType.SUCCESS }]
             }),
-            appendFailureMessage: (message: string) => set({
+            appendFailureMessage: (message) => set({
                 messages: [{id: makeId(), message, type: SystemNotificationType.ERROR }]
             }),
             toggleConfirmLogout: (val) => set({
@@ -62,6 +70,16 @@ export const useBaseStore = createWithEqualityFn(
                     // })
                 } catch (e) {
                     get().appendFailureMessage(`Неверный логин или пароль`)
+                }
+            },
+            fetchStages: async () => {
+                try {
+                    const res = await StagesRepository.fetchStages()
+                    set({
+                        stages: res
+                    })
+                } catch (e) {
+                    get().appendFailureMessage()
                 }
             }
         }),

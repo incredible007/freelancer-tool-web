@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
-import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import HStack from "@/components/layouts/hstack/h-stack";
@@ -19,6 +18,7 @@ import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button
 import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
 import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
 import CreateInvoiceModal from "@/components/create-invoice-modal/create-invoice-modal";
+import { FullscreenModal } from "@trcitw/stardev-uikit-lib";
 
 const LeadPreview = () => {
 

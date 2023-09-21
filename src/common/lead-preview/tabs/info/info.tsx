@@ -1,8 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
-import HStack from "@/components/layouts/hstack/h-stack";
-import VStack from "@/components/layouts/vstack/v-stack";
 import PhoneInput from "@/components/inputs/phone-input/phone-input";
 import TextInput from "@/components/inputs/text-input/text-input";
 import {ContactTypes} from "@/data/enums/contact-types";
@@ -19,6 +17,9 @@ import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
 import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {ContextMultiSelect, HStack, Input, ProgressBar, VStack, ContextItemDto} from "@trcitw/stardev-uikit-lib";
+import {StageTypes} from "@/data/enums/stage-types";
+import {useBaseStore} from "@/store/use-base.store";
 
 const Info = () => {
 
@@ -37,6 +38,9 @@ const Info = () => {
     const {
         showOfferPreview
     } = useOfferPreviewStore(state => state, shallow)
+    const {
+        stages
+    } = useBaseStore(state => state, shallow)
 
     const [phone, setPhone] = useState<string>()
     const [name, setName] = useState<string>()
@@ -44,15 +48,28 @@ const Info = () => {
     const [email, setEmail] = useState<string>()
     const [telegram, setTelegram] = useState<string>()
     const [comment, setComment] = useState<string>()
+    const [currLeadStage, setLeadStage] = useState<ContextItemDto>()
+
+    const contextDtoStages = stages.map<ContextItemDto>(i => ({ id: i.id, text: i.name }))
 
     useEffect(() => {
         fetchLeadActivity()
 
-        setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
-        setName(lead?.name)
-        setSecondName(lead?.secondName)
-        setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
-        setTelegram(lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value)
+        if (lead) {
+            setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
+            setName(lead?.name)
+            setSecondName(lead?.secondName)
+            setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
+            setTelegram(lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value)
+            if (lead.stage) {
+                const dtoStage: ContextItemDto = {
+                    id: lead.stage.id,
+                    text: lead.stage.name,
+                    type: `${lead.stage.id}`
+                }
+                setLeadStage(dtoStage)
+            }
+        }
     }, [lead])
 
     const createCommentFunc = () => {
@@ -93,6 +110,20 @@ const Info = () => {
         updateLead({ id: lead?.id, telegram: value })
     }
 
+    const calcStageProgress = () => {
+        const leadStages = stages
+            .filter(i => i.stageType === StageTypes.LEAD)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        const currIndex = leadStages.findIndex(e => e.id === lead?.stageId)
+        return (currIndex + 1) / leadStages.length * 100
+    }
+
+    const onUpdateStageSelection = (selection: ContextItemDto[]) => {
+        const selectedStage = selection.at(0)
+        if (lead === undefined || selectedStage === undefined || isNaN(Number(selectedStage.id))) return
+        updateLead({ id: lead.id, stageId: Number(selectedStage.id) })
+    }
+
     return (
         <>
             <HStack
@@ -124,18 +155,34 @@ const Info = () => {
                             value={secondName}
                             onUpdateValue={onUpdateSecondName}
                         />
-                        <TextInput
+                        <Input
                             isEditable={true}
                             hint={'Почта'}
                             value={email}
-                            onUpdateValue={onUpdateEmail}
+                            prompt={'Ваша почта'}
+                            onUpdate={onUpdateEmail}
                         />
+
                         <TextInput
                             isEditable={true}
                             hint={'Телеграм'}
                             value={telegram}
                             onUpdateValue={onUpdateTelegram}
                         />
+
+                        <ContextMultiSelect
+                            hint={'Стадия лида'}
+                            values={contextDtoStages}
+                            isSingleSelect={true}
+                            isEditable={true}
+                            selected={currLeadStage ? [currLeadStage] : []}
+                            onUpdateSelected={onUpdateStageSelection}
+                        />
+
+                        <ProgressBar
+                            progressPercent={calcStageProgress()}
+                        />
+
                     </VStack>
 
 

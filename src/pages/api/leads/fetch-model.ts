@@ -59,7 +59,8 @@ export default async function handler(
                 include: {
                     invoiceItems: true
                 }
-            }
+            },
+            stage: true
         }
     })
 

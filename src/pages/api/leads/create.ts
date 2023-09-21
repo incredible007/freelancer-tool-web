@@ -38,7 +38,8 @@ export default async function handler(
         },
         include: {
             offers: true,
-            contacts: true
+            contacts: true,
+            stage: true
         }
     })
 

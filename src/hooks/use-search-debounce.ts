@@ -7,12 +7,12 @@ export default function useSearchDebounce<T>(value: T, delay: number) {
     useEffect(
         () => {
             const handler = setTimeout(() => {
-                setDebouncedValue(value);
-            }, delay);
+                setDebouncedValue(value)
+            }, delay)
 
             return () => {
-                clearTimeout(handler);
-            };
+                clearTimeout(handler)
+            }
         },
         [value]
     )

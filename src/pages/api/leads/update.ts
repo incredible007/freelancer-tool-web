@@ -16,6 +16,7 @@ export default async function handler(
         data: {
             name: dto?.name,
             secondName: dto?.clientSecondName,
+            stageId: dto?.stageId,
             contacts: {
                 updateMany: [
                     {
@@ -64,7 +65,8 @@ export default async function handler(
                     subTasks: true
                 }
             },
-            contacts: true
+            contacts: true,
+            stage: true
         }
     })
 

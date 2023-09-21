@@ -6,4 +6,5 @@ export interface UpdateLeadDto {
     telegram?: string
     clientName?: string
     clientSecondName?: string
+    stageId?: number
 }

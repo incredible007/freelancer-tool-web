@@ -2,7 +2,7 @@ import React, {FC, useEffect, useState} from 'react';
 import classes from './offer-item.module.css'
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";
-import {AnimatePresence, motion} from "framer-motion";
+import {AnimatePresence, motion, useDragControls } from "framer-motion";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import {FormatMoney} from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";

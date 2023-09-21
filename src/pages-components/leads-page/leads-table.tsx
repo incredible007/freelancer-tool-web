@@ -17,6 +17,7 @@ const LeadsTable = () => {
             <StickyHeader>
                 <MainTh title={''}/>
                 <MainTh title={'Лид'}/>
+                <MainTh title={'Стадия'}/>
                 <MainTh title={'Создан'}/>
                 <MainTh title={'Телефон'}/>
                 <MainTh title={'Почта'}/>
