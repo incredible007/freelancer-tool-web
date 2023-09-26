@@ -28,7 +28,7 @@ export default async function handler(
             offer: true,
             invoice: true,
             lead: true,
-            order: true
+            orderModel: true
         }
     })
 

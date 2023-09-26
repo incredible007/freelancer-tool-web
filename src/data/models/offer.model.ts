@@ -1,5 +1,5 @@
 import {ClientModel} from "@/data/models/client.model";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {OfferItemModel} from "@/data/models/offer-item.model";
 import {OfferActivityModel} from "@/data/models/offer-activity.model";

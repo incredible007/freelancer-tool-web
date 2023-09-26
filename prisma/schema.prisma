@@ -86,7 +86,7 @@ model Invoices {
   amount           Float?
   leadId           Int?              @map("lead_id")
   isArchive        Boolean?          @default(false) @map("is_archive")
-  stageId         Int? @map("stage_id")
+  stageId          Int?              @map("stage_id")
   client_activity  ClientActivity[]
   invoice_activity InvoiceActivity[]
   invoiceItems     InvoiceItems[]
@@ -111,13 +111,13 @@ model Leads {
   secondName        String?        @map("second_name") @db.VarChar
   isArchive         Boolean?       @default(false) @map("is_archive")
   clientConvertedId Int?           @map("client_converted_id")
-  stageId         Int? @map("stage_id")
+  stageId           Int?           @map("stage_id")
   clients           Clients[]
   contacts          Contacts[]
   invoices          Invoices[]
   leadActivity      LeadActivity[]
   convertedClient   Clients?       @relation("leads_client_converted_idToclients", fields: [clientConvertedId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  stage            Stages?        @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stage             Stages?        @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   leadsToMedia      LeadsToMedia[]
   leadsToNotes      LeadsToNotes[]
   notes             Notes[]
@@ -255,7 +255,7 @@ model Offers {
   uuid               String?           @unique(map: "offers_uuid_unique") @db.Uuid
   description        String?
   offerNumber        String?           @map("offer_number") @db.VarChar
-  stageId         Int? @map("stage_id")
+  stageId            Int?              @map("stage_id")
   client_activity    ClientActivity[]
   leadActivity       LeadActivity[]
   media              MediaToOffer[]
@@ -279,7 +279,7 @@ model Orders {
   clientId       Int?            @map("client_id")
   offerId        Int?            @map("offer_id")
   deadline       DateTime?       @db.Timestamp(6)
-  stageId         Int? @map("stage_id")
+  stageId        Int?            @map("stage_id")
   invoices       Invoices[]
   notes          Notes[]
   order_activity OrderActivity[]
@@ -317,6 +317,7 @@ model SubTasks {
   name      String?   @db.VarChar
   taskId    Int?      @map("task_id")
   isDone    Boolean?  @default(false) @map("is_done")
+  order     Int?
   task      Tasks?    @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("sub_tasks")
@@ -359,7 +360,8 @@ model Tasks {
   clientId         Int?              @map("client_id")
   offerId          Int?              @map("offer_id")
   invoiceId        Int?              @map("invoice_id")
-  stageId         Int? @map("stage_id")
+  stageId          Int?              @map("stage_id")
+  order            Int?
   client_activity  ClientActivity[]
   invoice_activity InvoiceActivity[]
   leadActivity     LeadActivity[]
@@ -373,7 +375,7 @@ model Tasks {
   invoice          Invoices?         @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_invoices_id_fk")
   lead             Leads?            @relation("tasks_lead_idTooffers", fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk")
   offer            Offers?           @relation("tasks_offer_idTooffers", fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk2")
-  order            Orders?           @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  orderModel            Orders?           @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   stages           Stages?           @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   timeEntries      TimeEntries[]
 
@@ -512,13 +514,13 @@ model TaskActivity {
 }
 
 model Stages {
-  id          Int          @id @default(autoincrement())
-  createdAt  DateTime?    @default(now()) @db.Timestamp(6) @map("created_at")
-  color       String?      @db.VarChar
-  name        String?      @db.VarChar
-  description String?      @db.VarChar
-  order       Int?         @unique
-  stageType  StageTypes? @map("stage_type")
+  id          Int         @id @default(autoincrement())
+  createdAt   DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
+  color       String?     @db.VarChar
+  name        String?     @db.VarChar
+  description String?     @db.VarChar
+  order       Int?        @unique
+  stageType   StageTypes? @map("stage_type")
   invoices    Invoices[]
   leads       Leads[]
   offers      Offers[]

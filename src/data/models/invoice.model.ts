@@ -2,7 +2,7 @@ import {InvoiceItemModel} from "@/data/models/invoice-item.model";
 import {BankDetailModel} from "@/data/models/bank-detail.model";
 import {OrderModel} from "@/data/models/order.model";
 import {ClientModel} from "@/data/models/client.model";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 
 export interface InvoiceModel {
     id: number

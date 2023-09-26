@@ -4,4 +4,5 @@ export interface SubtaskModel {
     name?: string
     isDone?: boolean
     taskId?: number
+    order?: number
 }

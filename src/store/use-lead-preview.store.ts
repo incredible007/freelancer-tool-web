@@ -3,7 +3,7 @@ import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
@@ -12,26 +12,37 @@ import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import {TasksRepository} from "@/data/repositories/tasks.repository";
 import {TaskModel} from "@/data/models/task.model";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
-import {LeadActivityModel} from "@/data/models/lead-activity.model";
+import {LeadActivityModel} from "@/data/models/lead/lead-activity.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {OfferModel} from "@/data/models/offer.model";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
 import {InvoicesRepository} from "@/data/repositories/invoices.repository";
+import {applyNextWorkerFixture} from "next/dist/experimental/testmode/playwright/next-worker-fixture";
 
 interface LeadPreviewStoreState {
     isFetching: boolean
     isPreviewModalActive: boolean
     lead?: LeadModel
     leadActivity: LeadActivityModel[]
-    leadTasks: TaskModel[]
     selectedInvoices: InvoiceModel[]
     selectedOffers: OfferModel[]
 
     isConfirmDeleteActive: boolean
     isConfirmConvertToClientActive: boolean
     isCreateTaskActive: boolean
+
+    // tasks
+    leadTasks: TaskModel[]
+    fetchTasks: () => void
+    onCreateTask: () => void
+    dismissCreateTask: () => void
+    updateTasksOrder: (arr: TaskModel[]) => void
+    createTask: (dto: CreateTaskDto) => void
+    createSubtask: (dto: CreateSubtaskDto) => void
+    updateSubtask: (dto: UpdateSubtaskDto) => void
+    updateSubtasksOrder: (dto: UpdateSubtaskDto[]) => void
 
     // invoice
     isCreateInvoiceModalActive: boolean
@@ -56,20 +67,14 @@ interface LeadPreviewStoreState {
     dismissConvertToClient: () => void
     onDelete: () => void
     dismissDelete: () => void
-    onCreateTask: () => void
-    dismissCreateTask: () => void
     updateInvoicesSelection: (lead: InvoiceModel) => void
     updateOfferSelection: (offer: OfferModel) => void
 
     fetchLeadModel: () => void
-    fetchTasks: () => void
     fetchLeadActivity: () => void
     destroyLead: () => void
     createComment: (dto: CreateLeadCommentDto) => void
     updateLead: (dto: UpdateLeadDto) => void
-    createTask: (dto: CreateTaskDto) => void
-    createSubtask: (dto: CreateSubtaskDto) => void
-    updateSubtask: (dto: UpdateSubtaskDto) => void
 }
 
 export const useLeadPreviewStore = create(
@@ -78,13 +83,114 @@ export const useLeadPreviewStore = create(
             isFetching: true,
             isPreviewModalActive: false,
             leadActivity: [],
-            leadTasks: [],
             selectedInvoices: [],
             selectedOffers: [],
 
             isConfirmDeleteActive: false,
             isConfirmConvertToClientActive: false,
             isCreateTaskActive: false,
+
+            // tasks
+            leadTasks: [],
+            updateTasksOrder: async (arr) => {
+                const update = arr.map((i, index) => ({
+                    ...i,
+                    order: index + 1
+                }))
+                set({
+                    leadTasks: update
+                })
+                try {
+                    const res = await TasksRepository.updateTasksOrder(update)
+                    if (res !== get().leadTasks) {
+                        set({
+                            leadTasks: res
+                        })
+                    }
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            onCreateTask: () => set({
+                isCreateTaskActive: true
+            }),
+            dismissCreateTask: () => set({
+                isCreateTaskActive: false
+            }),
+            fetchTasks: async () => {
+                try {
+                    const res = await TasksRepository.fetchTasks({ take: 10 }, { isDone: false, leadId: get().lead?.id })
+                    set({
+                        leadTasks: res,
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            createTask: async (dto) => {
+                try {
+                    const res = await TasksRepository.createTask({ ...dto, leadId: get().lead?.id})
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        leadTasks: [res, ...get().leadTasks],
+                        isCreateTaskActive: false,
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            createSubtask: async (dto) => {
+                try {
+                    await TasksRepository.createSubtask(dto)
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            updateSubtask: async (dto) => {
+                try {
+                    await TasksRepository.updateSubtask(dto)
+                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    set({
+                        messages: [...get().messages, success]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            updateSubtasksOrder: async (dto: UpdateSubtaskDto[]) => {
+                try {
+                    const update = dto.map((i, index) => ({
+                        ...i,
+                        order: index + 1
+                    }))
+                    await TasksRepository.updateSubtasksOrder(update)
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
 
             // leads
             isCreateInvoiceModalActive: false,
@@ -187,12 +293,6 @@ export const useLeadPreviewStore = create(
             dismissDelete: () => set({
                 isConfirmDeleteActive: false
             }),
-            onCreateTask: () => set({
-                isCreateTaskActive: true
-            }),
-            dismissCreateTask: () => set({
-                isCreateTaskActive: false
-            }),
             updateInvoicesSelection: (lead) => {
                 const isInclude = get().selectedInvoices.find(i => i.id === lead.id) !== undefined
                 const exclude = get().selectedInvoices.filter(i => i.id !== lead.id)
@@ -275,63 +375,6 @@ export const useLeadPreviewStore = create(
                     })
                 }
             },
-            fetchTasks: async () => {
-                try {
-                    const res = await TasksRepository.fetchTasks({ take: 10 }, { isDone: false, leadId: get().lead?.id })
-                    set({
-                        leadTasks: res,
-                    })
-                } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
-                    set({
-                        messages: [...get().messages, failure]
-                    })
-                }
-            },
-            createTask: async (dto) => {
-                try {
-                    const res = await TasksRepository.createTask({ ...dto, leadId: get().lead?.id})
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
-                    set({
-                        leadTasks: [res, ...get().leadTasks],
-                        isCreateTaskActive: false,
-                        messages: [...get().messages, success]
-                    })
-                } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
-                    set({
-                        messages: [...get().messages, failure]
-                    })
-                }
-            },
-            createSubtask: async (dto) => {
-                try {
-                    await TasksRepository.createSubtask(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
-                    set({
-                        messages: [...get().messages, success]
-                    })
-                } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
-                    set({
-                        messages: [...get().messages, failure]
-                    })
-                }
-            },
-            updateSubtask: async (dto) => {
-                try {
-                    await TasksRepository.updateSubtask(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
-                    set({
-                        messages: [...get().messages, success]
-                    })
-                } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
-                    set({
-                        messages: [...get().messages, failure]
-                    })
-                }
-            }
         }),
         {
             name: 'useLeadPreviewStore', // unique name

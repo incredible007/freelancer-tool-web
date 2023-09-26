@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {shallow} from "zustand/shallow";
 import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {ClientModel} from "@/data/models/client.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 import HStack from "@/components/layouts/hstack/h-stack";

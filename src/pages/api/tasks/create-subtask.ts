@@ -8,10 +8,6 @@ export default async function handler(
 ) {
     const dto: CreateSubtaskDto | undefined = req.body
 
-    console.log('=====================')
-    console.log(dto)
-    console.log('=====================')
-
     const subtask = await prisma.subTasks.create({
         data: {
             ...dto

@@ -1,5 +1,5 @@
 import React, {FC} from 'react';
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {useLeadsStore} from "@/store/use-leads.store";
 import {shallow} from "zustand/shallow";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";

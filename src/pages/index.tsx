@@ -1,12 +1,24 @@
-import Leads from "@/pages/leads";
-import MoneyInput from "@/components/inputs/money-input/money-input";
 import VStack from "@/components/layouts/vstack/v-stack";
-import TextInput from "@/components/inputs/text-input/text-input";
-import {useState} from "react";
+import React, {useState} from "react";
+import {Reorder} from "framer-motion";
+import TaskItem from "@/components/task-item/task-item";
+import {TaskModel} from "@/data/models/task.model";
+
+const data = [
+    {
+        id: 1, name: '1'
+    },
+    {
+        id: 2, name: '2'
+    },
+    {
+        id: 3, name: '3'
+    }
+]
 
 export default function Home() {
 
-    const [money, setMoney] = useState<number>()
+    const [tasks, setTasks] = useState<TaskModel[]>(data)
 
     return (
         <>
@@ -16,13 +28,32 @@ export default function Home() {
                 height={'100vh'}
                 flexWrap={'nowrap'}
             >
-                <MoneyInput
-                    hint={'MoneyInput'}
-                    value={money}
-                    onUpdateValue={val => setMoney(val)}
-                />
 
-                <TextInput hint={'TextInput'}/>
+                <Reorder.Group
+                    style={{display: 'flex', gap: 10, flexWrap: 'nowrap', flexDirection: 'column' }}
+                    onReorder={setTasks}
+                    values={tasks}
+                    axis="y"
+                    as='div'
+                >
+                    {
+                        tasks.map(i => (
+                            <Reorder.Item
+                                dragElastic={0.1}
+                                value={i}
+                                id={`${i.id}`}
+                                key={i.id}
+                                as='div'
+                            >
+                                <TaskItem
+                                    task={i}
+                                    // onCreateSubtask={createSubtask}
+                                    // onUpdateSubtask={updateSubtask}
+                                />
+                            </Reorder.Item>
+                        ))
+                    }
+                </Reorder.Group>
             </VStack>
         </>
     )

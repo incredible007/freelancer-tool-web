@@ -1,4 +1,4 @@
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {OfferModel} from "@/data/models/offer.model";
 
 export interface NoteModel {

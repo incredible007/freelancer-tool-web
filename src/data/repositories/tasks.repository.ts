@@ -7,8 +7,37 @@ import {FetchDto} from "@/data/dto/fetch.dto";
 import {TaskFilters} from "@/data/filters/task.filters";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 import {TaskModel} from "@/data/models/task.model";
+import {UpdateTaskDto} from "@/data/dto/task/update-task.dto";
 
 export class TasksRepository {
+
+    static async updateSubtasksOrder(dto: UpdateSubtaskDto[]): Promise<SubtaskModel[]> {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                dto
+            },
+            method: 'put',
+            url: `${BASE_URL}/tasks/update-subtasks-order`,
+        }
+        const response = await axios.request<SubtaskModel[]>(config)
+        return response.data
+    }
+
+    static async updateTasksOrder(dto: UpdateTaskDto[]): Promise<TaskModel[]> {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                dto
+            },
+            method: 'put',
+            url: `${BASE_URL}/tasks/update-tasks-order`,
+        }
+        const response = await axios.request<TaskModel[]>(config)
+        return response.data
+    }
 
     static async createSubtask(dto: CreateSubtaskDto) {
         const config: AxiosRequestConfig = {

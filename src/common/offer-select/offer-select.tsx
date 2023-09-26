@@ -1,6 +1,6 @@
 import React, {FC, useEffect, useState} from 'react';
 import classes from './offer-select.module.css'
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import useSearchDebounce from "@/hooks/use-search-debounce";
 import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";

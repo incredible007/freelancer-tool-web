@@ -5,7 +5,7 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import {AnimatePresence, motion} from "framer-motion";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import useSearchDebounce from "@/hooks/use-search-debounce";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {LeadsRepository} from "@/data/repositories/leads.repository";
 
 interface LeadSelectProps {

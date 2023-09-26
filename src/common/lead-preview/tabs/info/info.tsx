@@ -8,7 +8,7 @@ import MultilineInput from "@/components/inputs/multiline-input/multiline-input"
 import SmallButton from "@/components/buttons/small-button/small-button";
 import Comment from "@/components/comment/comment";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
-import {AnimatePresence} from "framer-motion";
+import { AnimatePresence, Reorder } from "framer-motion";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import OfferComponent from "@/components/offer-component/offer-component";
 import InvoiceItem from "@/components/invoice-item/invoice-item";
@@ -17,7 +17,15 @@ import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
 import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
-import {ContextMultiSelect, HStack, Input, ProgressBar, VStack, ContextItemDto} from "@trcitw/stardev-uikit-lib";
+import {
+    ContextMultiSelect,
+    HStack,
+    Input,
+    ProgressBar,
+    VStack,
+    ContextItemDto,
+    useSearchDebounce
+} from "@trcitw/stardev-uikit-lib";
 import {StageTypes} from "@/data/enums/stage-types";
 import {useBaseStore} from "@/store/use-base.store";
 
@@ -33,7 +41,9 @@ const Info = () => {
         leadTasks,
         updateLead,
         onCreateOffer,
-        onCreateInvoice
+        onCreateInvoice,
+        updateTasksOrder,
+        updateSubtasksOrder
     } = useLeadPreviewStore(state => state, shallow)
     const {
         showOfferPreview
@@ -49,8 +59,16 @@ const Info = () => {
     const [telegram, setTelegram] = useState<string>()
     const [comment, setComment] = useState<string>()
     const [currLeadStage, setLeadStage] = useState<ContextItemDto>()
+    const [taskExpanded, setTaskExpanded] = useState(false)
 
     const contextDtoStages = stages.map<ContextItemDto>(i => ({ id: i.id, text: i.name }))
+
+    const [toggleReorder, setToggleReorder] = useState(false)
+    const reorderTasks = useSearchDebounce(true, 500)
+
+    useEffect(() => {
+        console.log(22222222222)
+    }, [reorderTasks])
 
     useEffect(() => {
         fetchLeadActivity()
@@ -251,25 +269,57 @@ const Info = () => {
                     width={'50%'}
                     gap={10}
                 >
-                    {
-                        leadTasks.length > 0 &&
-                        <AnimatePresence>
-                            <VStack
-                                width={'100%'}
-                                gap={10}
+                    <AnimatePresence>
+                        {
+                            leadTasks.length > 0 &&
+                            <Reorder.Group
+                                style={{display: 'flex', gap: 10, flexWrap: 'nowrap', flexDirection: 'column' }}
+                                onReorder={values => {
+                                    updateTasksOrder(values)
+                                    setToggleReorder(!toggleReorder)
+                                }}
+                                values={leadTasks}
+                                axis="y"
+                                as='div'
                             >
                                 {
-                                    leadTasks.map(i => (
-                                        <TaskItem
-                                            task={i}
+                                    leadTasks
+                                        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+                                        .filter((i, index) => {
+                                            if (!taskExpanded) {
+                                                return index < 3
+                                            } else {
+                                                return true
+                                            }
+                                        })
+                                        .map(i => (
+                                        <Reorder.Item
+                                            dragElastic={0.1}
+                                            value={i}
+                                            id={`${i.id}`}
                                             key={i.id}
-                                            onCreateSubtask={createSubtask}
-                                            onUpdateSubtask={updateSubtask}
-                                        />
+                                            as='div'
+                                        >
+                                            <TaskItem
+                                                task={i}
+                                                onCreateSubtask={createSubtask}
+                                                onUpdateSubtask={updateSubtask}
+                                                onUpdateSubtasksOrder={updateSubtasksOrder}
+                                            />
+                                        </Reorder.Item>
                                     ))
                                 }
-                            </VStack>
-                        </AnimatePresence>
+                            </Reorder.Group>
+                        }
+                    </AnimatePresence>
+
+                    {
+                        leadTasks.length > 3 &&
+                        <button
+                            onClick={() => setTaskExpanded(!taskExpanded)}
+                        >
+                            Ещё задачи
+                        </button>
                     }
 
                     <VStack gap={10}>

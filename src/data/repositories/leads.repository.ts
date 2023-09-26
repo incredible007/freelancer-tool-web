@@ -1,12 +1,12 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
 import {BASE_URL} from "@/data";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {ClientModel} from "@/data/models/client.model";
-import {LeadActivityModel} from "@/data/models/lead-activity.model";
+import {LeadActivityModel} from "@/data/models/lead/lead-activity.model";
 
 export class LeadsRepository {
 

@@ -1,9 +1,7 @@
 import React, {useState} from 'react';
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
-import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
-import HStack from "@/components/layouts/hstack/h-stack";
 import {LeadTabs, localizedLeadTabs} from "@/common/lead-preview/lead-tabs";
 import Info from "@/common/lead-preview/tabs/info/info";
 import {AnimatePresence} from "framer-motion";
@@ -11,7 +9,6 @@ import SystemNotificationModal from "@/components/system-notification-modal/syst
 import {prettyDateTime} from "@/utils/date-formatter";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import classes from './lead-preview.module.css'
-import MainLoader from "@/components/main-loader/main-loader";
 import Invoices from "@/common/lead-preview/tabs/invoices/invoices";
 import Offers from "@/common/lead-preview/tabs/offers/offers";
 import TabPreviewButton from "@/components/tab-preview-button/tab-preview-button";
@@ -19,6 +16,7 @@ import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
 import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
 import CreateInvoiceModal from "@/components/create-invoice-modal/create-invoice-modal";
 import { FullscreenModal } from "@trcitw/stardev-uikit-lib";
+import { ActivityIndicator, VStack, HStack } from '@trcitw/stardev-uikit-lib'
 
 const LeadPreview = () => {
 
@@ -170,7 +168,16 @@ const LeadPreview = () => {
                     >
                         {
                             isFetching ?
-                                <MainLoader/>
+                                <VStack
+                                    width={'100%'}
+                                    height={'100%'}
+                                    verticalAlign={'center'}
+                                    horizontalAlign={'center'}
+                                >
+                                    <ActivityIndicator
+                                        size={"large"}
+                                    />
+                                </VStack>
                                 :
                                 <>
                                     { renderHeader() }

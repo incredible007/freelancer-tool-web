@@ -1,4 +1,4 @@
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 
 export interface LeadCommentModel {
     id: number

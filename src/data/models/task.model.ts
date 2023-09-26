@@ -8,6 +8,7 @@ export interface TaskModel {
     deadline?: Date
     isDone?: boolean
     doneAt?: Date
+    order?: number
 
     subTasks?: SubtaskModel[]
 }

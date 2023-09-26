@@ -11,7 +11,7 @@ import LeadSelect from "@/common/lead-select/lead-select";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import MainButton from "@/components/buttons/main-button/main-button";
 import {ClientModel} from "@/data/models/client.model";
-import {LeadModel} from "@/data/models/lead.model";
+import {LeadModel} from "@/data/models/lead/lead.model";
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
