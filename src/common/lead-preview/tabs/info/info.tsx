@@ -28,6 +28,7 @@ import {
 } from "@trcitw/stardev-uikit-lib";
 import {StageTypes} from "@/data/enums/stage-types";
 import {useBaseStore} from "@/store/use-base.store";
+import {map} from "zod";
 
 const Info = () => {
 
@@ -61,13 +62,14 @@ const Info = () => {
     const [currLeadStage, setLeadStage] = useState<ContextItemDto>()
     const [taskExpanded, setTaskExpanded] = useState(false)
 
-    const contextDtoStages = stages.map<ContextItemDto>(i => ({ id: i.id, text: i.name }))
+    const contextDtoStages = stages
+        .filter(i => i.stageType === StageTypes.LEAD)
+        .map<ContextItemDto>(i => ({ id: i.id, text: i.name, order: i.order }))
 
     const [toggleReorder, setToggleReorder] = useState(false)
     const reorderTasks = useSearchDebounce(true, 500)
 
     useEffect(() => {
-        console.log(22222222222)
     }, [reorderTasks])
 
     useEffect(() => {
@@ -193,6 +195,7 @@ const Info = () => {
                             values={contextDtoStages}
                             isSingleSelect={true}
                             isEditable={true}
+                            sort={'asc'}
                             selected={currLeadStage ? [currLeadStage] : []}
                             onUpdateSelected={onUpdateStageSelection}
                         />

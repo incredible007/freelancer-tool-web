@@ -5,4 +5,5 @@ export interface CreateLeadDto {
     telegram?: string
     clientName?: string
     clientSecondName?: string
+    stageId?: number
 }

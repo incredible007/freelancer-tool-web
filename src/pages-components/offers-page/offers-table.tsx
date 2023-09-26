@@ -17,6 +17,7 @@ const OffersTable = () => {
             <tr>
                 <MainTh title={''}/>
                 <MainTh title={'Предложение'}/>
+                <MainTh title={'Стадия'}/>
                 <MainTh title={'Создано'}/>
                 <MainTh title={'Клиент или лид'}/>
                 <MainTh title={'Количество задач'}/>

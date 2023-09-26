@@ -9,20 +9,20 @@ export default async function handler(
 ) {
     const dto: CreateLeadDto | undefined = req.body
 
-    const stages = await prisma.stages.findMany({
+    const stage = await prisma.stages.findFirst({
         where: {
             stageType: 'LEAD'
+        },
+        orderBy: {
+            order: 'asc'
         }
     })
-    const initStage = stages
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        .at(0)
 
     const lead = await prisma.leads.create({
         data: {
             name: dto?.name,
             secondName: dto?.clientSecondName,
-            stageId: initStage?.id,
+            stageId: dto?.stageId ?? stage?.id,
             contacts: {
                 createMany: {
                     data: [

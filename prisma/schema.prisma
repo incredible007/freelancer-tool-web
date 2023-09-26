@@ -265,7 +265,7 @@ model Offers {
   offerToInvoices    OfferToInvoices[]
   client             Clients?          @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
   lead               Leads?            @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_leads_id_fk")
-  stages             Stages?           @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stage             Stages?           @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   orders             Orders[]
   tasks              Tasks[]           @relation("tasks_offer_idTooffers")
 

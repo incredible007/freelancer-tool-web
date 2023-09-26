@@ -28,6 +28,7 @@ export default async function handler(
                 }
             },
             lead: true,
+            stage: true
         }
     })
 

@@ -8,6 +8,7 @@ export interface UpdateOfferDto {
     name?: string
     totalPrice?: number
     specialExpiredAt?: Date
+    stageId?: number
 
     offerServiceTasks?: UpdateOfferServiceTaskDto[]
 }

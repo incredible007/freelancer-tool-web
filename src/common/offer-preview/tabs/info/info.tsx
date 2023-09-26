@@ -20,6 +20,10 @@ import DateInput from "@/components/inputs/date-input/date-input";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import OfferItem from "@/components/offer-item/offer-item";
+import {ContextItemDto, ContextMultiSelect, ProgressBar} from "@trcitw/stardev-uikit-lib";
+import {useBaseStore} from "@/store/use-base.store";
+import {StageTypes} from "@/data/enums/stage-types";
+import calcStageProgress from "@/hooks/calc-stage-progress";
 
 const Info = () => {
 
@@ -35,6 +39,16 @@ const Info = () => {
         onShowCreateServiceTask,
         onDestroyService
     } = useOfferPreviewStore(state => state, shallow)
+
+    const {
+        stages
+    } = useBaseStore(state => state, shallow)
+
+    const contextDtoStages = stages
+        .filter(i => i.stageType === StageTypes.OFFER)
+        .map<ContextItemDto>(i => ({ id: i.id, text: i.name, order: i.order }))
+    const [currLeadStage, setLeadStage] = useState<ContextItemDto>()
+    const progress = calcStageProgress(stages, StageTypes.OFFER, offer?.stageId)
 
     const [name, setName] = useState<string>()
     const [amount, setAmount] = useState<number>()
@@ -60,6 +74,14 @@ const Info = () => {
         setLead(offer?.lead)
         setDeadline(offer?.specialExpiredAt)
         setClarification(offer?.clarification)
+        if (offer?.stage) {
+            const dtoStage: ContextItemDto = {
+                id: offer.stage.id,
+                text: offer.stage.name,
+                type: `${offer.stage.id}`
+            }
+            setLeadStage(dtoStage)
+        }
     }, [offer])
 
     const createCommentFunc = () => {
@@ -109,6 +131,12 @@ const Info = () => {
         if (!offer) return
         setClarification(value)
         updateOffer({ id: offer.id, clarification: value })
+    }
+
+    const onUpdateStageSelection = (selection: ContextItemDto[]) => {
+        const selectedStage = selection.at(0)
+        if (offer === undefined || selectedStage === undefined || isNaN(Number(selectedStage.id))) return
+        updateOffer({ id: offer.id, stageId: Number(selectedStage.id) })
     }
 
     return (
@@ -170,6 +198,20 @@ const Info = () => {
                             onUpdateValue={onUpdateClarification}
                             hint={'Уточнение для клиента'}
                             isEditable={true}
+                        />
+
+                        <ContextMultiSelect
+                            hint={'Стадия лида'}
+                            values={contextDtoStages}
+                            sort={'asc'}
+                            isSingleSelect={true}
+                            isEditable={true}
+                            selected={currLeadStage ? [currLeadStage] : []}
+                            onUpdateSelected={onUpdateStageSelection}
+                        />
+
+                        <ProgressBar
+                            progressPercent={progress}
                         />
 
                     </VStack>

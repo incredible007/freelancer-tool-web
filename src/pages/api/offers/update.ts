@@ -47,6 +47,7 @@ export default async function handler(
         include: {
             items: true,
             lead: true,
+            stage: true
         }
     })
 

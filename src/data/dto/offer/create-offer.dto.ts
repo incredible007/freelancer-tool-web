@@ -7,6 +7,7 @@ export interface CreateOfferDto {
     name?: string
     totalPrice?: number
     specialExpiredAt?: Date
+    stageId?: number
 
     items?: CreateOfferItemDto[]
 }

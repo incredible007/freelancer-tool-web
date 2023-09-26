@@ -5,8 +5,12 @@ import {prettyDateTime} from "@/utils/date-formatter";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import LabelButton from "@/components/buttons/label-button/label-button";
-import { motion } from 'framer-motion'
+import {motion} from 'framer-motion'
 import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useBaseStore} from "@/store/use-base.store";
+import {StageTypes} from "@/data/enums/stage-types";
+import {ProgressBar} from "@trcitw/stardev-uikit-lib";
+import calcStageProgress from "@/hooks/calc-stage-progress";
 
 interface OfferRowProps {
     offer: OfferModel
@@ -23,12 +27,18 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
         showOfferPreview
     } = useOfferPreviewStore(state => state, shallow)
 
+    const {
+        stages
+    } = useBaseStore(state => state, shallow)
+
     const calcHours = () => {
         const seconds = offer.items
             ?.map(i => i.timeAmountSec ?? 0)
             .reduce((sum, current) => sum + current, 0) ?? 0
         return seconds / 3600
     }
+
+    const progress = calcStageProgress(stages, StageTypes.OFFER, offer.stageId)
 
     return (
         <>
@@ -50,6 +60,12 @@ const OfferRow: FC<OfferRowProps> = ({ offer }) => {
                     <LabelButton
                         onClick={() => showOfferPreview(offer)}
                         text={offer.name ?? 'Нет имени'}
+                    />
+                </td>
+
+                <td width={200} style={{padding: 20}}>
+                    <ProgressBar
+                        progressPercent={progress}
                     />
                 </td>
 

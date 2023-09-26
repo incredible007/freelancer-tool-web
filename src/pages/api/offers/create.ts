@@ -8,13 +8,19 @@ export default async function handler(
 ) {
     const dto: CreateOfferDto | undefined = req.body
 
-    console.log('=====================')
-    console.log(dto)
-    console.log('=====================')
+    const stage = await prisma.stages.findFirst({
+        where: {
+            stageType: 'OFFER'
+        },
+        orderBy: {
+            order: 'asc'
+        }
+    })
 
     const newOffer = await prisma.offers.create({
         data: {
             ...dto,
+            stageId: dto?.stageId ?? stage?.id,
             items: undefined
         },
     })
