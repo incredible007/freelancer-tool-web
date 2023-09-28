@@ -4,8 +4,7 @@ export default function useSearchDebounce<T>(value: T, delay: number) {
 
     const [debouncedValue, setDebouncedValue] = useState(value)
 
-    useEffect(
-        () => {
+    useEffect(() => {
             const handler = setTimeout(() => {
                 setDebouncedValue(value)
             }, delay)
@@ -13,9 +12,7 @@ export default function useSearchDebounce<T>(value: T, delay: number) {
             return () => {
                 clearTimeout(handler)
             }
-        },
-        [value]
-    )
+        }, [value, delay])
 
     return debouncedValue
 }

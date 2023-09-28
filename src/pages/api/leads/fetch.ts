@@ -33,8 +33,8 @@ export default async function handler(
                 },
                 take: 10
             },
-            contacts: true,
-            stage: true
+            stage: true,
+            customFieldValues: true
         }
     })
 

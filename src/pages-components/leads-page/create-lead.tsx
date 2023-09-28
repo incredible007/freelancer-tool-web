@@ -1,13 +1,14 @@
-import React, {useState} from 'react';
-import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
+import React, {useMemo} from 'react';
 import {useLeadsStore} from "@/store/use-leads.store";
 import {shallow} from "zustand/shallow";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
-import PhoneInput from "@/components/inputs/phone-input/phone-input";
-import TextInput from "@/components/inputs/text-input/text-input";
-import MainButton from "@/components/buttons/main-button/main-button";
 import classes from './leads-page.module.css'
+import {FullscreenModal, PrimaryButton} from "@trcitw/stardev-uikit-lib";
+import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
+import TemplateField from "@/components/template-field/template-field";
+import {useBaseStore} from "@/store/use-base.store";
+import {EntityTypes} from "@/data/enums/entity-types";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 
 const CreateLead = () => {
@@ -18,19 +19,22 @@ const CreateLead = () => {
         createLead
     } = useLeadsStore(state => state, shallow)
 
-    const [phone, setPhone] = useState<string>()
-    const [name, setName] = useState<string>()
-    const [secondName, setSecondName] = useState<string>()
-    const [email, setEmail] = useState<string>()
-    const [telegram, setTelegram] = useState<string>()
+    const {
+        fieldTemplates
+    } = useBaseStore(state => state, shallow)
+
+    const leadFields = useMemo(() => {
+        return fieldTemplates.filter(i => i.availableEntityTypes?.find(f => f === EntityTypes.LEAD) !== undefined)
+    }, [fieldTemplates])
+
+    const {
+        values,
+        updateValue
+    } = useCreateCustomValues(leadFields)
 
     const createLeadFunc = () => {
         const dto: CreateLeadDto = {
-            phone: phone,
-            name: name,
-            clientSecondName: secondName,
-            email: email,
-            telegram: telegram
+            customFieldValues: values
         }
         createLead(dto)
     }
@@ -57,34 +61,20 @@ const CreateLead = () => {
                     </label>
 
                     <VStack gap={20}>
-                        <PhoneInput
-                            value={phone}
-                            onUpdateValue={setPhone}
-                        />
-                        <TextInput
-                            hint={'Название лида'}
-                            value={name}
-                            onUpdateValue={setName}
-                        />
-                        <TextInput
-                            hint={'Фамилия клиента'}
-                            value={secondName}
-                            onUpdateValue={setSecondName}
-                        />
-                        <TextInput
-                            hint={'Почта'}
-                            value={email}
-                            onUpdateValue={setEmail}
-                        />
-                        <TextInput
-                            hint={'Телеграм'}
-                            value={telegram}
-                            onUpdateValue={setTelegram}
-                        />
+                        {
+                            values.map((i, index) => (
+                                <TemplateField
+                                    type={i.fieldType}
+                                    hint={i.name}
+                                    value={i.value}
+                                    onUpdate={val => updateValue(val, index)}
+                                />
+                            ))
+                        }
                     </VStack>
 
-                    <MainButton
-                        title={'Создать лид'}
+                    <PrimaryButton
+                        text={'Создать лид'}
                         onClick={createLeadFunc}
                     />
                 </VStack>

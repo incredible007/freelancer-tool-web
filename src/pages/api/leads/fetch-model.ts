@@ -60,7 +60,8 @@ export default async function handler(
                     invoiceItems: true
                 }
             },
-            stage: true
+            stage: true,
+            customFieldValues: true
         }
     })
 

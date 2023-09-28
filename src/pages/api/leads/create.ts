@@ -2,6 +2,7 @@ import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {ContactTypes} from "@/data/enums/contact-types";
+import {FieldTypes} from "@/data/enums/field-types";
 
 export default async function handler(
     req: NextApiRequest,
@@ -20,24 +21,18 @@ export default async function handler(
 
     const lead = await prisma.leads.create({
         data: {
-            name: dto?.name,
-            secondName: dto?.clientSecondName,
             stageId: dto?.stageId ?? stage?.id,
-            contacts: {
+            customFieldValues: {
                 createMany: {
                     data: [
-                        {
-                            contactType: ContactTypes.EMAIL_TYPE,
-                            value: dto?.email
-                        },
-                        {
-                            contactType: ContactTypes.PHONE_TYPE,
-                            value: dto?.phone
-                        },
-                        {
-                            contactType: ContactTypes.TELEGRAM,
-                            value: dto?.telegram
-                        },
+                        ...dto?.customFieldValues.map(i => ({
+                            fieldType: i.fieldType,
+                            name: i.name,
+                            value: i.value,
+                            isHidden: i.isHidden,
+                            order: i.order,
+                            customFieldTemplateId: i.customFieldTemplateId,
+                        })) ?? []
                     ]
                 }
             }
@@ -45,7 +40,8 @@ export default async function handler(
         include: {
             offers: true,
             contacts: true,
-            stage: true
+            stage: true,
+            customFieldValues: true
         }
     })
 

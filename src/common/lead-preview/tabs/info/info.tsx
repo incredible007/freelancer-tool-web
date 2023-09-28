@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import PhoneInput from "@/components/inputs/phone-input/phone-input";
@@ -29,6 +29,11 @@ import {
 import {StageTypes} from "@/data/enums/stage-types";
 import {useBaseStore} from "@/store/use-base.store";
 import {map} from "zod";
+import {EntityTypes} from "@/data/enums/entity-types";
+import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
+import {useUpdateCustomValues} from "@/hooks/use-update-custom-values";
+import TemplateField from "@/components/template-field/template-field";
+import {UpdateCustomFieldValueDto} from "@/data/dto/custom-field-values/update-custom-field-value.dto";
 
 const Info = () => {
 
@@ -50,14 +55,19 @@ const Info = () => {
         showOfferPreview
     } = useOfferPreviewStore(state => state, shallow)
     const {
-        stages
+        stages,
     } = useBaseStore(state => state, shallow)
 
-    const [phone, setPhone] = useState<string>()
-    const [name, setName] = useState<string>()
-    const [secondName, setSecondName] = useState<string>()
-    const [email, setEmail] = useState<string>()
-    const [telegram, setTelegram] = useState<string>()
+    const {
+        values,
+        updateValue
+    } = useUpdateCustomValues(lead?.customFieldValues ?? [])
+
+    // const [phone, setPhone] = useState<string>()
+    // const [name, setName] = useState<string>()
+    // const [secondName, setSecondName] = useState<string>()
+    // const [email, setEmail] = useState<string>()
+    // const [telegram, setTelegram] = useState<string>()
     const [comment, setComment] = useState<string>()
     const [currLeadStage, setLeadStage] = useState<ContextItemDto>()
     const [taskExpanded, setTaskExpanded] = useState(false)
@@ -76,11 +86,11 @@ const Info = () => {
         fetchLeadActivity()
 
         if (lead) {
-            setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
-            setName(lead?.name)
-            setSecondName(lead?.secondName)
-            setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
-            setTelegram(lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value)
+            // setPhone(lead?.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value)
+            // setName(lead?.name)
+            // setSecondName(lead?.secondName)
+            // setEmail(lead?.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value)
+            // setTelegram(lead?.contacts?.find(i => i.contactType === ContactTypes.TELEGRAM)?.value)
             if (lead.stage) {
                 const dtoStage: ContextItemDto = {
                     id: lead.stage.id,
@@ -100,35 +110,41 @@ const Info = () => {
         createComment(dto)
     }
 
-    const onUpdatePhone = (value?: string) => {
-        if (!lead) return
-        setPhone(value)
-        updateLead({ id: lead?.id, phone: value })
+    const onUpdateFieldValue = (value: string | number | boolean, index: number) => {
+        const dto = updateValue(value, index)
+        if (!lead || !dto) return
+        updateLead({ id: lead?.id, customFieldValues: [dto] })
     }
 
-    const onUpdateName = (value?: string) => {
-        if (!lead) return
-        setName(value)
-        updateLead({ id: lead?.id, name: value })
-    }
-
-    const onUpdateSecondName = (value?: string) => {
-        if (!lead) return
-        setSecondName(value)
-        updateLead({ id: lead?.id, clientSecondName: value })
-    }
-
-    const onUpdateEmail = (value?: string) => {
-        if (!lead) return
-        setEmail(value)
-        updateLead({ id: lead?.id, email: value })
-    }
-
-    const onUpdateTelegram = (value?: string) => {
-        if (!lead) return
-        setTelegram(value)
-        updateLead({ id: lead?.id, telegram: value })
-    }
+    // const onUpdatePhone = (value?: string) => {
+    //     if (!lead) return
+    //     setPhone(value)
+    //     updateLead({ id: lead?.id, phone: value })
+    // }
+    //
+    // const onUpdateName = (value?: string) => {
+    //     if (!lead) return
+    //     setName(value)
+    //     updateLead({ id: lead?.id, name: value })
+    // }
+    //
+    // const onUpdateSecondName = (value?: string) => {
+    //     if (!lead) return
+    //     setSecondName(value)
+    //     updateLead({ id: lead?.id, clientSecondName: value })
+    // }
+    //
+    // const onUpdateEmail = (value?: string) => {
+    //     if (!lead) return
+    //     setEmail(value)
+    //     updateLead({ id: lead?.id, email: value })
+    // }
+    //
+    // const onUpdateTelegram = (value?: string) => {
+    //     if (!lead) return
+    //     setTelegram(value)
+    //     updateLead({ id: lead?.id, telegram: value })
+    // }
 
     const calcStageProgress = () => {
         const leadStages = stages
@@ -158,37 +174,48 @@ const Info = () => {
                     <VStack
                         gap={20}
                     >
-                        <PhoneInput
-                            isEditable={true}
-                            value={phone}
-                            onUpdateValue={onUpdatePhone}
-                        />
-                        <TextInput
-                            isEditable={true}
-                            hint={'Название лида'}
-                            value={name}
-                            onUpdateValue={onUpdateName}
-                        />
-                        <TextInput
-                            isEditable={true}
-                            hint={'Фамилия клиента'}
-                            value={secondName}
-                            onUpdateValue={onUpdateSecondName}
-                        />
-                        <Input
-                            isEditable={true}
-                            hint={'Почта'}
-                            value={email}
-                            prompt={'Ваша почта'}
-                            onUpdate={onUpdateEmail}
-                        />
+                        {
+                            values.map((i, index) => (
+                                <TemplateField
+                                    type={i.fieldType}
+                                    hint={i.name}
+                                    value={i.value}
+                                    isEditable={true}
+                                    onUpdate={val => onUpdateFieldValue(val, index)}
+                                />
+                            ))
+                        }
+                        {/*<PhoneInput*/}
+                        {/*    isEditable={true}*/}
+                        {/*    value={phone}*/}
+                        {/*    onUpdateValue={onUpdatePhone}*/}
+                        {/*/>*/}
+                        {/*<TextInput*/}
+                        {/*    isEditable={true}*/}
+                        {/*    hint={'Название лида'}*/}
+                        {/*    value={name}*/}
+                        {/*    onUpdateValue={onUpdateName}*/}
+                        {/*/>*/}
+                        {/*<TextInput*/}
+                        {/*    isEditable={true}*/}
+                        {/*    hint={'Фамилия клиента'}*/}
+                        {/*    value={secondName}*/}
+                        {/*    onUpdateValue={onUpdateSecondName}*/}
+                        {/*/>*/}
+                        {/*<Input*/}
+                        {/*    isEditable={true}*/}
+                        {/*    hint={'Почта'}*/}
+                        {/*    value={email}*/}
+                        {/*    prompt={'Ваша почта'}*/}
+                        {/*    onUpdate={onUpdateEmail}*/}
+                        {/*/>*/}
 
-                        <TextInput
-                            isEditable={true}
-                            hint={'Телеграм'}
-                            value={telegram}
-                            onUpdateValue={onUpdateTelegram}
-                        />
+                        {/*<TextInput*/}
+                        {/*    isEditable={true}*/}
+                        {/*    hint={'Телеграм'}*/}
+                        {/*    value={telegram}*/}
+                        {/*    onUpdateValue={onUpdateTelegram}*/}
+                        {/*/>*/}
 
                         <ContextMultiSelect
                             hint={'Стадия лида'}
@@ -202,6 +229,7 @@ const Info = () => {
 
                         <ProgressBar
                             progressPercent={calcStageProgress()}
+                            prompt={'ProgressBar'}
                         />
 
                     </VStack>

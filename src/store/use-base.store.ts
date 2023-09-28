@@ -8,12 +8,19 @@ import { createWithEqualityFn } from 'zustand/traditional'
 import {shallow} from "zustand/shallow";
 import {StageModel} from "@/data/models/stage.model";
 import {StagesRepository} from "@/data/repositories/stages.repository";
+import {CustomFieldTemplateModel} from "@/data/models/custom-field-template.model";
+import {CustomFieldTemplatesRepository} from "@/data/repositories/custom-field-templates.repository";
 
 interface BaseStoreState {
     isAuthorized: boolean
     token?: string
     messages: SystemNotificationDto[]
     isLoading: boolean
+
+    //templates
+    fieldTemplates: CustomFieldTemplateModel[]
+    isFetchingFieldTemplates: boolean
+    fetchTemplates: () => void
 
     stages: StageModel[]
 
@@ -38,6 +45,22 @@ export const useBaseStore = createWithEqualityFn(
             isLoading: false,
 
             stages: [],
+
+            //templates
+            fieldTemplates: [],
+            isFetchingFieldTemplates: false,
+            fetchTemplates: async () => {
+                set({ isFetchingFieldTemplates: true })
+                try {
+                    const res = await CustomFieldTemplatesRepository.fetchTemplateFields()
+                    set({
+                        fieldTemplates: res
+                    })
+                } catch (e) {
+                    get().appendFailureMessage(`${e}`)
+                }
+                set({ isFetchingFieldTemplates: false })
+            },
 
             isConfirmLogoutActive: false,
 

@@ -14,39 +14,23 @@ export default async function handler(
             id: dto?.id
         },
         data: {
-            name: dto?.name,
-            secondName: dto?.clientSecondName,
             stageId: dto?.stageId,
-            contacts: {
+            customFieldValues: {
                 updateMany: [
-                    {
+                    ...dto?.customFieldValues?.map(i => ({
                         where: {
-                            leadId: dto?.id,
-                            contactType: ContactTypes.EMAIL_TYPE
+                            id: i.id
                         },
                         data: {
-                            value: dto?.email
+                            fieldType: i.fieldType,
+                            name: i.name,
+                            order: i.order,
+                            value: i.value,
+                            isHidden: i.isHidden,
+                            isRequired: i.isRequired,
                         }
-                    },
-                    {
-                        where: {
-                            leadId: dto?.id,
-                            contactType: ContactTypes.PHONE_TYPE,
-                        },
-                        data: {
-                            value: dto?.phone
-                        }
-                    },
-                    {
-                        where: {
-                            leadId: dto?.id,
-                            contactType: ContactTypes.TELEGRAM,
-                        },
-                        data: {
-                            value: dto?.telegram
-                        }
-                    }
-                ],
+                    })) ?? []
+                ]
             }
         },
         include: {
@@ -66,7 +50,8 @@ export default async function handler(
                 }
             },
             contacts: true,
-            stage: true
+            stage: true,
+            customFieldValues: true
         }
     })
 

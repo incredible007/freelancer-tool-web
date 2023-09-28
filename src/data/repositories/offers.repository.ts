@@ -9,6 +9,7 @@ import {OfferCommentModel} from "@/data/models/offer-comment.model";
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import {OfferItemModel} from "@/data/models/offer-item.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
+import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 
 export class OffersRepository {
 
@@ -57,7 +58,7 @@ export class OffersRepository {
         return response.data
     }
 
-    static async createOffer(dto: CreateLeadDto) {
+    static async createOffer(dto: CreateOfferDto) {
         const config: AxiosRequestConfig = {
             headers: {
             },
