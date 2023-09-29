@@ -64,6 +64,7 @@ const CreateLead = () => {
                         {
                             values.map((i, index) => (
                                 <TemplateField
+                                    key={index}
                                     type={i.fieldType}
                                     hint={i.name}
                                     value={i.value}

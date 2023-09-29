@@ -12,6 +12,7 @@ import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import { Reorder } from 'framer-motion'
 import {useSearchDebounce} from "@trcitw/stardev-uikit-lib";
+import useUpdateOrder from "@/hooks/use-update-order";
 
 interface TaskItemProps {
     task: TaskModel
@@ -34,17 +35,17 @@ const TaskItem: FC<TaskItemProps> = ({
     const [expanded, setExpanded] = useState(false)
     const [subtasks, setSubtask] = useState<SubtaskModel[]>([])
 
-    const subtasksUpdate = useSearchDebounce(subtasks, 400)
-
-    useEffect(() => {
-        onUpdateSubtasksOrder(subtasksUpdate)
-    }, [subtasksUpdate])
+    const {
+        orderedValues,
+        onReorder
+    } = useUpdateOrder(subtasks, onUpdateSubtasksOrder)
 
     useEffect(() => {
         setExpanded(initExpanded ?? false)
-        const update = (task.subTasks ?? [])
-            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        setSubtask(update)
+        setSubtask(
+            (task.subTasks ?? [])
+                .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        )
     }, [task])
 
     const onAppendSubTask = (name: string) => {
@@ -73,16 +74,6 @@ const TaskItem: FC<TaskItemProps> = ({
             ...subtasks.map(i => i.id === subtask.id ? update : i)
         ])
         onUpdateSubtask({ isDone: value, id: subtask.id })
-    }
-
-    const updateReorder = (values: SubtaskModel[]) => {
-        const update = values
-            .map((i, index) => ({
-                ...i,
-                order: index + 1
-            }))
-            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        setSubtask(update)
     }
 
     return (
@@ -135,8 +126,8 @@ const TaskItem: FC<TaskItemProps> = ({
                             exit={{ height: 0, opacity: 0  }}
                         >
                             <Reorder.Group
-                                onReorder={updateReorder}
-                                values={subtasks}
+                                onReorder={onReorder}
+                                values={orderedValues}
                                 axis="y"
                                 as={'div'}
                             >
@@ -144,7 +135,7 @@ const TaskItem: FC<TaskItemProps> = ({
                                     gap={5}
                                 >
                                     {
-                                        subtasks
+                                        orderedValues
                                             .map(i => (
                                                 <Reorder.Item
                                                     value={i}

@@ -7,7 +7,7 @@ import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";
 import TextInput from "@/components/inputs/text-input/text-input";
-import {AnimatePresence} from "framer-motion";
+import {AnimatePresence, Reorder} from "framer-motion";
 import TaskItem from "@/components/task-item/task-item";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import SmallButton from "@/components/buttons/small-button/small-button";
@@ -24,6 +24,7 @@ import {ContextItemDto, ContextMultiSelect, ProgressBar} from "@trcitw/stardev-u
 import {useBaseStore} from "@/store/use-base.store";
 import {StageTypes} from "@/data/enums/stage-types";
 import calcStageProgress from "@/hooks/calc-stage-progress";
+import useUpdateOrder from "@/hooks/use-update-order";
 
 const Info = () => {
 
@@ -37,12 +38,21 @@ const Info = () => {
         offerTasks,
         updateOffer,
         onShowCreateServiceTask,
-        onDestroyService
+        onDestroyService,
+        updateTaskOrder,
+        updateSubtasksOrder
     } = useOfferPreviewStore(state => state, shallow)
 
     const {
         stages
     } = useBaseStore(state => state, shallow)
+
+    const {
+        orderedValues,
+        onReorder
+    } = useUpdateOrder(offerTasks, updateTaskOrder)
+
+    const [taskExpanded, setTaskExpanded] = useState(false)
 
     const contextDtoStages = stages
         .filter(i => i.stageType === StageTypes.OFFER)
@@ -269,22 +279,54 @@ const Info = () => {
                     {
                         offerTasks.length > 0 &&
                         <AnimatePresence>
-                            <VStack
-                                width={'100%'}
-                                gap={10}
+                            <Reorder.Group
+                                onReorder={onReorder}
+                                values={orderedValues}
+                                axis="y"
+                                as='div'
                             >
-                                {
-                                    offerTasks.map(i => (
-                                        <TaskItem
-                                            task={i}
-                                            key={i.id}
-                                            onCreateSubtask={createSubtask}
-                                            onUpdateSubtask={updateSubtask}
-                                        />
-                                    ))
-                                }
-                            </VStack>
+                                <VStack
+                                    width={'100%'}
+                                    gap={10}
+                                >
+                                    {
+                                        orderedValues
+                                            .filter((i, index) => {
+                                                if (!taskExpanded) {
+                                                    return index < 3
+                                                } else {
+                                                    return true
+                                                }
+                                            })
+                                            .map(i => (
+                                                <Reorder.Item
+                                                    dragElastic={0.1}
+                                                    value={i}
+                                                    id={`${i.id}`}
+                                                    key={i.id}
+                                                    as='div'
+                                                >
+                                                    <TaskItem
+                                                        task={i}
+                                                        onCreateSubtask={createSubtask}
+                                                        onUpdateSubtask={updateSubtask}
+                                                        onUpdateSubtasksOrder={updateSubtasksOrder}
+                                                    />
+                                                </Reorder.Item>
+                                            ))
+                                    }
+                                </VStack>
+                            </Reorder.Group>
                         </AnimatePresence>
+                    }
+
+                    {
+                        orderedValues.length > 3 &&
+                        <button
+                            onClick={() => setTaskExpanded(!taskExpanded)}
+                        >
+                            Ещё задачи
+                        </button>
                     }
 
                     <VStack gap={10}>

@@ -19,24 +19,32 @@ import {UpdateOfferDto} from "@/data/dto/offer/update-offer.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
 import {OfferItemModel} from "@/data/models/offer-item.model";
+import {SubtaskModel} from "@/data/models/subtask.model";
 
 interface OfferPreviewStoreState {
     isFetching: boolean
     isPreviewModalActive: boolean
     offer?: OfferModel
     offerActivity: OfferActivityModel[]
-    offerTasks: TaskModel[]
     selectedInvoices: InvoiceModel[]
 
     isConfirmDeleteActive: boolean
     isCreateTaskActive: boolean
 
+    // tasks
+    fetchTasks: () => void
+    offerTasks: TaskModel[]
+    createTask: (dto: CreateTaskDto) => void
+    createSubtask: (dto: CreateSubtaskDto) => void
+    updateSubtask: (dto: UpdateSubtaskDto) => void
+    updateTaskOrder: (arr: TaskModel[]) => void
+    updateSubtasksOrder: (arr: UpdateSubtaskDto[]) => void
+
+    // service tasks
     isCreateServiceTaskActive: boolean
     onShowCreateServiceTask: () => void
     dismissCreateServiceTask: () => void
     createServiceTask: (dto: CreateOfferItemDto) => void
-
-    // service tasks
     isConfirmDeleteServiceActive: boolean
     onDestroyService: (val: OfferItemModel) => void
     destroyServiceModel?: OfferItemModel
@@ -56,14 +64,10 @@ interface OfferPreviewStoreState {
     updateInvoicesSelection: (val: InvoiceModel) => void
 
     fetchOfferModel: () => void
-    fetchTasks: () => void
     fetchOfferActivity: () => void
     destroyOffer: () => void
     createComment: (dto: CreateOfferCommentDto) => void
     updateOffer: (dto: UpdateOfferDto) => void
-    createTask: (dto: CreateTaskDto) => void
-    createSubtask: (dto: CreateSubtaskDto) => void
-    updateSubtask: (dto: UpdateSubtaskDto) => void
 }
 
 export const useOfferPreviewStore = create(
@@ -87,6 +91,28 @@ export const useOfferPreviewStore = create(
             detachMessage: (message: SystemNotificationDto) => set({
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
+
+            // tasks
+            updateTaskOrder: async (arr) => {
+                try {
+                    await TasksRepository.updateTasksOrder(arr)
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
+            updateSubtasksOrder: async (arr) => {
+                try {
+                    await TasksRepository.updateSubtasksOrder(arr)
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+            },
 
             // service tasks
             isCreateServiceTaskActive: false,

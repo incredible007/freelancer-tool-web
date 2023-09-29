@@ -1,6 +1,7 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
+import { v4 as uuidv4 } from 'uuid';
 
 export default async function handler(
     req: NextApiRequest,
@@ -17,10 +18,15 @@ export default async function handler(
         }
     })
 
+    const now = new Date()
+    const threeWeeks = now.getTime() + 3 * 7 * 24 * 60 * 60 * 1000
+
     const newOffer = await prisma.offers.create({
         data: {
             ...dto,
             stageId: dto?.stageId ?? stage?.id,
+            uuid: uuidv4(),
+            specialExpiredAt: dto?.specialExpiredAt ?? new Date(threeWeeks),
             items: undefined
         },
     })

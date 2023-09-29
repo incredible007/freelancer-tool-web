@@ -93,20 +93,8 @@ export const useLeadPreviewStore = create(
             // tasks
             leadTasks: [],
             updateTasksOrder: async (arr) => {
-                const update = arr.map((i, index) => ({
-                    ...i,
-                    order: index + 1
-                }))
-                set({
-                    leadTasks: update
-                })
                 try {
-                    const res = await TasksRepository.updateTasksOrder(update)
-                    if (res !== get().leadTasks) {
-                        set({
-                            leadTasks: res
-                        })
-                    }
+                    await TasksRepository.updateTasksOrder(arr)
                 } catch (e) {
                     const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
                     set({
@@ -122,7 +110,10 @@ export const useLeadPreviewStore = create(
             }),
             fetchTasks: async () => {
                 try {
-                    const res = await TasksRepository.fetchTasks({ take: 10 }, { isDone: false, leadId: get().lead?.id })
+                    const res = await TasksRepository.fetchTasks(
+                        { take: 10 },
+                        { isDone: false, leadId: get().lead?.id }
+                    )
                     set({
                         leadTasks: res,
                     })
@@ -154,7 +145,7 @@ export const useLeadPreviewStore = create(
                     await TasksRepository.createSubtask(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
                     set({
-                        messages: [...get().messages, success]
+                        messages: [...get().messages, success],
                     })
                 } catch (e) {
                     const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
@@ -177,13 +168,9 @@ export const useLeadPreviewStore = create(
                     })
                 }
             },
-            updateSubtasksOrder: async (dto: UpdateSubtaskDto[]) => {
+            updateSubtasksOrder: async (arr: UpdateSubtaskDto[]) => {
                 try {
-                    const update = dto.map((i, index) => ({
-                        ...i,
-                        order: index + 1
-                    }))
-                    await TasksRepository.updateSubtasksOrder(update)
+                    await TasksRepository.updateSubtasksOrder(arr)
                 } catch (e) {
                     const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
                     set({

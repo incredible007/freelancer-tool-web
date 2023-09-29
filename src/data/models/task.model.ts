@@ -1,7 +1,7 @@
 import {SubtaskModel} from "@/data/models/subtask.model";
 
 export interface TaskModel {
-    id: number
+    readonly id: number
     createdAt?: Date
     name?: string
     description?: string
