@@ -30,7 +30,7 @@ export interface CustomFieldValueModel {
     invoiceItemId?: number
     customEnums?: CustomEnumModel[]
     client?: ClientModel
-    customFieldTemplate?: CustomFieldTemplateModel[]
+    customFieldTemplate?: CustomFieldTemplateModel
     invoice?: InvoiceModel
     invoiceItem?: InvoiceItemModel
     lead?: LeadModel

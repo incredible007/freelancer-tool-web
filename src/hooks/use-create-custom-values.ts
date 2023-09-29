@@ -14,11 +14,13 @@ export function useCreateCustomValues(fieldTemplates: CustomFieldTemplateModel[]
 
     useEffect(() => {
         setValueDto(
-            fieldTemplates.map(i => ({
-                ...i,
-                value: '',
-                customFieldTemplateId: i.id
-            }))
+            fieldTemplates
+                .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+                .map(i => ({
+                    ...i,
+                    value: '',
+                    customFieldTemplateId: i.id
+                }))
         )
     }, [fieldTemplates])
 

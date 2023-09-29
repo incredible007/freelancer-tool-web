@@ -16,13 +16,15 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
     const {
         isAuthorized,
         fetchStages,
-        fetchTemplates
+        fetchTemplates,
+        fetchTableConstructor
     } = useBaseStore(state => state)
 
     useEffect(() => {
         useBaseStore.persist.rehydrate()
         fetchStages()
         fetchTemplates()
+        fetchTableConstructor()
     }, [])
 
     useEffect(() => {

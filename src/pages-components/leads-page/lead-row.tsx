@@ -12,6 +12,8 @@ import { motion } from 'framer-motion';
 import { ProgressBar } from '@trcitw/stardev-uikit-lib'
 import {useBaseStore} from "@/store/use-base.store";
 import {StageTypes} from "@/data/enums/stage-types";
+import {CustomFieldValueModel} from "@/data/models/custom-field-value.model";
+import {TableTypes} from "@/data/enums/table-types";
 
 interface LeadRowProps {
     lead: LeadModel
@@ -25,6 +27,10 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
         selectedLeads,
         updateLeadSelection
     } = useLeadsStore(state => state, shallow)
+
+    const {
+        tableConstructors
+    } = useBaseStore(state => state, shallow)
 
     const {
         showLeadPreview
@@ -49,6 +55,7 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
             animate={{ opacity: 1, y: '0%'  }}
             transition={{duration: 0.6, type: 'spring'}}
             exit={{ opacity: 0 }}
+            onClick={() => showLeadPreview(lead)}
         >
 
             <td height={70}>
@@ -58,50 +65,20 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                 />
             </td>
 
-            <td>
-                <LabelButton
-                    onClick={() => showLeadPreview(lead)}
-                    text={lead.name}
-                />
-            </td>
-
-            <td width={200} style={{padding: 20}}>
-                <ProgressBar
-                    progressPercent={calcStageProgress()}
-                />
-            </td>
-
-            <td>
-                { prettyDateTime(lead.createdAt) }
-            </td>
-
-            <td>
-                {
-                    lead.contacts?.find(i => i.contactType === ContactTypes.PHONE_TYPE)?.value ?? 'Undefined'
-                }
-            </td>
-
-            <td>
-                {
-                    lead.contacts?.find(i => i.contactType === ContactTypes.EMAIL_TYPE)?.value ?? 'Undefined'
-                }
-            </td>
-
-            <td width={400}>
-                <HStack
-                    gap={5}
-                >
-                    {
-                        (lead.offers?.length === 0 || lead.offers === undefined) ?
-                            <label>
-                                { 'Предложений нет' }
-                            </label>
-                            :
-                            lead.offers?.map(i => <LabelButton text={i.name} key={i.id}/>)
-                    }
-                </HStack>
-            </td>
-
+            {
+                tableConstructors
+                    .filter(i => i.tableType === TableTypes.MAIN_LEADS)
+                    .sort((a, b) => (a.customOrder ?? 0) - (b.customOrder ?? 0))
+                    .map(i => lead.customFieldValues?.find(f => f.customFieldTemplateId === i.customFieldTemplateId))
+                    // .filter(i => i !== undefined && i !== null && i)
+                    .map(i => (
+                        <td>
+                            {
+                                `${i?.value === '' ? 'Нет значения' : i?.value }`
+                            }
+                        </td>
+                    ))
+            }
 
         </motion.tr>
     );

@@ -8,12 +8,11 @@ import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
 import classes from '@/pages-components/leads-page/leads-page.module.css'
 import LeadsTable from "@/pages-components/leads-page/leads-table";
-import CreateLead from "@/pages-components/leads-page/create-lead";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import IconInput from "@/components/inputs/icon-input/icon-input";
-import LeadPreview from "@/pages-components/leads-page/lead-preview";
 import ConfirmDeleteModal from "@/pages-components/leads-page/confirm-delete-modal";
 import MainLoader from "@/components/main-loader/main-loader";
+import CreateLeadModal from "@/common/create-lead-modal/create-lead-modal";
 
 const Leads = () => {
 
@@ -26,7 +25,10 @@ const Leads = () => {
         detachMessage,
         onCreate,
         onDelete,
-        selectedLeads
+        selectedLeads,
+        isCreateModelActive,
+        dismissCreate,
+        createLead
     } = useLeadsStore(state => state, shallow)
 
     const [searchSearchValue, setSearchValue] = useState('')
@@ -41,9 +43,11 @@ const Leads = () => {
 
     return (
         <>
-            <CreateLead/>
-
-            <LeadPreview/>
+            <CreateLeadModal
+                isCreateModelActive={isCreateModelActive}
+                dismissCreate={dismissCreate}
+                createLead={createLead}
+            />
 
             <ConfirmDeleteModal/>
 

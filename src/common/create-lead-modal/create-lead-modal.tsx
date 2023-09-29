@@ -1,23 +1,26 @@
-import React, {useMemo} from 'react';
-import {useLeadsStore} from "@/store/use-leads.store";
-import {shallow} from "zustand/shallow";
-import VStack from "@/components/layouts/vstack/v-stack";
-import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
-import classes from './leads-page.module.css'
-import {FullscreenModal, PrimaryButton} from "@trcitw/stardev-uikit-lib";
-import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
-import TemplateField from "@/components/template-field/template-field";
+import React, {FC, useMemo} from 'react';
+import classes from './create-lead-modal.module.css'
 import {useBaseStore} from "@/store/use-base.store";
+import {shallow} from "zustand/shallow";
 import {EntityTypes} from "@/data/enums/entity-types";
+import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
+import {FullscreenModal, PrimaryButton} from "@trcitw/stardev-uikit-lib";
+import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
+import VStack from "@/components/layouts/vstack/v-stack";
+import TemplateField from "@/components/template-field/template-field";
 
-const CreateLead = () => {
+interface CreateLeadModalProps {
+    isCreateModelActive?: boolean
+    dismissCreate?: () => void
+    createLead?: (dto: CreateLeadDto) => void
+}
 
-    const {
-        isCreateModelActive,
-        dismissCreate,
-        createLead
-    } = useLeadsStore(state => state, shallow)
+const CreateLeadModal: FC<CreateLeadModalProps> = ({
+                                                       isCreateModelActive = false,
+                                                       dismissCreate = () => {},
+                                                       createLead = () => {}
+                                                   }) => {
 
     const {
         fieldTemplates
@@ -38,6 +41,7 @@ const CreateLead = () => {
         }
         createLead(dto)
     }
+
 
     return (
         <FullscreenModal
@@ -84,4 +88,4 @@ const CreateLead = () => {
     );
 };
 
-export default CreateLead;
+export default CreateLeadModal;

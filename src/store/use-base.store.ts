@@ -10,12 +10,19 @@ import {StageModel} from "@/data/models/stage.model";
 import {StagesRepository} from "@/data/repositories/stages.repository";
 import {CustomFieldTemplateModel} from "@/data/models/custom-field-template.model";
 import {CustomFieldTemplatesRepository} from "@/data/repositories/custom-field-templates.repository";
+import {TableConstructorModel} from "@/data/models/table-constructor.model";
+import {TableConstructorsRepository} from "@/data/repositories/table-constructors.repository";
 
 interface BaseStoreState {
     isAuthorized: boolean
     token?: string
     messages: SystemNotificationDto[]
     isLoading: boolean
+
+    //table constructors
+    tableConstructors: TableConstructorModel[]
+    isFetchingTableConstructors: boolean
+    fetchTableConstructor: () => void
 
     //templates
     fieldTemplates: CustomFieldTemplateModel[]
@@ -46,9 +53,25 @@ export const useBaseStore = createWithEqualityFn(
 
             stages: [],
 
+            //table constructors
+            tableConstructors: [],
+            isFetchingTableConstructors: true,
+            fetchTableConstructor: async () => {
+                set({ isFetchingTableConstructors: true })
+                try {
+                    const res = await TableConstructorsRepository.fetchConstructors()
+                    set({
+                        tableConstructors: res
+                    })
+                } catch (e) {
+                    get().appendFailureMessage(`${e}`)
+                }
+                set({ isFetchingTableConstructors: false })
+            },
+
             //templates
             fieldTemplates: [],
-            isFetchingFieldTemplates: false,
+            isFetchingFieldTemplates: true,
             fetchTemplates: async () => {
                 set({ isFetchingFieldTemplates: true })
                 try {

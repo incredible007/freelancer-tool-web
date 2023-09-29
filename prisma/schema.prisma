@@ -22,26 +22,26 @@ model BankDetails {
 }
 
 model Clients {
-  id                                                   Int                   @id @default(autoincrement())
-  createdAt                                            DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  leadId                                               Int?                  @map("lead_id")
-  clientType                                           ClientTypes?          @map("client_type")
-  name                                                 String?               @db.VarChar
-  secondName                                           String?               @map("second_name") @db.VarChar
-  isArchive                                            Boolean?              @default(false) @map("is_archive")
+  id                                                   Int                 @id @default(autoincrement())
+  createdAt                                            DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  leadId                                               Int?                @map("lead_id")
+  clientType                                           ClientTypes?        @map("client_type")
+  name                                                 String?             @db.VarChar
+  secondName                                           String?             @map("second_name") @db.VarChar
+  isArchive                                            Boolean?            @default(false) @map("is_archive")
   clientActivity                                       ClientActivity[]
-  lead                                                 Leads?                @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  lead                                                 Leads?              @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   contacts                                             Contacts[]
   custom_field_values                                  CustomFieldValues[]
   invoices                                             Invoices[]
   leadActivity                                         LeadActivity[]
-  convertedLeads                                       Leads[]               @relation("leads_client_converted_idToclients")
+  convertedLeads                                       Leads[]             @relation("leads_client_converted_idToclients")
   media                                                MediaToClient[]
   notes                                                Notes[]
   offers                                               Offers[]
   orders                                               Orders[]
-  relatedClientsRelatedClientsClientIdToclients        RelatedClients[]      @relation("related_clients_client_idToclients")
-  relatedClientsRelatedClientsRelatedClientIdToclients RelatedClients[]      @relation("related_clients_related_client_idToclients")
+  relatedClientsRelatedClientsClientIdToclients        RelatedClients[]    @relation("related_clients_client_idToclients")
+  relatedClientsRelatedClientsRelatedClientIdToclients RelatedClients[]    @relation("related_clients_related_client_idToclients")
   tasks                                                Tasks[]
 
   @@map("clients")
@@ -61,43 +61,43 @@ model Contacts {
 }
 
 model InvoiceItems {
-  id                  Int                   @id(map: "invoice_service_pkey") @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  invoiceId           Int?                  @map("invoice_id")
-  name                String?               @db.VarChar
+  id                  Int                 @id(map: "invoice_service_pkey") @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  invoiceId           Int?                @map("invoice_id")
+  name                String?             @db.VarChar
   description         String?
-  unitType            UnitTypes?            @map("unit_type")
+  unitType            UnitTypes?          @map("unit_type")
   amount              Int?
-  costPerUnit         Float?                @map("cost_per_unit")
-  costTotal           Float?                @map("cost_total")
-  discountPercent     Float?                @map("discount_percent")
-  vatPercent          Float?                @map("vat_percent")
+  costPerUnit         Float?              @map("cost_per_unit")
+  costTotal           Float?              @map("cost_total")
+  discountPercent     Float?              @map("discount_percent")
+  vatPercent          Float?              @map("vat_percent")
   custom_field_values CustomFieldValues[]
-  invoice             Invoices?             @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoice_service_invoice_id_fkey")
+  invoice             Invoices?           @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoice_service_invoice_id_fkey")
 
   @@map("invoice_items")
 }
 
 model Invoices {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
+  id                  Int                 @id @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
   description         String?
-  orderId             Int?                  @map("order_id")
-  clientId            Int?                  @map("client_id")
-  bankDetailId        Int?                  @map("bank_detail_id")
+  orderId             Int?                @map("order_id")
+  clientId            Int?                @map("client_id")
+  bankDetailId        Int?                @map("bank_detail_id")
   amount              Float?
-  leadId              Int?                  @map("lead_id")
-  isArchive           Boolean?              @default(false) @map("is_archive")
-  stageId             Int?                  @map("stage_id")
+  leadId              Int?                @map("lead_id")
+  isArchive           Boolean?            @default(false) @map("is_archive")
+  stageId             Int?                @map("stage_id")
   client_activity     ClientActivity[]
   custom_field_values CustomFieldValues[]
   invoice_activity    InvoiceActivity[]
   invoiceItems        InvoiceItems[]
-  bankDetail          BankDetails?          @relation(fields: [bankDetailId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  client              Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  lead                Leads?                @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoices_leads_id_fk")
-  order               Orders?               @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  stages              Stages?               @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  bankDetail          BankDetails?        @relation(fields: [bankDetailId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  client              Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  lead                Leads?              @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "invoices_leads_id_fk")
+  order               Orders?             @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stages              Stages?             @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   leadActivity        LeadActivity[]
   notes               Notes[]
   offerToInvoices     OfferToInvoices[]
@@ -108,25 +108,25 @@ model Invoices {
 }
 
 model Leads {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  name                String?               @db.VarChar
-  secondName          String?               @map("second_name") @db.VarChar
-  isArchive           Boolean?              @default(false) @map("is_archive")
-  clientConvertedId   Int?                  @map("client_converted_id")
-  stageId             Int?                  @map("stage_id")
-  clients             Clients[]
-  contacts            Contacts[]
+  id                Int                 @id @default(autoincrement())
+  createdAt         DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  name              String?             @db.VarChar
+  secondName        String?             @map("second_name") @db.VarChar
+  isArchive         Boolean?            @default(false) @map("is_archive")
+  clientConvertedId Int?                @map("client_converted_id")
+  stageId           Int?                @map("stage_id")
+  clients           Clients[]
+  contacts          Contacts[]
   customFieldValues CustomFieldValues[]
-  invoices            Invoices[]
-  leadActivity        LeadActivity[]
-  convertedClient     Clients?              @relation("leads_client_converted_idToclients", fields: [clientConvertedId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  stage               Stages?               @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  leadsToMedia        LeadsToMedia[]
-  leadsToNotes        LeadsToNotes[]
-  notes               Notes[]
-  offers              Offers[]
-  tasks               Tasks[]               @relation("tasks_lead_idTooffers")
+  invoices          Invoices[]
+  leadActivity      LeadActivity[]
+  convertedClient   Clients?            @relation("leads_client_converted_idToclients", fields: [clientConvertedId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stage             Stages?             @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  leadsToMedia      LeadsToMedia[]
+  leadsToNotes      LeadsToNotes[]
+  notes             Notes[]
+  offers            Offers[]
+  tasks             Tasks[]             @relation("tasks_lead_idTooffers")
 
   @@map("leads")
 }
@@ -197,24 +197,24 @@ model MediaToTask {
 }
 
 model Notes {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
+  id                  Int                 @id @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
   text                String?
-  clientId            Int?                  @map("client_id")
-  taskId              Int?                  @map("task_id")
-  leadId              Int?                  @map("lead_id")
-  orderId             Int?                  @map("order_id")
-  offerId             Int?                  @map("offer_id")
-  invoiceId           Int?                  @map("invoice_id")
+  clientId            Int?                @map("client_id")
+  taskId              Int?                @map("task_id")
+  leadId              Int?                @map("lead_id")
+  orderId             Int?                @map("order_id")
+  offerId             Int?                @map("offer_id")
+  invoiceId           Int?                @map("invoice_id")
   custom_field_values CustomFieldValues[]
   leadsToNotes        LeadsToNotes[]
   media               MediaToNotes[]
-  client              Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  invoice             Invoices?             @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  lead                Leads?                @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  offer               Offers?               @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  order               Orders?               @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  task                Tasks?                @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  client              Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoice             Invoices?           @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  lead                Leads?              @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  offer               Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  order               Orders?             @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  task                Tasks?              @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("notes")
 }
@@ -230,38 +230,38 @@ model OfferSubitems {
 }
 
 model OfferItems {
-  id                  Int                   @id(map: "offer_service_tasks_pkey") @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  offerId             Int?                  @map("offer_id")
-  name                String?               @db.VarChar
+  id                  Int                 @id(map: "offer_service_tasks_pkey") @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  offerId             Int?                @map("offer_id")
+  name                String?             @db.VarChar
   description         String?
-  timeAmountSec       Int?                  @map("time_amount_sec")
+  timeAmountSec       Int?                @map("time_amount_sec")
   priority            PriorityTypes?
   price               Float?
-  isRequired          Boolean?              @map("is_required")
+  isRequired          Boolean?            @map("is_required")
   custom_field_values CustomFieldValues[]
-  offer               Offers?               @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_tasks_offer_id_fkey")
+  offer               Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_tasks_offer_id_fkey")
   subItems            OfferSubitems[]
 
   @@map("offer_items")
 }
 
 model Offers {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  clientLastSeenTime  DateTime?             @map("client_last_seen_time") @db.Timestamp(6)
-  viewsCount          Int?                  @default(0) @map("views_count")
-  specialExpiredAt    DateTime?             @map("special_expired_at") @db.Timestamp(6)
+  id                  Int                 @id @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  clientLastSeenTime  DateTime?           @map("client_last_seen_time") @db.Timestamp(6)
+  viewsCount          Int?                @default(0) @map("views_count")
+  specialExpiredAt    DateTime?           @map("special_expired_at") @db.Timestamp(6)
   clarification       String?
-  name                String?               @db.VarChar
-  totalPrice          Float?                @map("total_price")
-  isArchive           Boolean?              @default(false) @map("is_archive")
-  leadId              Int?                  @map("lead_id")
-  clientId            Int?                  @map("client_id")
-  uuid                String?               @unique(map: "offers_uuid_unique") @db.Uuid
+  name                String?             @db.VarChar
+  totalPrice          Float?              @map("total_price")
+  isArchive           Boolean?            @default(false) @map("is_archive")
+  leadId              Int?                @map("lead_id")
+  clientId            Int?                @map("client_id")
+  uuid                String?             @unique(map: "offers_uuid_unique") @db.Uuid
   description         String?
-  offerNumber         String?               @map("offer_number") @db.VarChar
-  stageId             Int?                  @map("stage_id")
+  offerNumber         String?             @map("offer_number") @db.VarChar
+  stageId             Int?                @map("stage_id")
   client_activity     ClientActivity[]
   custom_field_values CustomFieldValues[]
   leadActivity        LeadActivity[]
@@ -270,30 +270,30 @@ model Offers {
   offerActivity       OfferActivity[]
   items               OfferItems[]
   offerToInvoices     OfferToInvoices[]
-  client              Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
-  lead                Leads?                @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_leads_id_fk")
-  stage               Stages?               @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  client              Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_clients_id_fk")
+  lead                Leads?              @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_leads_id_fk")
+  stage               Stages?             @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   orders              Orders[]
-  tasks               Tasks[]               @relation("tasks_offer_idTooffers")
+  tasks               Tasks[]             @relation("tasks_offer_idTooffers")
 
   @@map("offers")
 }
 
 model Orders {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  name                String?               @db.VarChar
-  clientId            Int?                  @map("client_id")
-  offerId             Int?                  @map("offer_id")
-  deadline            DateTime?             @db.Timestamp(6)
-  stageId             Int?                  @map("stage_id")
+  id                  Int                 @id @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  name                String?             @db.VarChar
+  clientId            Int?                @map("client_id")
+  offerId             Int?                @map("offer_id")
+  deadline            DateTime?           @db.Timestamp(6)
+  stageId             Int?                @map("stage_id")
   custom_field_values CustomFieldValues[]
   invoices            Invoices[]
   notes               Notes[]
   order_activity      OrderActivity[]
-  client              Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  offer               Offers?               @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  stages              Stages?               @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  client              Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  offer               Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stages              Stages?             @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   tasks               Tasks[]
 
   @@map("orders")
@@ -354,21 +354,21 @@ model TaskTemplates {
 }
 
 model Tasks {
-  id                  Int                   @id @default(autoincrement())
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamp(6)
-  orderId             Int?                  @map("order_id")
-  name                String?               @db.VarChar
+  id                  Int                 @id @default(autoincrement())
+  createdAt           DateTime?           @default(now()) @map("created_at") @db.Timestamp(6)
+  orderId             Int?                @map("order_id")
+  name                String?             @db.VarChar
   description         String?
-  deadline            DateTime?             @db.Timestamp(6)
-  timeLoggedSec       Int?                  @map("time_logged_sec")
-  timePlanSec         Int?                  @map("time_plan_sec")
-  isDone              Boolean?              @default(false) @map("is_done")
-  doneAt              DateTime?             @map("done_at") @db.Timestamp(6)
-  leadId              Int?                  @map("lead_id")
-  clientId            Int?                  @map("client_id")
-  offerId             Int?                  @map("offer_id")
-  invoiceId           Int?                  @map("invoice_id")
-  stageId             Int?                  @map("stage_id")
+  deadline            DateTime?           @db.Timestamp(6)
+  timeLoggedSec       Int?                @map("time_logged_sec")
+  timePlanSec         Int?                @map("time_plan_sec")
+  isDone              Boolean?            @default(false) @map("is_done")
+  doneAt              DateTime?           @map("done_at") @db.Timestamp(6)
+  leadId              Int?                @map("lead_id")
+  clientId            Int?                @map("client_id")
+  offerId             Int?                @map("offer_id")
+  invoiceId           Int?                @map("invoice_id")
+  stageId             Int?                @map("stage_id")
   order               Int?
   client_activity     ClientActivity[]
   custom_field_values CustomFieldValues[]
@@ -380,12 +380,12 @@ model Tasks {
   orderActivity       OrderActivity[]
   subTasks            SubTasks[]
   task_activity       TaskActivity[]
-  client              Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_clients_id_fk")
-  invoice             Invoices?             @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_invoices_id_fk")
-  lead                Leads?                @relation("tasks_lead_idTooffers", fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk")
-  offer               Offers?               @relation("tasks_offer_idTooffers", fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk2")
-  orderModel          Orders?               @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  stages              Stages?               @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  client              Clients?            @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_clients_id_fk")
+  invoice             Invoices?           @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_invoices_id_fk")
+  lead                Leads?              @relation("tasks_lead_idTooffers", fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk")
+  offer               Offers?             @relation("tasks_offer_idTooffers", fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "tasks_offers_id_fk2")
+  orderModel          Orders?             @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  stages              Stages?             @relation(fields: [stageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   timeEntries         TimeEntries[]
 
   @@map("tasks")
@@ -540,11 +540,11 @@ model Stages {
 }
 
 model CustomEnums {
-  id                       Int                     @id @default(autoincrement())
-  name                     String?                 @db.VarChar
-  order                    Int?
-  customFieldTemplateId Int? @map("custom_field_template_id")
-  customFieldValueId    Int? @map("custom_field_value_id")
+  id                    Int                   @id @default(autoincrement())
+  name                  String?               @db.VarChar
+  order                 Int?
+  customFieldTemplateId Int?                  @map("custom_field_template_id")
+  customFieldValueId    Int?                  @map("custom_field_value_id")
   customFieldTemplate   CustomFieldTemplates? @relation(fields: [customFieldTemplateId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   customFieldValue      CustomFieldValues?    @relation(fields: [customFieldValueId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
@@ -552,51 +552,65 @@ model CustomEnums {
 }
 
 model CustomFieldTemplates {
-  id                     Int                   @id @default(autoincrement())
-  updatedAt             DateTime?             @db.Timestamp(6) @map("updated_at")
-  availableEntityTypes EntityTypes[] @map("available_entity_types")
-  fieldType             FieldTypes? @map("field_type")
-  name                   String?               @db.VarChar
-  order                  Int?
-  isHidden              Boolean?              @default(false) @map("is_hidden")
-  isRequired            Boolean?              @default(false) @map("is_required")
-  customEnums           CustomEnums[]
+  id                   Int                 @id @default(autoincrement())
+  updatedAt            DateTime?           @map("updated_at") @db.Timestamp(6)
+  availableEntityTypes EntityTypes[]       @map("available_entity_types")
+  fieldType            FieldTypes?         @map("field_type")
+  name                 String?             @db.VarChar
+  order                Int?
+  isHidden             Boolean?            @default(false) @map("is_hidden")
+  isRequired           Boolean?            @default(false) @map("is_required")
+  customEnums          CustomEnums[]
   customFieldValues    CustomFieldValues[]
+  tableConstructors    TableConstructors[]
 
   @@map("custom_field_templates")
 }
 
 model CustomFieldValues {
-  id                       Int                     @id @default(autoincrement())
-  fieldType               FieldTypes? @map("field_type")
-  name                     String?                 @db.VarChar
-  order                    Int?
-  value                    Json?
-  isHidden                Boolean?                @default(false) @map("is_hidden")
+  id                    Int                   @id @default(autoincrement())
+  fieldType             FieldTypes?           @map("field_type")
+  name                  String?               @db.VarChar
+  order                 Int?
+  value                 Json?
+  isHidden              Boolean?              @default(false) @map("is_hidden")
+  customFieldTemplateId Int?                  @map("custom_field_template_id")
+  leadId                Int?                  @map("lead_id")
+  offerId               Int?                  @map("offer_id")
+  invoiceId             Int?                  @map("invoice_id")
+  clientId              Int?                  @map("client_id")
+  taskId                Int?                  @map("task_id")
+  orderId               Int?                  @map("order_id")
+  noteId                Int?                  @map("note_id")
+  offerItemId           Int?                  @map("offer_item_id")
+  invoiceItemId         Int?                  @map("invoice_item_id")
   isRequired            Boolean?              @default(false) @map("is_required")
-  customFieldTemplateId Int? @map("custom_field_template_id")
-  leadId                  Int? @map("lead_id")
-  offerId                 Int? @map("offer_id")
-  invoiceId               Int? @map("invoice_id")
-  clientId                Int? @map("client_id")
-  taskId                  Int? @map("task_id")
-  orderId                 Int? @map("order_id")
-  noteId                  Int? @map("note_id")
-  offerItemId            Int? @map("offer_item_id")
-  invoiceItemId          Int? @map("invoice_item_id")
-  customEnums             CustomEnums[]
-  client                  Clients?                @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  customEnums           CustomEnums[]
+  client                Clients?              @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   customFieldTemplate   CustomFieldTemplates? @relation(fields: [customFieldTemplateId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  invoice                 Invoices?               @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  invoiceItem            InvoiceItems?           @relation(fields: [invoiceItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  lead                    Leads?                  @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  note                    Notes?                  @relation(fields: [noteId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  offer                   Offers?                 @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  offerItem              OfferItems?             @relation(fields: [offerItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  orderModel                   Orders?                 @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  task                    Tasks?                  @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoice               Invoices?             @relation(fields: [invoiceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoiceItem           InvoiceItems?         @relation(fields: [invoiceItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  lead                  Leads?                @relation(fields: [leadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  note                  Notes?                @relation(fields: [noteId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  offer                 Offers?               @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  offerItem             OfferItems?           @relation(fields: [offerItemId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  orderModel            Orders?               @relation(fields: [orderId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  task                  Tasks?                @relation(fields: [taskId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("custom_field_values")
+}
+
+model TableConstructors {
+  id                    Int                  @id @default(autoincrement())
+  customFieldTemplateId Int                  @map("custom_field_template_id")
+  customOrder           Int?                 @map("custom_order")
+  tableType             TableTypes?          @map("table_type")
+  columnWidth           Float?               @map("column_width")
+  customFieldKey        String?              @map("custom_field_key") @db.VarChar
+  columnName            String?              @map("column_name") @db.VarChar
+  customFieldTemplate   CustomFieldTemplates @relation(fields: [customFieldTemplateId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("table_constructors")
 }
 
 enum ClientTypes {
@@ -739,4 +753,15 @@ enum FieldTypes {
   DATE_ARR
 
   @@map("field_types")
+}
+
+enum TableTypes {
+  MAIN_OFFERS
+  MAIN_LEADS
+  MAIN_CONTACTS
+  MAIN_INVOICES
+  MAIN_ORDERS
+  MAIN_TASKS
+
+  @@map("table_types")
 }

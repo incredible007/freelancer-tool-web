@@ -14,9 +14,11 @@ export function useUpdateCustomValues(customValues: CustomFieldValueModel[]): Us
 
     useEffect(() => {
         setValueDto(
-            customValues.map(i => ({
-                ...i,
-            }))
+            customValues
+                .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+                .map(i => ({
+                    ...i,
+                }))
         )
     }, [customValues])
 

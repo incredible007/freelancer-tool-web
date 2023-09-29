@@ -8,6 +8,12 @@ export default async function handler(
 ) {
     const fetch: FetchDto | undefined = req.body.fetch
 
+    const columnTemplates = await prisma.tableConstructors.findMany({
+        where: {
+            tableType: 'MAIN_LEADS'
+        }
+    })
+
     const leads = await prisma.leads.findMany({
         ...fetch,
         where: {
@@ -19,25 +25,20 @@ export default async function handler(
             createdAt: 'desc'
         },
         include: {
-            offers: {
-                where: {
-                    NOT: {
-                        isArchive: true
-                    }
-                },
-                take: 10
-            },
-            tasks: {
-                include: {
-                    subTasks: true
-                },
-                take: 10
-            },
             stage: true,
-            customFieldValues: true
+            customFieldValues: {
+                where: {
+                    customFieldTemplateId: {
+                        in: [
+                            ...columnTemplates
+                                .map(i => i.customFieldTemplateId)
+                                .filter(i => i !== undefined && i !== null && i) as number[]
+                        ]
+                    }
+                }
+            }
         }
     })
-
 
     res
         .status(200)

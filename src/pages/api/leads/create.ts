@@ -38,8 +38,6 @@ export default async function handler(
             }
         },
         include: {
-            offers: true,
-            contacts: true,
             stage: true,
             customFieldValues: true
         }
