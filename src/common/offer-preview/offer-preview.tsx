@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {OfferTabs} from "@/common/offer-preview/offer-tabs";
 import VStack from "@/components/layouts/vstack/v-stack";
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 import {shallow} from "zustand/shallow";
 import {AnimatePresence} from "framer-motion";
 import SystemNotificationModal from "@/components/system-notification-modal/system-notification-modal";
@@ -14,6 +14,7 @@ import Header from "@/common/offer-preview/header/header";
 import ConfirmModal from "@/components/confirm-modal/confirm-modal";
 import CreateTaskModal from "@/components/create-task-modal/create-task-modal";
 import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal";
+import UpdateOfferItemModal from "@/components/UpdateOfferItemModal/UpdateOfferItemModal";
 
 const OfferPreview = () => {
 
@@ -23,15 +24,19 @@ const OfferPreview = () => {
         isPreviewModalActive,
         dismissPreview,
         isFetching,
-        isCreateServiceTaskActive,
-        dismissCreateServiceTask,
-        createServiceTask,
-        isConfirmDeleteServiceActive,
-        dismissDestroyService,
-        destroyService,
+        isCreateOfferItemActive,
+        dismissCreateOfferItem,
+        createOfferItem,
+        isConfirmDeleteOfferItemActive,
+        dismissDestroyOfferItem,
+        destroyOfferItem,
         isCreateTaskActive,
         dismissCreateTask,
-        createTask
+        createTask,
+        isUpdateOfferItemActive,
+        updateOfferItemModel,
+        updateOfferItem,
+        dismissUpdateOfferItem
     } = useOfferPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<OfferTabs>(OfferTabs.INFO)
@@ -100,17 +105,24 @@ const OfferPreview = () => {
             />
 
             <CreateOfferItemModal
-                isActive={isCreateServiceTaskActive}
-                onCreate={createServiceTask}
-                onDismiss={dismissCreateServiceTask}
+                isActive={isCreateOfferItemActive}
+                onCreate={createOfferItem}
+                onDismiss={dismissCreateOfferItem}
             />
 
             <ConfirmModal
                 title={'Подтвердите удаление'}
                 description={'Описание'}
-                isConfirmActive={isConfirmDeleteServiceActive}
-                onDismiss={dismissDestroyService}
-                onConfirm={destroyService}
+                isConfirmActive={isConfirmDeleteOfferItemActive}
+                onDismiss={dismissDestroyOfferItem}
+                onConfirm={destroyOfferItem}
+            />
+
+            <UpdateOfferItemModal
+                isActive={isUpdateOfferItemActive}
+                initialDto={updateOfferItemModel}
+                onUpdate={updateOfferItem}
+                onDismiss={dismissUpdateOfferItem}
             />
         </>
     );

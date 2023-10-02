@@ -1,5 +1,5 @@
 import {LeadModel} from "@/data/models/lead/lead.model";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 
 export interface NoteModel {
     id: number

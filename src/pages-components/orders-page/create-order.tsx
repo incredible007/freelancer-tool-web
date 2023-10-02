@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import classes from "./orders.module.css";
 import {shallow} from "zustand/shallow";
 import {useOrdersStore} from "@/store/use-orders.store";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {CreateOrderDto} from "@/data/dto/orders/create-order.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";

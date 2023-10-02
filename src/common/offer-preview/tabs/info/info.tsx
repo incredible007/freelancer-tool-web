@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {shallow} from "zustand/shallow";
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 import {LeadModel} from "@/data/models/lead/lead.model";
 import {ClientModel} from "@/data/models/client.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
@@ -37,10 +37,13 @@ const Info = () => {
         updateSubtask,
         offerTasks,
         updateOffer,
-        onShowCreateServiceTask,
-        onDestroyService,
+        onCreateOfferItem,
+        onDestroyOfferItem,
         updateTaskOrder,
-        updateSubtasksOrder
+        updateSubtasksOrder,
+        updateOfferItemsOrder,
+        updateOfferSubItemsOrder,
+        onUpdateOfferItem
     } = useOfferPreviewStore(state => state, shallow)
 
     const {
@@ -51,6 +54,11 @@ const Info = () => {
         orderedValues,
         onReorder
     } = useUpdateOrder(offerTasks, updateTaskOrder)
+
+    const {
+        orderedValues: orderedOfferItems,
+        onReorder: onReorderOfferItems
+    } = useUpdateOrder(offer?.items ?? [], updateOfferItemsOrder)
 
     const [taskExpanded, setTaskExpanded] = useState(false)
 
@@ -246,24 +254,44 @@ const Info = () => {
                                 />
                                 <IconButton
                                     type={IconButtonType.CREATE}
-                                    onClick={onShowCreateServiceTask}
+                                    onClick={onCreateOfferItem}
                                 />
                             </HStack>
                         </HStack>
 
                         {
-                            (offer?.items && offer?.items?.length !== 0) ?
-                                offer?.items?.map(i => (
-                                    <OfferItem
-                                        title={i.name}
-                                        description={i.description}
-                                        amount={i.price}
-                                        timeEstimationSec={i.timeAmountSec}
-                                        subtasks={i.subItems?.map(s => s.name ?? '')}
-                                        key={i.id}
-                                        onDestroy={() => onDestroyService(i)}
-                                    />
-                                ))
+                            (orderedOfferItems.length !== 0) ?
+                                <Reorder.Group
+                                    onReorder={onReorderOfferItems}
+                                    values={orderedOfferItems}
+                                    style={{display: 'flex', gap: 20, flexWrap: 'nowrap', flexDirection: 'column' }}
+                                    axis="y"
+                                    as='div'
+                                >
+                                    {
+                                        orderedOfferItems.map(i => (
+                                            <Reorder.Item
+                                                value={i}
+                                                key={i.id}
+                                                dragElastic={0.1}
+                                                id={`${i.id}`}
+                                                as='div'
+                                            >
+                                                <OfferItem
+                                                    title={i.name}
+                                                    description={i.description}
+                                                    amount={i.price}
+                                                    timeEstimationSec={i.timeAmountSec}
+                                                    subtasks={i.subItems}
+                                                    key={i.id}
+                                                    onDestroy={() => onDestroyOfferItem(i)}
+                                                    onUpdateSubItemsOrder={updateOfferSubItemsOrder}
+                                                    onPreviewClicked={() => onUpdateOfferItem(i)}
+                                                />
+                                            </Reorder.Item>
+                                        ))
+                                    }
+                                </Reorder.Group>
                                 :
                                 <EmptyOffer/>
                         }

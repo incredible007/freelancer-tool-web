@@ -3,7 +3,7 @@ import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
 import classes from './create-invoice-modal.module.css'
 import {ClientModel} from "@/data/models/client.model";
 import {LeadModel} from "@/data/models/lead/lead.model";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {BankDetailModel} from "@/data/models/bank-detail.model";
 import {CreateInvoiceItemDto} from "@/data/dto/invoices/create-invoice-item.dto";
 import FullscreenModal from "@/components/fullscreen-modal/fullscreen-modal";

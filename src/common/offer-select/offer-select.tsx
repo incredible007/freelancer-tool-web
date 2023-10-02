@@ -6,7 +6,7 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import HStack from "@/components/layouts/hstack/h-stack";
 import {AnimatePresence, motion} from "framer-motion";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 
 interface OfferSelectProps {

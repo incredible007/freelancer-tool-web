@@ -14,7 +14,7 @@ import {TaskModel} from "@/data/models/task.model";
 import {CreateTaskDto} from "@/data/dto/task/create-task.dto";
 import {LeadActivityModel} from "@/data/models/lead/lead-activity.model";
 import {InvoiceModel} from "@/data/models/invoice.model";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";

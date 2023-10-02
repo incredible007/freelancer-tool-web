@@ -6,7 +6,7 @@ import VStack from "@/components/layouts/vstack/v-stack";
 import classes from "@/common/offer-preview/offer-preview.module.css";
 import {prettyDateTime} from "@/utils/date-formatter";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 import {shallow} from "zustand/shallow";
 
 interface HeaderProps {

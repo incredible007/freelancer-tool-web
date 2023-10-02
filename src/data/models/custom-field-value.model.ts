@@ -6,8 +6,8 @@ import {InvoiceModel} from "@/data/models/invoice.model";
 import {InvoiceItemModel} from "@/data/models/invoice-item.model";
 import {LeadModel} from "@/data/models/lead/lead.model";
 import {NoteModel} from "@/data/models/note.model";
-import {OfferModel} from "@/data/models/offer.model";
-import {OfferItemModel} from "@/data/models/offer-item.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
+import {OfferItemModel} from "@/data/models/offer/offer-item.model";
 import {OrderModel} from "@/data/models/order.model";
 import {TaskModel} from "@/data/models/task.model";
 

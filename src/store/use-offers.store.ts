@@ -7,8 +7,8 @@ import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
-import {OfferModel} from "@/data/models/offer.model";
-import {OfferCommentModel} from "@/data/models/offer-comment.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
+import {OfferCommentModel} from "@/data/models/offer/offer-comment.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 

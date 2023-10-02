@@ -1,4 +1,4 @@
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {NoteModel} from "@/data/models/note.model";
 import {ContactModel} from "@/data/models/contact.model";
 import {InvoiceModel} from "@/data/models/invoice.model";

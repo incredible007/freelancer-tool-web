@@ -13,7 +13,7 @@ import EmptyInvoices from "@/components/empty-invoices/empty-invoices";
 import EmptyActivity from "@/components/empty-activity/empty-activity";
 import EmptyOffer from "@/components/empty-offers/empty-offer";
 import TaskItem from "@/components/task-item/task-item";
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 import {ContextItemDto, ContextMultiSelect, HStack, ProgressBar, VStack} from "@trcitw/stardev-uikit-lib";
 import {StageTypes} from "@/data/enums/stage-types";
 import {useBaseStore} from "@/store/use-base.store";

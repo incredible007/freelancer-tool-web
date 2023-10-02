@@ -2,34 +2,44 @@ import React, {FC, useEffect, useState} from 'react';
 import classes from './offer-item.module.css'
 import HStack from "@/components/layouts/hstack/h-stack";
 import VStack from "@/components/layouts/vstack/v-stack";
-import {AnimatePresence, motion, useDragControls } from "framer-motion";
+import {AnimatePresence, motion, Reorder} from "framer-motion";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import {FormatMoney} from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
+import {UpdateOfferSubItemDto} from "@/data/dto/offer/update-offer-sub-item.dto";
+import useUpdateOrder from "@/hooks/use-update-order";
+import {OfferSubItemModel} from "@/data/models/offer/offer-sub-item.model";
 
 interface ServiceItemProps {
     title?: string
     description?: string
     amount?: number
     timeEstimationSec?: number
-    subtasks?: string[]
+    subtasks?: OfferSubItemModel[]
     initExpanded?: boolean
     onPreviewClicked?: () => void
     onDestroy?: () => void
+    onUpdateSubItemsOrder?: (arr: UpdateOfferSubItemDto[]) => void
 }
 
 const OfferItem: FC<ServiceItemProps> = ({
-                                               title,
-                                               description,
-                                               amount,
-                                               timeEstimationSec = 0,
-                                               subtasks = [],
-                                               initExpanded,
-                                               onDestroy,
-                                               onPreviewClicked = () => {}
-                                           }) => {
+                                             title,
+                                             description,
+                                             amount,
+                                             timeEstimationSec = 0,
+                                             subtasks = [],
+                                             initExpanded,
+                                             onDestroy,
+                                             onPreviewClicked = () => {},
+                                             onUpdateSubItemsOrder = () => {}
+                                         }) => {
 
     const [expanded, setExpanded] = useState(false)
+
+    const {
+        orderedValues,
+        onReorder
+    } = useUpdateOrder(subtasks, onUpdateSubItemsOrder)
 
     useEffect(() => {
         setExpanded(initExpanded ?? false)
@@ -57,7 +67,6 @@ const OfferItem: FC<ServiceItemProps> = ({
         <>
             <div
                 className={classes.wrapper}
-                onClick={() => setExpanded(!expanded)}
             >
                 <HStack
                     width={'100%'}
@@ -113,19 +122,38 @@ const OfferItem: FC<ServiceItemProps> = ({
 
                             {
                                 subtasks.length > 0 ?
-                                    <VStack
-                                        gap={5}
+                                    <Reorder.Group
+                                        onReorder={onReorder}
+                                        values={orderedValues}
+                                        style={{display: 'flex', gap: 20, flexWrap: 'nowrap', flexDirection: 'column' }}
+                                        axis="y"
+                                        as='div'
                                     >
-                                        {
-                                            subtasks.map((i, index) => (
-                                                <label
-                                                    className={classes.subtaskName}
-                                                >
-                                                    { `${index + 1}. ${i}` }
-                                                </label>
-                                            ))
-                                        }
-                                    </VStack>
+                                        <VStack
+                                            gap={5}
+                                            horizontalAlign={'flex-start'}
+                                        >
+                                            {
+                                                orderedValues.map((i, index) => (
+                                                    <Reorder.Item
+                                                        value={i}
+                                                        key={i.id}
+                                                        dragElastic={0.1}
+                                                        id={`${i.id}`}
+                                                        as='div'
+                                                    >
+                                                        <div>
+                                                            <label
+                                                                className={classes.subtaskName}
+                                                            >
+                                                                { `${index + 1}. ${i.name}` }
+                                                            </label>
+                                                        </div>
+                                                    </Reorder.Item>
+                                                ))
+                                            }
+                                        </VStack>
+                                    </Reorder.Group>
                                     :
                                     <label
                                         className={classes.subtaskName}

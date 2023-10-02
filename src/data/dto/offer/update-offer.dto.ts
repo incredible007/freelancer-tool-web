@@ -1,4 +1,4 @@
-import {UpdateOfferServiceTaskDto} from "@/data/dto/offer/update-offer-service-task.dto";
+import {UpdateOfferItemDto} from "@/data/dto/offer/update-offer-item.dto";
 
 export interface UpdateOfferDto {
     id: number
@@ -10,5 +10,5 @@ export interface UpdateOfferDto {
     specialExpiredAt?: Date
     stageId?: number
 
-    offerServiceTasks?: UpdateOfferServiceTaskDto[]
+    offerServiceTasks?: UpdateOfferItemDto[]
 }

@@ -4,14 +4,58 @@ import {BASE_URL} from "@/data";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
-import {OfferModel} from "@/data/models/offer.model";
-import {OfferCommentModel} from "@/data/models/offer-comment.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
+import {OfferCommentModel} from "@/data/models/offer/offer-comment.model";
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
-import {OfferItemModel} from "@/data/models/offer-item.model";
+import {OfferItemModel} from "@/data/models/offer/offer-item.model";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
+import {UpdateOfferItemDto} from "@/data/dto/offer/update-offer-item.dto";
+import {UpdateOfferSubItemDto} from "@/data/dto/offer/update-offer-sub-item.dto";
 
 export class OffersRepository {
+
+    static async updateOfferItem(dto: UpdateOfferItemDto) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/update-offer-item`,
+        }
+        const response = await axios.request<OfferItemModel>(config)
+        return response.data
+    }
+
+    static async updateOfferSubItemsOrder(dto: UpdateOfferSubItemDto[]) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/update-offer-sub-items-order`,
+        }
+        const response = await axios.request<OfferItemModel[]>(config)
+        return response.data
+    }
+
+    static async updateOfferItemsOrder(dto: UpdateOfferItemDto[]) {
+        const config: AxiosRequestConfig = {
+            headers: {
+            },
+            data: {
+                dto
+            },
+            method: 'post',
+            url: `${BASE_URL}/offers/update-offer-items-order`,
+        }
+        const response = await axios.request<OfferItemModel[]>(config)
+        return response.data
+    }
 
     static async searchOffers(searchValue: string) {
         const config: AxiosRequestConfig = {

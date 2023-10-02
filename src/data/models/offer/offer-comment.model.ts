@@ -1,4 +1,4 @@
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 
 export interface OfferCommentModel {
     id: number

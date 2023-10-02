@@ -1,12 +1,12 @@
 import React, {FC} from 'react';
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import {prettyDateTime} from "@/utils/date-formatter";
 import {useOffersStore} from "@/store/use-offers.store";
 import {shallow} from "zustand/shallow";
 import LabelButton from "@/components/buttons/label-button/label-button";
 import {motion} from 'framer-motion'
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 import {useBaseStore} from "@/store/use-base.store";
 import {StageTypes} from "@/data/enums/stage-types";
 import {ProgressBar} from "@trcitw/stardev-uikit-lib";

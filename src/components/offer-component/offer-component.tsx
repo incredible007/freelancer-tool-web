@@ -4,7 +4,7 @@ import {FormatMoney} from "format-money-js";
 import {FormatMoneyParse} from "format-money-js/src/format-money";
 import VStack from "@/components/layouts/vstack/v-stack";
 import {prettyDateTime} from "@/utils/date-formatter";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 
 interface OfferComponentProps {
     offer: OfferModel

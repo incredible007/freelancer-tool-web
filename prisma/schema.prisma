@@ -220,11 +220,12 @@ model Notes {
 }
 
 model OfferSubitems {
-  id        Int         @id(map: "offer_service_subtasks_pkey") @default(autoincrement())
-  createdAt DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
-  itemId    Int?        @map("item_id")
-  name      String?     @db.VarChar
-  item      OfferItems? @relation(fields: [itemId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_subtasks_offer_service_task_if_fkey")
+  id           Int         @id(map: "offer_service_subtasks_pkey") @default(autoincrement())
+  createdAt    DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
+  itemId       Int?        @map("item_id")
+  name         String?     @db.VarChar
+  order Int? @map("custom_order")
+  item         OfferItems? @relation(fields: [itemId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_subtasks_offer_service_task_if_fkey")
 
   @@map("offer_sub_items")
 }
@@ -239,7 +240,8 @@ model OfferItems {
   priority            PriorityTypes?
   price               Float?
   isRequired          Boolean?            @map("is_required")
-  custom_field_values CustomFieldValues[]
+  order Int? @map("custom_order")
+  customFieldValues CustomFieldValues[]
   offer               Offers?             @relation(fields: [offerId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offer_service_tasks_offer_id_fkey")
   subItems            OfferSubitems[]
 

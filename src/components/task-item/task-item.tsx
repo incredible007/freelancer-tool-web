@@ -35,18 +35,19 @@ const TaskItem: FC<TaskItemProps> = ({
     const [expanded, setExpanded] = useState(false)
     const [subtasks, setSubtask] = useState<SubtaskModel[]>([])
 
+    useEffect(() => {
+        setExpanded(initExpanded ?? false)
+        // setSubtask(
+        //     (task.subTasks ?? [])
+        //         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        // )
+        setSubtask(task.subTasks ?? [])
+    }, [task])
+
     const {
         orderedValues,
         onReorder
     } = useUpdateOrder(subtasks, onUpdateSubtasksOrder)
-
-    useEffect(() => {
-        setExpanded(initExpanded ?? false)
-        setSubtask(
-            (task.subTasks ?? [])
-                .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        )
-    }, [task])
 
     const onAppendSubTask = (name: string) => {
         const newTask = {

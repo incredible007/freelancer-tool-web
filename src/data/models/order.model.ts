@@ -1,5 +1,5 @@
 import {ClientModel} from "@/data/models/client.model";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 
 export interface OrderModel {
     id: number

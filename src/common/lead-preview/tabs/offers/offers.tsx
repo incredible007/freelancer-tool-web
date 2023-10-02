@@ -9,10 +9,10 @@ import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";
-import {OfferModel} from "@/data/models/offer.model";
+import {OfferModel} from "@/data/models/offer/offer.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import classes from "./offers.module.css";
-import {useOfferPreviewStore} from "@/store/use-offer-preview.store";
+import {useOfferPreviewStore} from "@/store/offer-preview/use-offer-preview.store";
 
 const Offers = () => {
 
