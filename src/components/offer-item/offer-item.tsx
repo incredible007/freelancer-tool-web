@@ -9,6 +9,7 @@ import {FormatMoneyParse} from "format-money-js/src/format-money";
 import {UpdateOfferSubItemDto} from "@/data/dto/offer/update-offer-sub-item.dto";
 import useUpdateOrder from "@/hooks/use-update-order";
 import {OfferSubItemModel} from "@/data/models/offer/offer-sub-item.model";
+import {CreateOfferSubItemDto} from "@/data/dto/offer/create-offer-sub-item.dto";
 
 interface ServiceItemProps {
     title?: string

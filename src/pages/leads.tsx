@@ -28,7 +28,8 @@ const Leads = () => {
         selectedLeads,
         isCreateModelActive,
         dismissCreate,
-        createLead
+        createLead,
+        fetchNextLeadsBatch
     } = useLeadsStore(state => state, shallow)
 
     const [searchSearchValue, setSearchValue] = useState('')
@@ -39,6 +40,12 @@ const Leads = () => {
 
     const searchFunc = (value: string) => {
         setSearchValue(value)
+    }
+
+    function handleScroll(_: any, e: any) {
+        if (e.target.scrollHeight - (e.target.scrollTop + window.innerHeight) < 300 && !isBatching && !isLastBatch) {
+            fetchNextLeadsBatch()
+        }
     }
 
     return (
@@ -66,6 +73,7 @@ const Leads = () => {
             <OverlayScrollbarsComponent
                 options={ { scrollbars: { autoHide: 'scroll' } } }
                 defer
+                events={ { scroll: handleScroll } }
             >
                 <VStack
                     padding={'30px 30px 30px 367px'}

@@ -3,12 +3,15 @@ import classes from './create-lead-modal.module.css'
 import {useBaseStore} from "@/store/use-base.store";
 import {shallow} from "zustand/shallow";
 import {EntityTypes} from "@/data/enums/entity-types";
-import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {FullscreenModal, PrimaryButton} from "@trcitw/stardev-uikit-lib";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
 import TemplateField from "@/components/template-field/template-field";
+import {makeId, makeNumberId} from "@/utils/make-id";
+import {Reorder} from "framer-motion";
+import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
+import useUpdateOrder from "@/hooks/use-update-order";
 
 interface CreateLeadModalProps {
     isCreateModelActive?: boolean
@@ -26,13 +29,15 @@ const CreateLeadModal: FC<CreateLeadModalProps> = ({
         fieldTemplates
     } = useBaseStore(state => state, shallow)
 
-    const leadFields = useMemo(() => {
-        return fieldTemplates.filter(i => i.availableEntityTypes?.find(f => f === EntityTypes.LEAD) !== undefined)
-    }, [fieldTemplates])
+    const leadFields = useMemo(
+        () => fieldTemplates.filter(i => i.availableEntityTypes?.find(f => f === EntityTypes.LEAD) !== undefined),
+        [fieldTemplates]
+    )
 
     const {
         values,
-        updateValue
+        updateValue,
+        updateValues
     } = useCreateCustomValues(leadFields)
 
     const createLeadFunc = () => {
@@ -41,6 +46,7 @@ const CreateLeadModal: FC<CreateLeadModalProps> = ({
         }
         createLead(dto)
     }
+
 
 
     return (
@@ -64,19 +70,32 @@ const CreateLeadModal: FC<CreateLeadModalProps> = ({
                         { 'Создание лида' }
                     </label>
 
-                    <VStack gap={20}>
+                    <Reorder.Group
+                        style={{display: 'flex', gap: 10, flexWrap: 'nowrap', flexDirection: 'column' }}
+                        onReorder={updateValues}
+                        values={values}
+                        axis="y"
+                        as='div'
+                    >
                         {
                             values.map((i, index) => (
-                                <TemplateField
-                                    key={index}
-                                    type={i.fieldType}
-                                    hint={i.name}
-                                    value={i.value}
-                                    onUpdate={val => updateValue(val, index)}
-                                />
+                                <Reorder.Item
+                                    dragElastic={0.1}
+                                    value={i}
+                                    key={i.key}
+                                    as='div'
+                                >
+                                    <TemplateField
+                                        key={index}
+                                        type={i.fieldType}
+                                        hint={i.name}
+                                        value={i.value}
+                                        onUpdate={val => updateValue(val, index, i.order)}
+                                    />
+                                </Reorder.Item>
                             ))
                         }
-                    </VStack>
+                    </Reorder.Group>
 
                     <PrimaryButton
                         text={'Создать лид'}

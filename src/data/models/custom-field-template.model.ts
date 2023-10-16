@@ -4,7 +4,7 @@ import {CustomEnumModel} from "@/data/models/custom-enum.model";
 import {CustomFieldValueModel} from "@/data/models/custom-field-value.model";
 
 export interface CustomFieldTemplateModel {
-    id: number
+    readonly id: number
     updatedAt?: Date
     availableEntityTypes?: EntityTypes[]
     fieldType?: FieldTypes

@@ -9,7 +9,7 @@ export default async function handler(
     const dto: UpdateOfferDto | undefined = req.body
 
     await prisma.$transaction([
-        ...dto?.offerServiceTasks?.map(t => (
+        ...dto?.items?.map(t => (
             prisma.offerItems.update({
                 where: {
                     id: t.id
@@ -21,8 +21,8 @@ export default async function handler(
             })
         )) ?? [],
 
-        ...dto?.offerServiceTasks
-            ?.map(i => i.offerServiceSubtasks ?? [])
+        ...dto?.items
+            ?.map(i => i.subItems ?? [])
             .flat()
             .map(s => (
             prisma.offerSubitems.update({

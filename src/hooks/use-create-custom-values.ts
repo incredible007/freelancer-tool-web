@@ -1,41 +1,60 @@
 import {CreateCustomFieldValueDto} from "@/data/dto/custom-field-values/create-custom-field-value.dto";
 import {useEffect, useState} from "react";
 import {CustomFieldTemplateModel} from "@/data/models/custom-field-template.model";
+import {makeNumberId} from "@/utils/make-id";
 
-
-interface UseFieldTemplateReturn {
-    values: CreateCustomFieldValueDto[]
-    updateValue: (value: string | number | boolean | undefined, fieldIndex: number) => void
+interface UseHook extends CreateCustomFieldValueDto {
+    key: number | string
 }
 
-export function useCreateCustomValues(fieldTemplates: CustomFieldTemplateModel[]): UseFieldTemplateReturn {
+interface UseFieldTemplateReturn {
+    values: UseHook[]
+    updateValue: (value: string | number | boolean | undefined, fieldIndex: number, order?: number) => void
+    updateValues: (arr: UseHook[]) => void
+}
 
-    const [valueDto, setValueDto] = useState<CreateCustomFieldValueDto[]>([])
+export function useCreateCustomValues(fieldTemplates: CustomFieldTemplateModel[], sort?: 'asc' | 'desc'): UseFieldTemplateReturn {
+
+    const [values, setValues] = useState<UseHook[]>([])
 
     useEffect(() => {
-        setValueDto(
+        setValues(
             fieldTemplates
-                .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+                .sort((a, b) => (sort ?? 'asc') === 'asc' ? (a.order ?? 0) - (b.order ?? 0) : (b.order ?? 0) - (a.order ?? 0))
                 .map(i => ({
                     ...i,
+                    key: makeNumberId(),
                     value: '',
                     customFieldTemplateId: i.id
                 }))
         )
     }, [fieldTemplates])
 
-    const updateCustomFieldValue = (value: string | number | boolean | undefined, fieldIndex: number) => {
-        const dto: CreateCustomFieldValueDto = {
-            ...valueDto.at(fieldIndex),
+    const updateValue = (value: string | number | boolean | undefined, fieldIndex: number) => {
+        const findVal = values.at(fieldIndex)
+        if (!findVal) return
+        const dto: UseHook = {
+            ...findVal,
             value: value
         }
-        setValueDto([
-            ...valueDto.map((i, index) => index === fieldIndex ? dto : i)
-        ])
+        setValues(
+            values
+                .sort((a, b) => (sort ?? 'asc') === 'asc' ? (a.order ?? 0) - (b.order ?? 0) : (b.order ?? 0) - (a.order ?? 0))
+                .map((i, index) => index === fieldIndex ? dto : i)
+        )
+    }
+
+    const updateValues = (arr: UseHook[]) => {
+        const update = arr.map((i, index) => ({
+            ...i,
+            order: index + 1
+        }))
+        setValues(update)
     }
 
     return {
-        values: valueDto,
-        updateValue: updateCustomFieldValue
+        values: values,
+        updateValue: updateValue,
+        updateValues: updateValues
     }
 }

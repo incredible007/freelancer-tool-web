@@ -1,13 +1,13 @@
 import {useEffect, useState} from "react";
 
-interface UseUpdateOrderReturn<T extends { id: number, order?: number }> {
+interface UseUpdateOrderReturn<T extends { order?: number }> {
     orderedValues: T[]
     onReorder: (arr: T[]) => void
 }
 
-export default function useUpdateOrder<T extends { id: number, order?: number }>(
+export default function useUpdateOrder<T extends { order?: number }>(
     values: T[],
-    onUpdate: (val: T[]) => void,
+    onUpdate?: (val: T[]) => void,
     delay?: number,
     sort?: 'asc' | 'desc'
 ): UseUpdateOrderReturn<T> {
@@ -22,9 +22,7 @@ export default function useUpdateOrder<T extends { id: number, order?: number }>
     useEffect(() => {
         if (!didStartReordering) return
         const handler = setTimeout(() => {
-            onUpdate(sortValues)
-            // console.log('onUpdate reorder async')
-            // console.log(sortValues.length)
+            if (onUpdate) onUpdate(sortValues)
         }, delay ?? 1_200)
 
         return () => {

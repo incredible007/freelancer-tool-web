@@ -10,5 +10,5 @@ export interface UpdateOfferDto {
     specialExpiredAt?: Date
     stageId?: number
 
-    offerServiceTasks?: UpdateOfferItemDto[]
+    items?: UpdateOfferItemDto[]
 }

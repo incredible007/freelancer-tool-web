@@ -5,7 +5,7 @@ import MainTh from "@/components/main-th/main-th";
 import MainCheckbox from "@/components/main-checkbox/main-checkbox";
 import {prettyDateTime} from "@/utils/date-formatter";
 import LabelButton from "@/components/buttons/label-button/label-button";
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {makeId} from "@/utils/make-id";
 import {SystemNotificationType} from "@/data/enums/system-notification-type";

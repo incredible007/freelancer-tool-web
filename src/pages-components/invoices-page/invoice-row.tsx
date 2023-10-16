@@ -5,7 +5,7 @@ import {useInvoicesStore} from "@/store/use-invoices.store";
 import {shallow} from "zustand/shallow";
 import {prettyDateTime} from "@/utils/date-formatter";
 import LabelButton from "@/components/buttons/label-button/label-button";
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 
 interface InvoiceRowProps {
     invoice: InvoiceModel

@@ -32,6 +32,7 @@ interface LeadsStoreState extends BaseInterface {
     updateLeadSelection: (lead: LeadModel) => void
 
     fetchLeads: () => void
+    fetchNextLeadsBatch: () => void
     fetchLeadComments: () => void
     destroyLeads: () => void
     createLead: (dto: CreateLeadDto) => void
@@ -109,6 +110,22 @@ export const useLeadsStore = create(
                     })
                 }
                 set({ isFetching: false })
+            },
+            fetchNextLeadsBatch: async () => {
+                set({ isBatching: true })
+                try {
+                    const res = await LeadsRepository.fetchLeads({ take: get().batchSize, skip: get().leads.length })
+                    set({
+                        isLastBatch: res.length < get().batchSize,
+                        leads: [...get().leads, ...res]
+                    })
+                } catch (e) {
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    set({
+                        messages: [...get().messages, failure]
+                    })
+                }
+                set({ isBatching: false })
             },
             destroyLeads: async () => {
                 try {

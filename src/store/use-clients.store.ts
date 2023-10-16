@@ -127,7 +127,7 @@ export const useClientsStore = create(
                     })
                 }
             },
-            createClient: async (dto: CreateLeadDto) => {
+            createClient: async (dto) => {
                 try {
                     const res = await ClientsRepository.createClient(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }

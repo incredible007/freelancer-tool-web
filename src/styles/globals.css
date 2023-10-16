@@ -76,6 +76,7 @@ tr {
 tr:hover {
     background-color: #F4F4F4;
     transition: 0.3s;
+    cursor: pointer;
 }
 
 /*td:first-child,*/

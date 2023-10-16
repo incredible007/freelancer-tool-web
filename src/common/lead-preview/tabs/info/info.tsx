@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import React, {useEffect, useMemo, useState} from 'react';
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import MultilineInput from "@/components/inputs/multiline-input/multiline-input";
 import SmallButton from "@/components/buttons/small-button/small-button";
@@ -35,7 +35,8 @@ const Info = () => {
         onCreateOffer,
         onCreateInvoice,
         updateTasksOrder,
-        updateSubtasksOrder
+        updateSubtasksOrder,
+        updateFieldsOrder
     } = useLeadPreviewStore(state => state, shallow)
 
     const {
@@ -48,8 +49,13 @@ const Info = () => {
 
     const {
         values,
-        updateValue
+        updateValue,
     } = useUpdateCustomValues(lead?.customFieldValues ?? [])
+
+    const {
+        orderedValues: orderedFieldValues,
+        onReorder: onReorderFieldValues
+    } = useUpdateOrder(values, updateFieldsOrder)
 
     const {
         orderedValues,
@@ -87,8 +93,8 @@ const Info = () => {
         createComment(dto)
     }
 
-    const onUpdateFieldValue = (value: string | number | boolean, index: number) => {
-        const dto = updateValue(value, index)
+    const onUpdateFieldValue = (value: string | number | boolean, id: number) => {
+        const dto = updateValue(value, id)
         if (!lead || !dto) return
         updateLead({ id: lead?.id, customFieldValues: [dto] })
     }
@@ -121,18 +127,33 @@ const Info = () => {
                     <VStack
                         gap={20}
                     >
-                        {
-                            values.map((i, index) => (
-                                <TemplateField
-                                    key={i.id}
-                                    type={i.fieldType}
-                                    hint={i.name}
-                                    value={i.value}
-                                    isEditable={true}
-                                    onUpdate={val => onUpdateFieldValue(val, index)}
-                                />
-                            ))
-                        }
+                        <Reorder.Group
+                            style={{display: 'flex', gap: 20, flexWrap: 'nowrap', flexDirection: 'column' }}
+                            onReorder={onReorderFieldValues}
+                            values={orderedFieldValues}
+                            axis="y"
+                            as='div'
+                        >
+                            {
+                                orderedFieldValues.map((i, index) => (
+                                    <Reorder.Item
+                                        dragElastic={0.1}
+                                        value={i}
+                                        key={i.key}
+                                        as='div'
+                                    >
+                                        <TemplateField
+                                            key={i.id}
+                                            type={i.fieldType}
+                                            hint={i.name}
+                                            value={i.value}
+                                            isEditable={true}
+                                            onUpdate={val => onUpdateFieldValue(val, i.id)}
+                                        />
+                                    </Reorder.Item>
+                                ))
+                            }
+                        </Reorder.Group>
 
                         <ContextMultiSelect
                             hint={'Стадия лида'}

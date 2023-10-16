@@ -17,7 +17,7 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import IconButton, {IconButtonType} from "@/components/buttons/icon-button/icon-button";
 import CreateOfferItemModal from "@/components/create-offer-item-modal/create-offer-item-modal";
 import OfferItem from "@/components/offer-item/offer-item";
-import {makeId} from "@/utils/make-id";
+import {makeId, makeNumberId} from "@/utils/make-id";
 
 interface CreateOfferProps {
     initialClient?: ClientModel
@@ -160,7 +160,7 @@ const CreateOfferModal: FC<CreateOfferProps> = ({
                                             description={i.description}
                                             amount={i.price}
                                             timeEstimationSec={i.timeAmountSec}
-                                            subtasks={i.subItems?.map(s => s.name ?? '')}
+                                            subtasks={i.subItems?.map(s => ({...s, id: makeNumberId()}))}
                                             key={makeId()}
                                             onDestroy={() => setOfferItems(offerItems.filter(o => o !== i))}
                                             onPreviewClicked={() => {

@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import {LeadTabs, localizedLeadTabs} from "@/common/lead-preview/lead-tabs";
@@ -17,6 +17,7 @@ import CreateOfferModal from "@/components/create-offer-modal/create-offer-modal
 import CreateInvoiceModal from "@/components/create-invoice-modal/create-invoice-modal";
 import { FullscreenModal } from "@trcitw/stardev-uikit-lib";
 import { ActivityIndicator, VStack, HStack } from '@trcitw/stardev-uikit-lib'
+import ConfirmModal from "@/components/confirm-modal/confirm-modal";
 
 const LeadPreview = () => {
 
@@ -37,7 +38,11 @@ const LeadPreview = () => {
         createOffer,
         isCreateInvoiceModalActive,
         dismissCreateInvoice,
-        createInvoice
+        createInvoice,
+        isConfirmDeleteActive,
+        dismissDelete,
+        destroyLead,
+        onDelete
     } = useLeadPreviewStore(state => state, shallow)
 
     const [currTab, setTab] = useState<LeadTabs>(LeadTabs.INFO)
@@ -114,6 +119,7 @@ const LeadPreview = () => {
                     />
                     <IconButton
                         type={IconButtonType.DESTROY}
+                        onClick={onDelete}
                     />
                     <IconButton
                         type={IconButtonType.EMAIL}
@@ -207,6 +213,14 @@ const LeadPreview = () => {
                 onCreate={createInvoice}
                 onDismiss={dismissCreateInvoice}
                 initialLead={lead}
+            />
+
+            <ConfirmModal
+                title={'Удаление лида'}
+                description={`Подтвердите удаление лида ${lead?.name ?? 'Name undefined'}`}
+                isConfirmActive={isConfirmDeleteActive}
+                onDismiss={dismissDelete}
+                onConfirm={destroyLead}
             />
 
         </>

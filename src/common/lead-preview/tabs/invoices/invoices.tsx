@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {InvoicesRepository} from "@/data/repositories/invoices.repository";

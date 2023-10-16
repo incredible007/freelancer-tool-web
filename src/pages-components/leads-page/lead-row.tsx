@@ -7,13 +7,14 @@ import {prettyDateTime} from "@/utils/date-formatter";
 import {ContactTypes} from "@/data/enums/contact-types";
 import LabelButton from "@/components/buttons/label-button/label-button";
 import HStack from "@/components/layouts/hstack/h-stack";
-import {useLeadPreviewStore} from "@/store/use-lead-preview.store";
+import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import { motion } from 'framer-motion';
 import { ProgressBar } from '@trcitw/stardev-uikit-lib'
 import {useBaseStore} from "@/store/use-base.store";
 import {StageTypes} from "@/data/enums/stage-types";
 import {CustomFieldValueModel} from "@/data/models/custom-field-value.model";
 import {TableTypes} from "@/data/enums/table-types";
+import {makeId} from "@/utils/make-id";
 
 interface LeadRowProps {
     lead: LeadModel
@@ -72,7 +73,9 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                     .map(i => lead.customFieldValues?.find(f => f.customFieldTemplateId === i.customFieldTemplateId))
                     // .filter(i => i !== undefined && i !== null && i)
                     .map(i => (
-                        <td>
+                        <td
+                            key={makeId()}
+                        >
                             {
                                 `${i?.value === '' ? 'Нет значения' : i?.value }`
                             }

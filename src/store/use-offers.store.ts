@@ -11,6 +11,7 @@ import {OfferModel} from "@/data/models/offer/offer.model";
 import {OfferCommentModel} from "@/data/models/offer/offer-comment.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {CreateOfferCommentDto} from "@/data/dto/offer/create-offer-comment.dto";
+import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 
 interface OffersStoreState extends BaseInterface {
     offers: OfferModel[]
@@ -35,7 +36,7 @@ interface OffersStoreState extends BaseInterface {
     fetchOffers: () => void
     fetchOfferComments: () => void
     destroyOffers: () => void
-    createOffer: (dto: CreateLeadDto) => void
+    createOffer: (dto: CreateOfferDto) => void
     createComment: (dto: CreateOfferCommentDto) => void
     updateOffer: (dto: UpdateLeadDto) => void
     searchOffers: (value: string) => void
@@ -127,7 +128,7 @@ export const useOffersStore = create(
                     })
                 }
             },
-            createOffer: async (dto: CreateLeadDto) => {
+            createOffer: async (dto) => {
                 try {
                     const res = await OffersRepository.createOffer(dto)
                     const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
