@@ -19,6 +19,9 @@ export default async function handler(
         },
         orderBy: {
             order: 'asc'
+        },
+        include: {
+            customEnums: true
         }
     })
 

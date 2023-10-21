@@ -15,6 +15,7 @@ import {StageTypes} from "@/data/enums/stage-types";
 import {CustomFieldValueModel} from "@/data/models/custom-field-value.model";
 import {TableTypes} from "@/data/enums/table-types";
 import {makeId} from "@/utils/make-id";
+import TemplateTd from "@/components/TemplateTd/TemplateTd";
 
 interface LeadRowProps {
     lead: LeadModel
@@ -73,13 +74,10 @@ const LeadRow: FC<LeadRowProps> = ({ lead }) => {
                     .map(i => lead.customFieldValues?.find(f => f.customFieldTemplateId === i.customFieldTemplateId))
                     // .filter(i => i !== undefined && i !== null && i)
                     .map(i => (
-                        <td
+                        <TemplateTd
+                            fieldValue={i}
                             key={makeId()}
-                        >
-                            {
-                                `${i?.value === '' ? 'Нет значения' : i?.value }`
-                            }
-                        </td>
+                        />
                     ))
             }
 

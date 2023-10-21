@@ -16,7 +16,7 @@ export interface CustomFieldValueModel {
     fieldType?: FieldTypes
     name?: string
     order?: number
-    value?: string | boolean | number | object
+    value?: string | boolean | number | object | string[] | object[]
     isHidden?: boolean
     customFieldTemplateId?: number
     leadId?: number
@@ -28,6 +28,7 @@ export interface CustomFieldValueModel {
     noteId?: number
     offerItemId?: number
     invoiceItemId?: number
+    isSingleSelectEnum?: boolean
     customEnums?: CustomEnumModel[]
     client?: ClientModel
     customFieldTemplate?: CustomFieldTemplateModel

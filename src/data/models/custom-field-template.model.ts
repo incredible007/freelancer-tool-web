@@ -12,6 +12,7 @@ export interface CustomFieldTemplateModel {
     order?: number
     isHidden?: boolean
     isRequired?: boolean
+    isSingleSelectEnum?: boolean
     customEnums?: CustomEnumModel[]
     customFieldValues?: CustomFieldValueModel[]
 }

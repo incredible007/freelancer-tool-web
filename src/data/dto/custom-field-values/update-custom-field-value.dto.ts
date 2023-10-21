@@ -1,4 +1,5 @@
 import {FieldTypes} from "@/data/enums/field-types";
+import {CustomEnumModel} from "@/data/models/custom-enum.model";
 
 export interface UpdateCustomFieldValueDto {
     id: number
@@ -8,6 +9,7 @@ export interface UpdateCustomFieldValueDto {
     isHidden?: boolean
     isRequired?: boolean
     order?: number
+    isSingleSelectEnum?: boolean
 
     customFieldTemplateId?: number
     leadId?: number
@@ -19,4 +21,7 @@ export interface UpdateCustomFieldValueDto {
     noteId?: number
     offerItemId?: number
     invoiceItemId?: number
+
+    customEnums?: CustomEnumModel[]
+    selectedEnumValues?: CustomEnumModel[]
 }

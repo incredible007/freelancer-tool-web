@@ -1,7 +1,6 @@
 import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
-import {ContactTypes} from "@/data/enums/contact-types";
 import {FieldTypes} from "@/data/enums/field-types";
 
 export default async function handler(
@@ -28,14 +27,16 @@ export default async function handler(
                         ...dto?.customFieldValues.map(i => ({
                             fieldType: i.fieldType,
                             name: i.name,
-                            value: i.value,
+                            value: i.fieldType === FieldTypes.ENUM_TYPE ? i.selectedEnumValues : i.value,
                             isHidden: i.isHidden,
                             order: i.order,
                             customFieldTemplateId: i.customFieldTemplateId,
+                            isSingleSelectEnum: i.isSingleSelectEnum
                         })) ?? []
                     ]
                 }
-            }
+            },
+
         },
         include: {
             stage: true,

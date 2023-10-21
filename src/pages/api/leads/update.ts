@@ -26,6 +26,7 @@ export default async function handler(
                             name: i.name,
                             order: i.order,
                             value: i.value,
+                            isSingleSelectEnum: i.isSingleSelectEnum,
                             isHidden: i.isHidden,
                             isRequired: i.isRequired,
                         }
@@ -51,7 +52,16 @@ export default async function handler(
             },
             contacts: true,
             stage: true,
-            customFieldValues: true
+            customFieldValues: {
+                include: {
+                    customEnums: true,
+                    customFieldTemplate: {
+                        include: {
+                            customEnums: true
+                        }
+                    }
+                }
+            }
         }
     })
 

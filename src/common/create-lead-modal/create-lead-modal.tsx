@@ -8,10 +8,8 @@ import {FullscreenModal, PrimaryButton} from "@trcitw/stardev-uikit-lib";
 import {OverlayScrollbarsComponent} from "overlayscrollbars-react";
 import VStack from "@/components/layouts/vstack/v-stack";
 import TemplateField from "@/components/template-field/template-field";
-import {makeId, makeNumberId} from "@/utils/make-id";
 import {Reorder} from "framer-motion";
 import {useCreateCustomValues} from "@/hooks/use-create-custom-values";
-import useUpdateOrder from "@/hooks/use-update-order";
 
 interface CreateLeadModalProps {
     isCreateModelActive?: boolean
@@ -90,6 +88,9 @@ const CreateLeadModal: FC<CreateLeadModalProps> = ({
                                         type={i.fieldType}
                                         hint={i.name}
                                         value={i.value}
+                                        enumValues={i.customEnums}
+                                        selectedEnumValues={i.selectedEnumValues}
+                                        isEnumSingleSelect={i.isSingleSelectEnum}
                                         onUpdate={val => updateValue(val, index, i.order)}
                                     />
                                 </Reorder.Item>

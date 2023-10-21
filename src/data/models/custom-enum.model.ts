@@ -7,6 +7,7 @@ export interface CustomEnumModel {
     order?: number
     customFieldTemplateId?: number
     customFieldValueId?: number
+
     customFieldTemplate?: CustomFieldTemplateModel
     customFieldValue?: CustomFieldValueModel
 }

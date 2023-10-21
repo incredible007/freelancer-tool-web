@@ -93,7 +93,7 @@ const Info = () => {
         createComment(dto)
     }
 
-    const onUpdateFieldValue = (value: string | number | boolean, id: number) => {
+    const onUpdateFieldValue = <T extends ContextItemDto>(value: string | number | boolean | Date | T[], id: number) => {
         const dto = updateValue(value, id)
         if (!lead || !dto) return
         updateLead({ id: lead?.id, customFieldValues: [dto] })
@@ -147,6 +147,9 @@ const Info = () => {
                                             type={i.fieldType}
                                             hint={i.name}
                                             value={i.value}
+                                            enumValues={i.customEnums}
+                                            isEnumSingleSelect={i.isSingleSelectEnum}
+                                            selectedEnumValues={i.selectedEnumValues}
                                             isEditable={true}
                                             onUpdate={val => onUpdateFieldValue(val, i.id)}
                                         />

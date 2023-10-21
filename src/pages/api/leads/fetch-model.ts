@@ -61,7 +61,16 @@ export default async function handler(
                 }
             },
             stage: true,
-            customFieldValues: true
+            customFieldValues: {
+                include: {
+                    customEnums: true,
+                    customFieldTemplate: {
+                        include: {
+                            customEnums: true
+                        }
+                    }
+                }
+            },
         }
     })
 
