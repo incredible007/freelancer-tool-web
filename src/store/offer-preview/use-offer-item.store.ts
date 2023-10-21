@@ -3,7 +3,7 @@ import {StateCreator} from "zustand";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import {OfferPreviewStoreState} from "@/store/offer-preview/use-offer-preview.store";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {UpdateOfferItemDto} from "@/data/dto/offer/update-offer-item.dto";
 import {UpdateOfferSubItemDto} from "@/data/dto/offer/update-offer-sub-item.dto";
 import {CreateOfferItemDto} from "@/data/dto/offer/create-offer-item.dto";
@@ -84,10 +84,10 @@ export const useOfferItemStore: StateCreator<
                 isUpdateOfferItemActive: false,
                 updateOfferItemModel: undefined
             })
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             get().appendMessage(success)
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             get().appendMessage(failure)
         }
     },
@@ -96,7 +96,7 @@ export const useOfferItemStore: StateCreator<
         try {
             await OffersRepository.updateOfferItemsOrder(arr)
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             get().appendMessage(failure)
         }
     },
@@ -105,7 +105,7 @@ export const useOfferItemStore: StateCreator<
         try {
             await OffersRepository.updateOfferSubItemsOrder(arr)
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             get().appendMessage(failure)
         }
     },
@@ -119,14 +119,14 @@ export const useOfferItemStore: StateCreator<
                 ...offer,
                 items: [...offer.items ?? [], res]
             }
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             get().appendMessage(success)
             set({
                 offer: offerUpdate,
                 isCreateOfferItemActive: false
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             get().appendMessage(failure)
         }
     },
@@ -142,7 +142,7 @@ export const useOfferItemStore: StateCreator<
                 ...offer,
                 items: offer.items?.filter(i => i.id !== id)
             }
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             get().appendMessage(success)
             set({
                 offer: offerUpdate,
@@ -150,7 +150,7 @@ export const useOfferItemStore: StateCreator<
                 destroyOfferItemModel: undefined
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             get().appendMessage(failure)
         }
     },

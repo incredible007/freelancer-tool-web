@@ -1,5 +1,5 @@
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {ClientModel} from "@/data/models/client.model";
 import {FetchDto} from "@/data/dto/fetch.dto";
 import {CreateClientDto} from "@/data/dto/clients/create-client.dto";
@@ -19,7 +19,7 @@ export class ClientsRepository {
             method: 'get',
             url: `${BASE_URL}/clients/search`,
         }
-        const response = await axios.request<ClientModel[]>(config)
+        const response = await axiosInstance.request<ClientModel[]>(config)
         return response.data
     }
 
@@ -33,7 +33,7 @@ export class ClientsRepository {
             method: 'post',
             url: `${BASE_URL}/clients/fetch`,
         }
-        const response = await axios.request<ClientModel[]>(config)
+        const response = await axiosInstance.request<ClientModel[]>(config)
         return response.data
     }
 
@@ -47,7 +47,7 @@ export class ClientsRepository {
             method: 'post',
             url: `${BASE_URL}/clients/create`,
         }
-        const response = await axios.request<ClientModel>(config)
+        const response = await axiosInstance.request<ClientModel>(config)
         return response.data
     }
 
@@ -61,7 +61,7 @@ export class ClientsRepository {
             method: 'post',
             url: `${BASE_URL}/clients/update`,
         }
-        const response = await axios.request<ClientModel>(config)
+        const response = await axiosInstance.request<ClientModel>(config)
         return response.data
     }
 
@@ -75,7 +75,7 @@ export class ClientsRepository {
             method: 'post',
             url: `${BASE_URL}/clients/create-comment`,
         }
-        const response = await axios.request<ClientCommentModel>(config)
+        const response = await axiosInstance.request<ClientCommentModel>(config)
         return response.data
     }
 
@@ -92,7 +92,7 @@ export class ClientsRepository {
             method: 'post',
             url: `${BASE_URL}/clients/fetch-comments`,
         }
-        const response = await axios.request<ClientCommentModel[]>(config)
+        const response = await axiosInstance.request<ClientCommentModel[]>(config)
         return response.data
     }
 
@@ -106,7 +106,7 @@ export class ClientsRepository {
             method: 'delete',
             url: `${BASE_URL}/clients/delete-clients`,
         }
-        const response = await axios.request(config)
+        const response = await axiosInstance.request(config)
         return response.data
     }
 

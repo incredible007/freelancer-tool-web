@@ -3,7 +3,7 @@ import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {InvoicesRepository} from "@/data/repositories/invoices.repository";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {makeId} from "@/utils/make-id";
 import MainTh from "@/components/main-th/main-th";
 import StickyHeader from "@/components/sticky-header/sticky-header";
@@ -35,7 +35,7 @@ const Invoices = () => {
             const invoices = await InvoicesRepository.fetchLeadInvoices(lead?.id, { take: 100 })
             setInvoices(invoices)
         } catch (e) {
-            appendMessage({ id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR})
+            appendMessage({ id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR})
         }
         setFetching(false)
     }

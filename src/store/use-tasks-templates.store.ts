@@ -3,7 +3,7 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {TaskTemplateModel} from "@/data/models/task-template.model";
 import {CreateTaskTemplateDto} from "@/data/dto/task-template/create-task-template.dto";
 import {UpdateTaskTemplateDto} from "@/data/dto/task-template/update-task-template.dto";
@@ -95,7 +95,7 @@ export const useTaskTemplatesStore = create(
                         templates: res
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -105,7 +105,7 @@ export const useTaskTemplatesStore = create(
             destroyTemplates: async () => {
                 try {
                     await TaskTemplatesRepository.destroyTemplates(get().selectedTemplates.map(i => i.id))
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         templates: get().templates.filter(i => get().selectedTemplates.find(f => f.id === i.id) === undefined),
                         isConfirmDeleteActive: false,
@@ -113,7 +113,7 @@ export const useTaskTemplatesStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -122,14 +122,14 @@ export const useTaskTemplatesStore = create(
             createTemplate: async (dto) => {
                 try {
                     const res = await TaskTemplatesRepository.createTemplate(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         templates: [res, ...get().templates],
                         isCreateModalActive: false,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -140,7 +140,7 @@ export const useTaskTemplatesStore = create(
             updateTemplate: async (dto) => {
                 try {
                     const res = await TaskTemplatesRepository.updateTemplate(dto)
-                    const success = { id: makeId(), message: 'Данные сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         templates: get().templates.map(i => i.id === res.id ? res : i),
                         isPreviewModalActive: false,
@@ -148,7 +148,7 @@ export const useTaskTemplatesStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })

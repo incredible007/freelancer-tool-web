@@ -3,7 +3,7 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {OfferModel} from "@/data/models/offer/offer.model";
 import {OfferActivityModel} from "@/data/models/offer/offer-activity.model";
@@ -108,7 +108,7 @@ export const useOfferPreviewStore = create(
                         offer: res,
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -124,7 +124,7 @@ export const useOfferPreviewStore = create(
                         offerActivity: res,
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -135,13 +135,13 @@ export const useOfferPreviewStore = create(
             createComment: async (dto: CreateOfferCommentDto) => {
                 try {
                     const res = await OffersRepository.createComment(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         offerActivity: [res, ...get().offerActivity],
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -150,13 +150,13 @@ export const useOfferPreviewStore = create(
             updateOffer: async (dto: UpdateLeadDto) => {
                 try {
                     const res = await OffersRepository.updateOffer(dto)
-                    const success = { id: makeId(), message: 'Данные предложения сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные предложения сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         offer: res,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })

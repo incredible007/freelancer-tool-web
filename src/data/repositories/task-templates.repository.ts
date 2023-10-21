@@ -1,5 +1,5 @@
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {FetchDto} from "@/data/dto/fetch.dto";
 import {TaskTemplateModel} from "@/data/models/task-template.model";
 import {CreateTaskTemplateDto} from "@/data/dto/task-template/create-task-template.dto";
@@ -17,7 +17,7 @@ export class TaskTemplatesRepository {
             method: 'get',
             url: `${BASE_URL}/task-templates/search`,
         }
-        const response = await axios.request<TaskTemplateModel[]>(config)
+        const response = await axiosInstance.request<TaskTemplateModel[]>(config)
         return response.data
     }
 
@@ -31,7 +31,7 @@ export class TaskTemplatesRepository {
             method: 'post',
             url: `${BASE_URL}/task-templates/fetch`,
         }
-        const response = await axios.request<TaskTemplateModel[]>(config)
+        const response = await axiosInstance.request<TaskTemplateModel[]>(config)
         return response.data
     }
 
@@ -45,7 +45,7 @@ export class TaskTemplatesRepository {
             method: 'post',
             url: `${BASE_URL}/task-templates/create`,
         }
-        const response = await axios.request<TaskTemplateModel>(config)
+        const response = await axiosInstance.request<TaskTemplateModel>(config)
         return response.data
     }
 
@@ -59,7 +59,7 @@ export class TaskTemplatesRepository {
             method: 'post',
             url: `${BASE_URL}/task-templates/update`,
         }
-        const response = await axios.request<TaskTemplateModel>(config)
+        const response = await axiosInstance.request<TaskTemplateModel>(config)
         return response.data
     }
 
@@ -73,7 +73,7 @@ export class TaskTemplatesRepository {
             method: 'delete',
             url: `${BASE_URL}/task-templates/delete-templates`,
         }
-        const response = await axios.request(config)
+        const response = await axiosInstance.request(config)
         return response.data
     }
 

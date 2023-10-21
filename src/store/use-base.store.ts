@@ -2,7 +2,7 @@ import {makeId} from "@/utils/make-id";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {LoginDto} from "@/data/dto/login.dto";
 import {createJSONStorage, persist} from "zustand/middleware";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {create} from "zustand";
 import { createWithEqualityFn } from 'zustand/traditional'
 import {shallow} from "zustand/shallow";
@@ -12,6 +12,7 @@ import {CustomFieldTemplateModel} from "@/data/models/custom-field-template.mode
 import {CustomFieldTemplatesRepository} from "@/data/repositories/custom-field-templates.repository";
 import {TableConstructorModel} from "@/data/models/table-constructor.model";
 import {TableConstructorsRepository} from "@/data/repositories/table-constructors.repository";
+import {AuthRepository} from "@/data/repositories/auth.repository";
 
 interface BaseStoreState {
     isAuthorized: boolean
@@ -91,10 +92,10 @@ export const useBaseStore = createWithEqualityFn(
                 messages: get().messages.filter(i => i.id !== message.id)
             }),
             appendSuccessMessage: (message) => set({
-                messages: [{id: makeId(), message, type: SystemNotificationType.SUCCESS }]
+                messages: [{id: makeId(), message, type: SystemNotificationTypes.SUCCESS }]
             }),
             appendFailureMessage: (message) => set({
-                messages: [{id: makeId(), message, type: SystemNotificationType.ERROR }]
+                messages: [{id: makeId(), message, type: SystemNotificationTypes.ERROR }]
             }),
             toggleConfirmLogout: (val) => set({
                 isConfirmLogoutActive: val
@@ -109,11 +110,12 @@ export const useBaseStore = createWithEqualityFn(
 
             login: async (dto) => {
                 try {
-                    // const res = await AuthRepository.login(dto)
-                    // set({
-                    //     isAuthorized: true,
-                    //     token: res.token
-                    // })
+                    const res = await AuthRepository.login(dto)
+                    set({
+                        isAuthorized: true,
+                        token: res.token
+                    })
+                    localStorage.setItem('TOKEN', res.token)
                 } catch (e) {
                     get().appendFailureMessage(`Неверный логин или пароль`)
                 }

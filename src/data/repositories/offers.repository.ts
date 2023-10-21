@@ -1,6 +1,6 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {UpdateLeadDto} from "@/data/dto/lead/update-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
@@ -25,7 +25,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/update-offer-item`,
         }
-        const response = await axios.request<OfferItemModel>(config)
+        const response = await axiosInstance.request<OfferItemModel>(config)
         return response.data
     }
 
@@ -39,7 +39,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/update-offer-sub-items-order`,
         }
-        const response = await axios.request<OfferItemModel[]>(config)
+        const response = await axiosInstance.request<OfferItemModel[]>(config)
         return response.data
     }
 
@@ -53,7 +53,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/update-offer-items-order`,
         }
-        const response = await axios.request<OfferItemModel[]>(config)
+        const response = await axiosInstance.request<OfferItemModel[]>(config)
         return response.data
     }
 
@@ -67,7 +67,7 @@ export class OffersRepository {
             method: 'get',
             url: `${BASE_URL}/offers/search`,
         }
-        const response = await axios.request<OfferModel[]>(config)
+        const response = await axiosInstance.request<OfferModel[]>(config)
         return response.data
     }
 
@@ -84,7 +84,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/create-service-task`,
         }
-        const response = await axios.request<OfferItemModel>(config)
+        const response = await axiosInstance.request<OfferItemModel>(config)
         return response.data
     }
 
@@ -98,7 +98,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/fetch`,
         }
-        const response = await axios.request<OfferModel[]>(config)
+        const response = await axiosInstance.request<OfferModel[]>(config)
         return response.data
     }
 
@@ -112,7 +112,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/create`,
         }
-        const response = await axios.request<OfferModel>(config)
+        const response = await axiosInstance.request<OfferModel>(config)
         return response.data
     }
 
@@ -126,7 +126,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/update`,
         }
-        const response = await axios.request<OfferModel>(config)
+        const response = await axiosInstance.request<OfferModel>(config)
         return response.data
     }
 
@@ -140,7 +140,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/create-comment`,
         }
-        const response = await axios.request<OfferModel>(config)
+        const response = await axiosInstance.request<OfferModel>(config)
         return response.data
     }
 
@@ -157,7 +157,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/fetch-comments`,
         }
-        const response = await axios.request<OfferCommentModel[]>(config)
+        const response = await axiosInstance.request<OfferCommentModel[]>(config)
         return response.data
     }
 
@@ -171,7 +171,7 @@ export class OffersRepository {
             method: 'delete',
             url: `${BASE_URL}/offers/delete-offers`,
         }
-        const response = await axios.request(config)
+        const response = await axiosInstance.request(config)
         return response.data
     }
 
@@ -186,7 +186,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/fetch-lead-offers`,
         }
-        const response = await axios.request<OfferModel[]>(config)
+        const response = await axiosInstance.request<OfferModel[]>(config)
         return response.data
     }
 
@@ -200,7 +200,7 @@ export class OffersRepository {
             method: 'post',
             url: `${BASE_URL}/offers/fetch-model`,
         }
-        const response = await axios.request<OfferModel>(config)
+        const response = await axiosInstance.request<OfferModel>(config)
         return response.data
     }
 
@@ -214,7 +214,7 @@ export class OffersRepository {
             method: 'delete',
             url: `${BASE_URL}/offers/delete-service-task`,
         }
-        const response = await axios.request<any>(config)
+        const response = await axiosInstance.request<any>(config)
         return response.data
     }
 

@@ -1,5 +1,5 @@
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {ClientModel} from "@/data/models/client.model";
 import {FetchDto} from "@/data/dto/fetch.dto";
 import {OrderModel} from "@/data/models/order.model";
@@ -18,7 +18,7 @@ export class OrdersRepository {
             method: 'get',
             url: `${BASE_URL}/leads/search`,
         }
-        const response = await axios.request<ClientModel[]>(config)
+        const response = await axiosInstance.request<ClientModel[]>(config)
         return response.data
     }
 
@@ -32,7 +32,7 @@ export class OrdersRepository {
             method: 'post',
             url: `${BASE_URL}/orders/fetch`,
         }
-        const response = await axios.request<OrderModel[]>(config)
+        const response = await axiosInstance.request<OrderModel[]>(config)
         return response.data
     }
 
@@ -46,7 +46,7 @@ export class OrdersRepository {
             method: 'post',
             url: `${BASE_URL}/orders/create`,
         }
-        const response = await axios.request<OrderModel>(config)
+        const response = await axiosInstance.request<OrderModel>(config)
         return response.data
     }
 
@@ -60,7 +60,7 @@ export class OrdersRepository {
             method: 'post',
             url: `${BASE_URL}/orders/update`,
         }
-        const response = await axios.request<OrderModel>(config)
+        const response = await axiosInstance.request<OrderModel>(config)
         return response.data
     }
 
@@ -74,7 +74,7 @@ export class OrdersRepository {
             method: 'delete',
             url: `${BASE_URL}/orders/delete-orders`,
         }
-        const response = await axios.request(config)
+        const response = await axiosInstance.request(config)
         return response.data
     }
 

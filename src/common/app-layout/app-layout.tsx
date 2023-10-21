@@ -6,6 +6,7 @@ import 'overlayscrollbars/overlayscrollbars.css';
 import '@trcitw/stardev-uikit-lib/dist/esm/index.css'
 import LeadPreview from "@/common/lead-preview/lead-preview";
 import OfferPreview from "@/common/offer-preview/offer-preview";
+import Login from "@/pages/login";
 
 interface AppLayoutProps {
     children: ReactNode
@@ -29,7 +30,9 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
 
     useEffect(() => {
         if (isAuthorized) {
-            // fetchStages()
+            fetchStages()
+            fetchTemplates()
+            fetchTableConstructor()
         }
     }, [isAuthorized])
 
@@ -37,12 +40,6 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
         <>
             {
                 isAuthorized ?
-                    <>
-                        <h1>
-                            Unauthorized
-                        </h1>
-                    </>
-                    :
                     <>
                         <LeadPreview/>
 
@@ -53,6 +50,10 @@ const AppLayout: FC<AppLayoutProps> = ({ children  }) => {
                         <VStack>
                             { children }
                         </VStack>
+                    </>
+                    :
+                    <>
+                        <Login/>
                     </>
             }
         </>

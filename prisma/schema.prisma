@@ -617,6 +617,26 @@ model TableConstructors {
   @@map("table_constructors")
 }
 
+model ManagerAuthViaPassword {
+  id              Int       @id @default(autoincrement())
+  createdAt   DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
+  login           String    @unique @db.VarChar
+  managerId      Int @map("manager_id")
+  passwordSha256 String    @db.VarChar @map("password_sha256")
+  managers        Managers  @relation(fields: [managerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("manager_auth_via_password")
+}
+
+model Managers {
+  id                        Int                         @id @default(autoincrement())
+  createdAt   DateTime?   @default(now()) @map("created_at") @db.Timestamp(6)
+  name                      String?                     @db.VarChar
+  managerAuthViaPassword ManagerAuthViaPassword[]
+
+  @@map("managers")
+}
+
 enum ClientTypes {
   INDIVIDUAL
   COMPANY

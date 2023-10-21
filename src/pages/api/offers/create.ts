@@ -2,6 +2,7 @@ import {NextApiRequest, NextApiResponse} from "next";
 import {prisma} from "@/data/prisma";
 import {CreateOfferDto} from "@/data/dto/offer/create-offer.dto";
 import { v4 as uuidv4 } from 'uuid';
+import {makeId, makeNumberId} from "@/utils/make-id";
 
 export default async function handler(
     req: NextApiRequest,
@@ -26,6 +27,7 @@ export default async function handler(
             ...dto,
             stageId: dto?.stageId ?? stage?.id,
             uuid: uuidv4(),
+            offerNumber: makeId(5).toUpperCase(),
             specialExpiredAt: dto?.specialExpiredAt ?? new Date(threeWeeks),
             items: undefined
         },

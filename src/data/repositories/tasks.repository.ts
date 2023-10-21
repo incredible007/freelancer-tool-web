@@ -1,7 +1,7 @@
 import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {SubtaskModel} from "@/data/models/subtask.model";
 import {FetchDto} from "@/data/dto/fetch.dto";
 import {TaskFilters} from "@/data/filters/task.filters";
@@ -21,7 +21,7 @@ export class TasksRepository {
             method: 'put',
             url: `${BASE_URL}/tasks/update-subtasks-order`,
         }
-        const response = await axios.request<SubtaskModel[]>(config)
+        const response = await axiosInstance.request<SubtaskModel[]>(config)
         return response.data
     }
 
@@ -35,7 +35,7 @@ export class TasksRepository {
             method: 'put',
             url: `${BASE_URL}/tasks/update-tasks-order`,
         }
-        const response = await axios.request<TaskModel[]>(config)
+        const response = await axiosInstance.request<TaskModel[]>(config)
         return response.data
     }
 
@@ -49,7 +49,7 @@ export class TasksRepository {
             method: 'post',
             url: `${BASE_URL}/tasks/create-subtask`,
         }
-        const response = await axios.request<SubtaskModel>(config)
+        const response = await axiosInstance.request<SubtaskModel>(config)
         return response.data
     }
 
@@ -64,7 +64,7 @@ export class TasksRepository {
             method: 'post',
             url: `${BASE_URL}/tasks/fetch`,
         }
-        const response = await axios.request<SubtaskModel[]>(config)
+        const response = await axiosInstance.request<SubtaskModel[]>(config)
         return response.data
     }
 
@@ -78,7 +78,7 @@ export class TasksRepository {
             method: 'put',
             url: `${BASE_URL}/tasks/update-subtask`,
         }
-        const response = await axios.request<SubtaskModel>(config)
+        const response = await axiosInstance.request<SubtaskModel>(config)
         return response.data
     }
 
@@ -92,7 +92,7 @@ export class TasksRepository {
             method: 'post',
             url: `${BASE_URL}/tasks/create`,
         }
-        const response = await axios.request<TaskModel>(config)
+        const response = await axiosInstance.request<TaskModel>(config)
         return response.data
     }
 

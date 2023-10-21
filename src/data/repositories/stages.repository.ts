@@ -1,6 +1,6 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {StageModel} from "@/data/models/stage.model";
 
 export class StagesRepository {
@@ -15,7 +15,7 @@ export class StagesRepository {
             method: 'post',
             url: `${BASE_URL}/stages/fetch`,
         }
-        const response = await axios.request<StageModel[]>(config)
+        const response = await axiosInstance.request<StageModel[]>(config)
         return response.data
     }
 }

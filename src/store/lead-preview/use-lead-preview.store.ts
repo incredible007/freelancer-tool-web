@@ -6,7 +6,7 @@ import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {LeadModel} from "@/data/models/lead/lead.model";
 import {LeadsRepository} from "@/data/repositories/leads.repository";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import {TasksRepository} from "@/data/repositories/tasks.repository";
@@ -108,14 +108,14 @@ export const useLeadPreviewStore = create(
                             invoices: (lead._count?.invoices ?? 0) + 1
                         }
                     }
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         isCreateInvoiceModalActive: false,
                         lead: update,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -143,14 +143,14 @@ export const useLeadPreviewStore = create(
                             offers: (lead._count?.offers ?? 0) + 1
                         }
                     }
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         isCreateOfferModalActive: false,
                         lead: update,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -216,7 +216,7 @@ export const useLeadPreviewStore = create(
                         lead: res,
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -232,7 +232,7 @@ export const useLeadPreviewStore = create(
                         leadActivity: res,
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -243,7 +243,7 @@ export const useLeadPreviewStore = create(
                 if (!id) return
                 try {
                     await LeadsRepository.destroyLeads([id])
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         isPreviewModalActive: false,
                         isConfirmDeleteActive: false,
@@ -251,7 +251,7 @@ export const useLeadPreviewStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -260,13 +260,13 @@ export const useLeadPreviewStore = create(
             createComment: async (dto: CreateLeadCommentDto) => {
                 try {
                     const res = await LeadsRepository.createComment(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         leadActivity: [res, ...get().leadActivity],
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -275,13 +275,13 @@ export const useLeadPreviewStore = create(
             updateLead: async (dto: UpdateLeadDto) => {
                 try {
                     const res = await LeadsRepository.updateLead(dto)
-                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         lead: res,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -290,12 +290,12 @@ export const useLeadPreviewStore = create(
             updateFieldsOrder: async (arr: UpdateCustomFieldValueDto[]) => {
                 try {
                     await CustomFieldValuesRepository.updateCustomFieldValuesOrder(arr)
-                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })

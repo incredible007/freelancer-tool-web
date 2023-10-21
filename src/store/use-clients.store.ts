@@ -4,7 +4,7 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {ClientModel} from "@/data/models/client.model";
 import {ClientCommentModel} from "@/data/models/client-comment.model";
 import {CreateClientDto} from "@/data/dto/clients/create-client.dto";
@@ -103,7 +103,7 @@ export const useClientsStore = create(
                         clients: res
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -113,7 +113,7 @@ export const useClientsStore = create(
             destroyClients: async () => {
                 try {
                     await ClientsRepository.destroyClients(get().selectedClients.map(i => i.id))
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         clients: get().clients.filter(i => get().selectedClients.find(f => f.id === i.id) === undefined),
                         isConfirmDeleteActive: false,
@@ -121,7 +121,7 @@ export const useClientsStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -130,14 +130,14 @@ export const useClientsStore = create(
             createClient: async (dto) => {
                 try {
                     const res = await ClientsRepository.createClient(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         clients: [res, ...get().clients],
                         isCreateModelActive: false,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -148,13 +148,13 @@ export const useClientsStore = create(
             createComment: async (dto) => {
                 try {
                     const res = await ClientsRepository.createComment(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         clientComments: [res, ...get().clientComments],
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -169,7 +169,7 @@ export const useClientsStore = create(
                         clientComments: res,
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -178,7 +178,7 @@ export const useClientsStore = create(
             updateClient: async (dto) => {
                 try {
                     const res = await ClientsRepository.updateClient(dto)
-                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         clients: get().clients.map(i => i.id === res.id ? res : i),
                         isPreviewModalActive: false,
@@ -186,7 +186,7 @@ export const useClientsStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })

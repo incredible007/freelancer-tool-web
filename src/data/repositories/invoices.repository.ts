@@ -1,6 +1,6 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {InvoiceModel} from "@/data/models/invoice.model";
 import {CreateInvoiceDto} from "@/data/dto/invoices/create-invoice.dto";
 
@@ -16,7 +16,7 @@ export class InvoicesRepository {
             method: 'post',
             url: `${BASE_URL}/invoices/fetch`,
         }
-        const response = await axios.request<InvoiceModel[]>(config)
+        const response = await axiosInstance.request<InvoiceModel[]>(config)
         return response.data
     }
 
@@ -30,7 +30,7 @@ export class InvoicesRepository {
             method: 'post',
             url: `${BASE_URL}/invoices/create`,
         }
-        const response = await axios.request<InvoiceModel>(config)
+        const response = await axiosInstance.request<InvoiceModel>(config)
         return response.data
     }
 
@@ -45,7 +45,7 @@ export class InvoicesRepository {
             method: 'post',
             url: `${BASE_URL}/invoices/fetch-lead-invoices`,
         }
-        const response = await axios.request<InvoiceModel[]>(config)
+        const response = await axiosInstance.request<InvoiceModel[]>(config)
         return response.data
     }
 

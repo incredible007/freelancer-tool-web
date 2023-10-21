@@ -3,7 +3,7 @@ import {create} from "zustand";
 import {createJSONStorage, persist} from "zustand/middleware";
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {OrderModel} from "@/data/models/order.model";
 import {CreateOrderDto} from "@/data/dto/orders/create-order.dto";
 import {UpdateOrderDto} from "@/data/dto/orders/update-order.dto";
@@ -96,7 +96,7 @@ export const useOrdersStore = create(
                         orders: res
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -106,7 +106,7 @@ export const useOrdersStore = create(
             destroyOrders: async () => {
                 try {
                     await OrdersRepository.destroyOrders(get().selectedOrders.map(i => i.id))
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         orders: get().orders.filter(i => get().selectedOrders.find(f => f.id === i.id) === undefined),
                         isConfirmDeleteActive: false,
@@ -114,7 +114,7 @@ export const useOrdersStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -123,14 +123,14 @@ export const useOrdersStore = create(
             createOrder: async (dto) => {
                 try {
                     const res = await OrdersRepository.createOrder(dto)
-                    const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
                     set({
                         orders: [res, ...get().orders],
                         isCreateModelActive: false,
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })
@@ -141,7 +141,7 @@ export const useOrdersStore = create(
             updateOrder: async (dto) => {
                 try {
                     const res = await OrdersRepository.updateOrder(dto)
-                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationType.SUCCESS }
+                    const success = { id: makeId(), message: 'Данные лида сохранены', type: SystemNotificationTypes.SUCCESS }
                     set({
                         orders: get().orders.map(i => i.id === res.id ? res : i),
                         isPreviewModalActive: false,
@@ -149,7 +149,7 @@ export const useOrdersStore = create(
                         messages: [...get().messages, success]
                     })
                 } catch (e) {
-                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+                    const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
                     set({
                         messages: [...get().messages, failure]
                     })

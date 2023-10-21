@@ -8,7 +8,7 @@ import LabelButton from "@/components/buttons/label-button/label-button";
 import {useLeadPreviewStore} from "@/store/lead-preview/use-lead-preview.store";
 import {shallow} from "zustand/shallow";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {OfferModel} from "@/data/models/offer/offer.model";
 import {OffersRepository} from "@/data/repositories/offers.repository";
 import classes from "./offers.module.css";
@@ -40,7 +40,7 @@ const Offers = () => {
             const offers = await OffersRepository.fetchLeadOffers(lead?.id, { take: 100 })
             setOffers(offers)
         } catch (e) {
-            appendMessage({ id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR})
+            appendMessage({ id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR})
         }
         setFetching(false)
     }

@@ -5,7 +5,7 @@ import {CreateSubtaskDto} from "@/data/dto/task/create-subtask.dto";
 import {UpdateSubtaskDto} from "@/data/dto/task/update-subtask.dto";
 import {TasksRepository} from "@/data/repositories/tasks.repository";
 import {makeId} from "@/utils/make-id";
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 import {LeadPreviewStoreState} from "@/store/lead-preview/use-lead-preview.store";
 
 export interface LeadTasksState {
@@ -31,7 +31,7 @@ export const useLeadTasksStore: StateCreator<
         try {
             await TasksRepository.updateTasksOrder(arr)
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })
@@ -53,7 +53,7 @@ export const useLeadTasksStore: StateCreator<
                 leadTasks: res,
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })
@@ -62,14 +62,14 @@ export const useLeadTasksStore: StateCreator<
     createTask: async (dto) => {
         try {
             const res = await TasksRepository.createTask({ ...dto, leadId: get().lead?.id})
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             set({
                 leadTasks: [res, ...get().leadTasks],
                 isCreateTaskActive: false,
                 messages: [...get().messages, success]
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })
@@ -78,12 +78,12 @@ export const useLeadTasksStore: StateCreator<
     createSubtask: async (dto) => {
         try {
             await TasksRepository.createSubtask(dto)
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             set({
                 messages: [...get().messages, success],
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })
@@ -92,12 +92,12 @@ export const useLeadTasksStore: StateCreator<
     updateSubtask: async (dto) => {
         try {
             await TasksRepository.updateSubtask(dto)
-            const success = { id: makeId(), type: SystemNotificationType.SUCCESS }
+            const success = { id: makeId(), type: SystemNotificationTypes.SUCCESS }
             set({
                 messages: [...get().messages, success]
             })
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })
@@ -107,7 +107,7 @@ export const useLeadTasksStore: StateCreator<
         try {
             await TasksRepository.updateSubtasksOrder(arr)
         } catch (e) {
-            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationType.ERROR }
+            const failure = { id: makeId(), message: `${e}`, type: SystemNotificationTypes.ERROR }
             set({
                 messages: [...get().messages, failure]
             })

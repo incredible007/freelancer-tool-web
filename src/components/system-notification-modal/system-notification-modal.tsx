@@ -2,7 +2,7 @@ import React, {FC, useEffect} from 'react';
 import classes from './system-notification-modal.module.css'
 import {SystemNotificationDto} from "@/data/dto/system-notification.dto";
 import { motion } from 'framer-motion'
-import {SystemNotificationType} from "@/data/enums/system-notification-type";
+import {SystemNotificationTypes} from "@/data/enums/system-notification-types";
 
 interface SystemNotificationModalProps {
     notification: SystemNotificationDto
@@ -20,7 +20,7 @@ const SystemNotificationModal: FC<SystemNotificationModalProps> = ({ notificatio
     const labelStyles = {
         fontWeight: 600,
         fontSize: 14,
-        color: notification.type === SystemNotificationType.SUCCESS ? '#6AC763' : '#EB5757',
+        color: notification.type === SystemNotificationTypes.SUCCESS ? '#6AC763' : '#EB5757',
         margin: 0,
         padding: 0
     }
@@ -36,7 +36,7 @@ const SystemNotificationModal: FC<SystemNotificationModalProps> = ({ notificatio
             >
 
                 <motion.div
-                    className={notification.type === SystemNotificationType.SUCCESS ? classes.wrapperSuccess : classes.wrapperFail}
+                    className={notification.type === SystemNotificationTypes.SUCCESS ? classes.wrapperSuccess : classes.wrapperFail}
                     onClick={() => onDetach(notification)}
                     drag
                     dragConstraints={{ top: 0 , left: 0, bottom: 0, right: 0}}
@@ -45,7 +45,7 @@ const SystemNotificationModal: FC<SystemNotificationModalProps> = ({ notificatio
                         <label style={labelStyles}>
                             {
                                 (notification.message === undefined || notification.message === '') ?
-                                    notification.type === SystemNotificationType.SUCCESS ? 'Операция успешно выполнена' : 'Операция не выполнена'
+                                    notification.type === SystemNotificationTypes.SUCCESS ? 'Операция успешно выполнена' : 'Операция не выполнена'
                                     :
                                     notification.message
                             }

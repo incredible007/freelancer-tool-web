@@ -1,6 +1,6 @@
 import {FetchDto} from "@/data/dto/fetch.dto";
 import axios, {AxiosRequestConfig} from "axios";
-import {BASE_URL} from "@/data";
+import {axiosInstance, BASE_URL} from "@/data";
 import {LeadModel} from "@/data/models/lead/lead.model";
 import {CreateLeadDto} from "@/data/dto/lead/create-lead.dto";
 import {CreateLeadCommentDto} from "@/data/dto/lead/create-lead-comment.dto";
@@ -20,7 +20,7 @@ export class LeadsRepository {
             method: 'get',
             url: `${BASE_URL}/leads/fetch-model`,
         }
-        const response = await axios.request<LeadModel>(config)
+        const response = await axiosInstance.request<LeadModel>(config)
         return response.data
     }
 
@@ -34,7 +34,7 @@ export class LeadsRepository {
             method: 'get',
             url: `${BASE_URL}/leads/search`,
         }
-        const response = await axios.request<LeadModel[]>(config)
+        const response = await axiosInstance.request<LeadModel[]>(config)
         return response.data
     }
 
@@ -48,7 +48,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/fetch`,
         }
-        const response = await axios.request<LeadModel[]>(config)
+        const response = await axiosInstance.request<LeadModel[]>(config)
         return response.data
     }
 
@@ -62,7 +62,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/convert-to-client`,
         }
-        const response = await axios.request<ClientModel>(config)
+        const response = await axiosInstance.request<ClientModel>(config)
         return response.data
     }
 
@@ -76,7 +76,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/create`,
         }
-        const response = await axios.request<LeadModel>(config)
+        const response = await axiosInstance.request<LeadModel>(config)
         return response.data
     }
 
@@ -90,7 +90,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/update`,
         }
-        const response = await axios.request<LeadModel>(config)
+        const response = await axiosInstance.request<LeadModel>(config)
         return response.data
     }
 
@@ -104,7 +104,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/create-comment`,
         }
-        const response = await axios.request<LeadModel>(config)
+        const response = await axiosInstance.request<LeadModel>(config)
         return response.data
     }
 
@@ -121,7 +121,7 @@ export class LeadsRepository {
             method: 'post',
             url: `${BASE_URL}/leads/fetch-activity`,
         }
-        const response = await axios.request<LeadActivityModel[]>(config)
+        const response = await axiosInstance.request<LeadActivityModel[]>(config)
         return response.data
     }
 
@@ -135,7 +135,7 @@ export class LeadsRepository {
             method: 'delete',
             url: `${BASE_URL}/leads/delete-leads`,
         }
-        const response = await axios.request(config)
+        const response = await axiosInstance.request(config)
         return response.data
     }
 
