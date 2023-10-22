@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@prisma/client": "^5.1.1",
-    "@trcitw/stardev-uikit-lib": "npm:@TRCITW/stardev-uikit-lib@^0.1.6",
+    "@trcitw/stardev-uikit-lib": "npm:@trcitw/stardev-uikit-lib@^0.1.6",
     "axios": "^1.4.0",
     "bcrypt": "^5.1.1",
     "format-money-js": "^1.6.3",
