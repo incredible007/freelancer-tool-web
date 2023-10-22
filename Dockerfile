@@ -10,7 +10,7 @@ RUN npm run build
 FROM node:21-alpine
 WORKDIR /opt/app
 ADD package.json ./
-RUN npm install --only=prod
+RUN npm install --production
 COPY --from=build /opt/app/.next ./.next
 COPY --from=build /opt/app/public ./public
 COPY --from=build /opt/app/prisma ./prisma
