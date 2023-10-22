@@ -2,6 +2,7 @@ FROM node:21-alpine as build
 LABEL authors="Andrew"
 WORKDIR /opt/app
 ADD *.json ./
+ADD .npmrc ./npmrc
 RUN npm install
 ADD . .
 RUN npx prisma generate
