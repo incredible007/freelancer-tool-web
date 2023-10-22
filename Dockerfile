@@ -1,4 +1,4 @@
-FROM node:20-alpine as build
+FROM node:21-alpine as build
 LABEL authors="Andrew"
 WORKDIR /opt/app
 ADD *.json ./
@@ -7,7 +7,7 @@ ADD . .
 RUN npx prisma generate
 RUN npm run build
 
-FROM node:20-alpine
+FROM node:21-alpine
 WORKDIR /opt/app
 ADD package.json ./
 RUN npm install --only=prod
