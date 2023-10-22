@@ -10,6 +10,7 @@ RUN npm run build
 FROM node:21-alpine
 WORKDIR /opt/app
 ADD package.json ./
+COPY --from=build /opt/app/.npmrc ./npmrc
 RUN npm install --production
 COPY --from=build /opt/app/.next ./.next
 COPY --from=build /opt/app/public ./public
