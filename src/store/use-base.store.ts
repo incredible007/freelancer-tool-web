@@ -101,6 +101,7 @@ export const useBaseStore = createWithEqualityFn(
                 isConfirmLogoutActive: val
             }),
             logout: () => {
+                localStorage.setItem('TOKEN', '')
                 set({
                     isAuthorized: false,
                     isConfirmLogoutActive: false,
@@ -111,11 +112,11 @@ export const useBaseStore = createWithEqualityFn(
             login: async (dto) => {
                 try {
                     const res = await AuthRepository.login(dto)
+                    localStorage.setItem('TOKEN', res.token)
                     set({
                         isAuthorized: true,
                         token: res.token
                     })
-                    localStorage.setItem('TOKEN', res.token)
                 } catch (e) {
                     get().appendFailureMessage(`Неверный логин или пароль`)
                 }

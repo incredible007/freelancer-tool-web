@@ -6,8 +6,13 @@ import HStack from "@/components/layouts/hstack/h-stack";
 import {NavRoutes} from "@/navigation/nav-routes";
 import VStack from "@/components/layouts/vstack/v-stack";
 import { motion } from 'framer-motion'
+import {useBaseStore} from "@/store/use-base.store";
 
 const MainMenu = () => {
+
+    const {
+        toggleConfirmLogout
+    } = useBaseStore(state => state)
 
     const { pathname } = useRouter()
 
@@ -114,7 +119,7 @@ const MainMenu = () => {
                     <img
                         src='/icons/logout_icon.svg'
                         className={classes.logout}
-                        // onClick={() => toggleConfirmLogout(true)}
+                        onClick={() => toggleConfirmLogout(true)}
                     />
                 </HStack>
 

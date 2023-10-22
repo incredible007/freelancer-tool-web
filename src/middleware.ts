@@ -3,6 +3,10 @@ import type { NextRequest } from 'next/server'
 import * as jose from 'jose';
 
 export async function middleware(request: NextRequest) {
+    if (request.url.includes('auth')) {
+        return NextResponse.next()
+    }
+
     try {
         const secret = new TextEncoder().encode(
             'SECRET',
