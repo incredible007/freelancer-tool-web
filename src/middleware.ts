@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server'
 import * as jose from 'jose';
 
 export async function middleware(request: NextRequest) {
-    if (request.url.includes('auth')) {
+    if (request.url.includes('auth') || request.url.includes('fetch-model-by-uuid')) {
         return NextResponse.next()
     }
 
