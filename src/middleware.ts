@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
         const authHeader = request.headers.get('Authorization')
         const jwt = authHeader?.split(' ').at(1) ?? ''
 
-        const res = await jose.jwtVerify(jwt, secret, {
+        await jose.jwtVerify(jwt, secret, {
             issuer: 'urn:example:issuer',
             audience: 'urn:example:audience',
             algorithms: ['HS256']
