@@ -10,6 +10,7 @@ export async function middleware(request: NextRequest) {
     try {
         const secret = new TextEncoder().encode(
             'SECRET',
+
         )
         const authHeader = request.headers.get('Authorization')
         const jwt = authHeader?.split(' ').at(1) ?? ''
